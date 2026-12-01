@@ -14,22 +14,26 @@ import '../models/movie.dart';
 import '../models/video.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
+import '../widgets/notice_banner.dart';
 import '../widgets/app_shimmer.dart';
 import '../widgets/skeletons/backdrop_card_skeleton.dart';
 
 /// Trang phát trailer của phim (video YouTube tìm bằng [TrailerCubit]), tự phát.
 /// Là StatefulWidget vì cần đóng trình phát YouTube khi rời trang.
 class TrailerPage extends StatefulWidget {
-  const TrailerPage({super.key, required this.movie});
+  const TrailerPage({super.key, required this.movie, this.note});
 
   final Movie movie;
 
-  static Future<void> open(BuildContext context, Movie movie) {
+  /// Dòng ghi chú trên cùng (vd: "Phim chưa có bản xem miễn phí trong app").
+  final String? note;
+
+  static Future<void> open(BuildContext context, Movie movie, {String? note}) {
     return Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => BlocProvider(
           create: (ctx) => TrailerCubit(ctx.read(), movie)..load(),
-          child: TrailerPage(movie: movie),
+          child: TrailerPage(movie: movie, note: note),
         ),
       ),
     );
@@ -76,7 +80,21 @@ class _TrailerPageState extends State<TrailerPage> {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      body: _content(),
+      body: Column(
+        children: [
+          if (widget.note != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screen,
+                AppSpacing.sm,
+                AppSpacing.screen,
+                AppSpacing.sm,
+              ),
+              child: NoticeBanner(message: widget.note!),
+            ),
+          Expanded(child: _content()),
+        ],
+      ),
     );
   }
 

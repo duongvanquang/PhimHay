@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../blocs/free_movies/free_movies_cubit.dart';
 import '../blocs/home/home_cubit.dart';
 import '../blocs/home/home_state.dart';
 import '../blocs/my_list/my_list_cubit.dart';
@@ -17,7 +18,10 @@ import '../widgets/movie_row.dart';
 import '../widgets/sliver_load_state_view.dart';
 import '../widgets/sliver_movie_grid.dart';
 import '../widgets/sliver_my_list_grid.dart';
+import '../widgets/viet_films_row.dart';
+import 'free_movies_page.dart';
 import 'movie_detail_page.dart';
+import '../models/movie_category.dart';
 import '../widgets/skeletons/home_skeleton.dart';
 import '../widgets/skeletons/poster_grid_skeleton.dart';
 import '../common/app_playback.dart';
@@ -127,6 +131,25 @@ class HomePage extends StatelessWidget {
               },
             ),
           ),
+        // Phim kinh điển phát được nguyên phim ngay trong app (ẩn nếu chưa tải được).
+        SliverToBoxAdapter(
+          child: BlocBuilder<FreeMoviesCubit, List<Movie>>(
+            builder: (context, movies) => movies.isEmpty
+                ? const SizedBox.shrink()
+                : MovieRow(
+                    category: MovieCategory(
+                      title: AppStrings.rowFreeClassics,
+                      // Trang chủ chỉ hiện trang đầu; còn lại ở "Xem tất cả".
+                      movies: movies.take(FreeMoviesCubit.pageSize).toList(),
+                    ),
+                    onMovieTap: (movie, tag) =>
+                        MovieDetailPage.open(context, movie, tag),
+                    onSeeAll: () => FreeMoviesPage.open(context),
+                  ),
+          ),
+        ),
+        // Phim Việt Nam xem miễn phí (kênh YouTube chính thức), không cần TMDB.
+        const SliverToBoxAdapter(child: VietFilmsRow()),
         SliverList.builder(
           itemCount: data.categories.length,
           itemBuilder: (context, index) => MovieRow(

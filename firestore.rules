@@ -1,0 +1,101 @@
+rules_version = '2';
+
+// Quy tắc bảo mật Firestore của PhimHay.
+// Thiết kế: docs/superpowers/specs/2026-11-30-premium-per-account-design.md
+//           docs/superpowers/specs/2026-11-30-bank-manual-approval-design.md
+// Thử: cd functions && npm run test:rules
+// Đưa lên Firebase: firebase deploy --only firestore:rules --project flutter-2026-f11f5
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Chủ app: có tài liệu admins/{uid} (tạo tay trên Firebase Console).
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Phải khớp AppConfig.removeAdsBankPrice / functions/bank.js.
+    function bankPrice() {
+      return 49000;
+    }
+
+    // Đơn chuyển khoản duyệt tay đã được admin duyệt cho đúng người.
+    function paidBankOrder(code, uid) {
+      let order = getAfter(/databases/$(database)/documents/bankOrders/$(code)).data;
+      return order.status == 'paid' && order.uid == uid;
+    }
+
+    // Tài khoản đã gỡ quảng cáo. Chủ tài khoản (và admin) đọc được.
+    // Không ai sửa / xóa. Được TẠO khi giao dịch đi kèm thuộc đúng tài khoản:
+    // - app người mua: giao dịch App Store / Google Play;
+    // - admin: giao dịch chuyển khoản đã duyệt (purchases/bank_{mã}).
+    match /premium/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn()
+        && (request.auth.uid == uid || isAdmin())
+        && request.resource.data.keys().hasOnly(['purchaseKey', 'productId', 'platform', 'grantedAt'])
+        && request.resource.data.purchaseKey is string
+        && getAfter(/databases/$(database)/documents/purchases/$(request.resource.data.purchaseKey)).data.uid == uid;
+      allow list, update, delete: if false;
+    }
+
+    // Giao dịch thuộc tài khoản nào: 1 giao dịch ↔ 1 tài khoản.
+    // Người đã đăng nhập được đọc từng giao dịch (để biết đã bị tài khoản khác dùng chưa).
+    // Giao dịch chuyển khoản (bank_*) CHỈ admin tạo, khi đơn đã duyệt cho đúng người.
+    match /purchases/{purchaseKey} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'productId', 'platform', 'createdAt'])
+        && (
+          (!purchaseKey.matches('bank_.*') && request.resource.data.uid == request.auth.uid)
+          || (isAdmin()
+            && purchaseKey.matches('bank_PHM[A-HJ-NP-Z2-9]{8}')
+            && paidBankOrder(purchaseKey.split('_')[1], request.resource.data.uid))
+        );
+      allow list, update, delete: if false;
+    }
+
+    // Chủ app: chỉ chính người đó đọc được; không ai ghi từ app.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Đơn chuyển khoản duyệt tay: người mua tạo đúng mẫu, admin duyệt một lần,
+    // không ai xóa.
+    match /bankOrders/{code} {
+      allow get: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && code.matches('^PHM[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(
+          ['uid', 'email', 'productId', 'amount', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+          ['uid', 'email', 'productId', 'amount', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.productId == 'phimhay_remove_ads'
+        && request.resource.data.amount == bankPrice()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(database)/documents/premium/$(request.auth.uid));
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['paid', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'handledBy', 'handledAt'])
+        && request.resource.data.handledBy == request.auth.uid
+        && request.resource.data.handledAt == request.time;
+      allow delete: if false;
+    }
+
+    // Đơn chuyển khoản tự động (orders/{mã}), khóa chống xử lý lặp (processed/{sha256})
+    // và danh sách phim đã báo (notifications/newReleases) chỉ Cloud Functions
+    // (functions/index.js) đọc / ghi: không có quy tắc nào ở đây nên app bị chặn
+    // hoàn toàn.
+  }
+}

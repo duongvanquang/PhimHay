@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-import 'package:hello/common/app_strings.dart';
-import 'package:hello/services/api_client.dart';
-import 'package:hello/services/api_exception.dart';
+import 'package:flutter_2026/common/app_strings.dart';
+import 'package:flutter_2026/services/api_client.dart';
+import 'package:flutter_2026/services/api_exception.dart';
 
 void main() {
   late http.Request lastRequest;

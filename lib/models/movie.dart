@@ -8,6 +8,7 @@ class Movie {
   const Movie({
     required this.id,
     required this.title,
+    this.originalTitle,
     required this.description,
     required this.rating,
     this.mediaType = MediaType.movie,
@@ -55,6 +56,7 @@ class Movie {
       id: json['id'] as int,
       mediaType: type,
       title: title.isNotEmpty ? title : originalTitle,
+      originalTitle: originalTitle.isEmpty ? null : originalTitle,
       description: (json['overview'] as String? ?? '').trim(),
       rating: (json['vote_average'] as num? ?? AppLimits.noRating).toDouble(),
       releaseDate: DateTime.tryParse(
@@ -73,6 +75,9 @@ class Movie {
   final int id;
   final MediaType mediaType;
   final String title;
+
+  /// Tên gốc (tiếng Anh / tiếng nước sản xuất). Dùng để tìm bản phát hợp pháp.
+  final String? originalTitle;
   final String description;
 
   /// Điểm trung bình trên thang 10.

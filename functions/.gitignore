@@ -1,0 +1,8 @@
+node_modules/
+# Thông tin ngân hàng nhận tiền và khóa: KHÔNG đưa lên Git.
+.env
+.env.*
+!.env.example
+!.env.local
+.secret.local
+*.log

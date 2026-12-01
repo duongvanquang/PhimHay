@@ -3,16 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import '../models/movie.dart';
 import '../models/movie_category.dart';
 import 'movie_poster.dart';
+import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../common/app_spacing.dart';
 import '../common/app_sizes.dart';
 
 /// Một hàng phim cuộn ngang, có tiêu đề ở trên.
+/// Có [onSeeAll] thì hiện nút "Xem tất cả" cạnh tiêu đề.
 class MovieRow extends StatelessWidget {
-  const MovieRow({super.key, required this.category, required this.onMovieTap});
+  const MovieRow({
+    super.key,
+    required this.category,
+    required this.onMovieTap,
+    this.onSeeAll,
+  });
 
   final MovieCategory category;
   final void Function(Movie movie, String heroTag) onMovieTap;
+  final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +34,16 @@ class MovieRow extends StatelessWidget {
             AppSpacing.l,
             AppSpacing.m,
           ),
-          child: Text(category.title, style: AppTextStyles.title),
+          child: Row(
+            children: [
+              Expanded(child: Text(category.title, style: AppTextStyles.title)),
+              if (onSeeAll != null)
+                TextButton(
+                  onPressed: onSeeAll,
+                  child: const Text(AppStrings.seeAll),
+                ),
+            ],
+          ),
         ),
         SizedBox(
           height: AppSizes.posterRowHeight,

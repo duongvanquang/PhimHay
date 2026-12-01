@@ -44,6 +44,7 @@ class AppSizes {
   // ===== Phim =====
   static const double posterWidth = 120;
   static const double posterRowHeight = 180;
+  static const double videoCardWidth = 240;
   static const double bannerHeight = 520;
   static const double detailHeaderHeight = 260;
 
@@ -60,6 +61,9 @@ class AppSizes {
   static const double skeletonFullRatio = 1;
   static const double skeletonTitleRatio = 0.45;
   static const double skeletonButtonRatio = 0.4;
+
+  /// Khung mã VietQR (giống Lumora).
+  static const double qr = 240;
 
   // ===== Bố cục =====
   /// Chiều rộng tối đa của form đăng nhập/đăng ký (trên máy tính bảng).

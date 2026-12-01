@@ -1,12 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hello/blocs/home/home_cubit.dart';
-import 'package:hello/blocs/home/home_state.dart';
-import 'package:hello/blocs/load_status.dart';
-import 'package:hello/common/app_strings.dart';
-import 'package:hello/models/genre.dart';
-import 'package:hello/models/home_filter.dart';
+import 'package:flutter_2026/blocs/home/home_cubit.dart';
+import 'package:flutter_2026/blocs/home/home_state.dart';
+import 'package:flutter_2026/blocs/load_status.dart';
+import 'package:flutter_2026/common/app_strings.dart';
+import 'package:flutter_2026/models/genre.dart';
+import 'package:flutter_2026/models/home_filter.dart';
 
 import '../helpers/test_app.dart';
 

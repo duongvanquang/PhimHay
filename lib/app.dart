@@ -2,26 +2,58 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'blocs/admin/admin_access_cubit.dart';
 import 'blocs/auth/auth_cubit.dart';
 import 'blocs/avatar/avatar_cubit.dart';
 import 'blocs/my_list/my_list_cubit.dart';
+import 'blocs/notifications/notification_inbox_cubit.dart';
+import 'blocs/notifications/notification_settings_cubit.dart';
+import 'blocs/premium/premium_cubit.dart';
 import 'blocs/user_ratings/user_ratings_cubit.dart';
 import 'common/app_colors.dart';
 import 'common/app_strings.dart';
 import 'common/app_text_styles.dart';
 import 'pages/auth_gate.dart';
 import 'repositories/movie_repository.dart';
+import 'common/app_config.dart';
+import 'services/ad_service.dart';
+import 'services/admin_repository.dart';
 import 'services/auth_service.dart';
 import 'services/avatar_storage.dart';
+import 'services/bank_order_service.dart';
+import 'services/content_watcher.dart';
+import 'services/firebase_notification_service.dart';
+import 'services/notification_coordinator.dart';
+import 'services/notification_service.dart';
+import 'services/premium_repository.dart';
+import 'services/premium_store.dart';
 import 'repositories/movie_source_repository.dart';
 
 /// Gốc của app: cung cấp repository và các Cubit dùng chung cho mọi trang.
-/// Test có thể truyền [movieRepository] / [authService] giả.
+/// Test có thể truyền bản giả cho repository, đăng nhập, quảng cáo, cửa hàng.
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.movieRepository, this.authService});
+  const MyApp({
+    super.key,
+    this.movieRepository,
+    this.authService,
+    this.adService,
+    this.premiumStore,
+    this.premiumRepository,
+    this.bankOrderService,
+    this.adminRepository,
+    this.notificationService,
+  });
 
   final MovieRepository? movieRepository;
   final AuthService? authService;
+  final AdService? adService;
+  final PremiumStore? premiumStore;
+  final PremiumRepository? premiumRepository;
+  final BankOrderService? bankOrderService;
+  final AdminRepository? adminRepository;
+
+  /// Thông báo (nhắc hẹn giờ + tin đẩy). Mặc định: dịch vụ thật.
+  final NotificationService? notificationService;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +69,28 @@ class MyApp extends StatelessWidget {
           create: (_) => movieRepository ?? MovieRepository(),
         ),
         RepositoryProvider<MovieSourceRepository>(
-          create: (_) => const MovieSourceRepository(),
+          create: (_) => MovieSourceRepository(),
         ),
         RepositoryProvider<AuthService>(
           create: (_) => authService ?? AuthService.instance,
+        ),
+        RepositoryProvider<AdService>(create: (_) => adService ?? AdService()),
+        RepositoryProvider<BankOrderService>(
+          create: (_) =>
+              bankOrderService ??
+              (AppConfig.bankAuto
+                  ? FirebaseBankOrderService()
+                  : FirestoreBankOrderService()),
+        ),
+        RepositoryProvider<AdminRepository>(
+          create: (_) => adminRepository ?? FirestoreAdminRepository(),
+        ),
+        RepositoryProvider<NotificationService>(
+          create: (ctx) =>
+              notificationService ??
+              FirebaseNotificationService(
+                firebaseReady: ctx.read<AuthService>().isReady,
+              ),
         ),
       ],
       child: MultiBlocProvider(
@@ -55,14 +105,65 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(create: (_) => MyListCubit()),
           BlocProvider(create: (_) => UserRatingsCubit()),
+          BlocProvider(create: (_) => NotificationInboxCubit()),
+          BlocProvider(
+            create: (ctx) =>
+                NotificationSettingsCubit(ctx.read<NotificationService>()),
+          ),
+          BlocProvider(
+            create: (ctx) {
+              final auth = ctx.read<AuthCubit>();
+              return AdminAccessCubit(
+                ctx.read<AdminRepository>(),
+                userIds: auth.stream.map((s) => s.user?.uid).distinct(),
+                initialUserId: auth.state.user?.uid,
+              );
+            },
+          ),
+          // Tạo ngay lúc mở app để không lỡ giao dịch cửa hàng gửi lại.
+          BlocProvider(
+            lazy: false,
+            create: (ctx) {
+              final auth = ctx.read<AuthCubit>();
+              return PremiumCubit(
+                store: premiumStore ?? InAppPurchaseStore(),
+                repository: premiumRepository ?? FirestorePremiumRepository(),
+                userIds: auth.stream.map((s) => s.user?.uid).distinct(),
+                initialUserId: auth.state.user?.uid,
+              )..init();
+            },
+          ),
         ],
-        child: MaterialApp(
-          title: AppStrings.appName,
-          debugShowCheckedModeBanner: false,
-          themeMode: ThemeMode.dark,
-          darkTheme: theme,
-          theme: theme,
-          home: const AuthGate(),
+        // Nối thông báo với chuông / cài đặt; trang chủ bắt đầu chạy nó.
+        child: MultiRepositoryProvider(
+          providers: [
+            // Tạo ngay lúc mở app (trước trang đăng nhập) để không lỡ lần bấm
+            // thông báo nào.
+            RepositoryProvider<NotificationCoordinator>(
+              lazy: false,
+              create: (ctx) => NotificationCoordinator(
+                service: ctx.read<NotificationService>(),
+                inbox: ctx.read<NotificationInboxCubit>(),
+                settings: ctx.read<NotificationSettingsCubit>(),
+              ),
+              dispose: (c) => c.dispose(),
+            ),
+            // Dữ liệu có phim mới → tự ghi vào chuông.
+            RepositoryProvider<ContentWatcher>(
+              create: (ctx) => ContentWatcher(
+                inbox: ctx.read<NotificationInboxCubit>(),
+                settings: ctx.read<NotificationSettingsCubit>(),
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            title: AppStrings.appName,
+            debugShowCheckedModeBanner: false,
+            themeMode: ThemeMode.dark,
+            darkTheme: theme,
+            theme: theme,
+            home: const AuthGate(),
+          ),
         ),
       ),
     );

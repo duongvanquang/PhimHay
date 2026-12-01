@@ -1,3 +1,6 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -7,14 +10,39 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Khóa ký bản release (upload key) để tải lên Google Play.
+// Thông tin nằm trong android/key.properties (KHÔNG đẩy lên Git, xem key.properties.example).
+// Chưa có file này thì bản release ký bằng khóa debug: chạy thử được, nhưng Play sẽ từ chối.
+val keystorePropertiesFile = rootProject.file("key.properties")
+val keystoreProperties = Properties()
+val hasReleaseKey = keystorePropertiesFile.exists()
+if (hasReleaseKey) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+}
+
 android {
     namespace = "com.duongvanquang.phimhay"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 cần biên dịch với API ≥ 37 (chỉ lúc build;
+    // targetSdk / minSdk không đổi).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications cần desugaring (lịch nhắc trên Android cũ).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -34,9 +62,12 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("⚠️ Chưa có android/key.properties: bản release đang ký bằng khóa DEBUG (Google Play sẽ từ chối).")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -49,4 +80,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

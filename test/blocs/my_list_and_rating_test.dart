@@ -1,14 +1,14 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hello/blocs/load_status.dart';
-import 'package:hello/blocs/my_list/my_list_cubit.dart';
-import 'package:hello/blocs/rate_movie/rate_movie_cubit.dart';
-import 'package:hello/blocs/rate_movie/rate_movie_state.dart';
-import 'package:hello/blocs/user_ratings/user_ratings_cubit.dart';
-import 'package:hello/common/app_strings.dart';
-import 'package:hello/models/media_type.dart';
-import 'package:hello/models/movie.dart';
+import 'package:flutter_2026/blocs/load_status.dart';
+import 'package:flutter_2026/blocs/my_list/my_list_cubit.dart';
+import 'package:flutter_2026/blocs/rate_movie/rate_movie_cubit.dart';
+import 'package:flutter_2026/blocs/rate_movie/rate_movie_state.dart';
+import 'package:flutter_2026/blocs/user_ratings/user_ratings_cubit.dart';
+import 'package:flutter_2026/common/app_strings.dart';
+import 'package:flutter_2026/models/media_type.dart';
+import 'package:flutter_2026/models/movie.dart';
 
 import '../helpers/test_app.dart';
 

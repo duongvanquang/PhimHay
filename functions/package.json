@@ -1,0 +1,17 @@
+{
+  "name": "phimhay-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/bank.test.js test/notify.test.js",
+    "test:emulator": "firebase emulators:exec --only auth,firestore,functions --project demo-phimhay \"node test/emulator.js\"",
+    "test:rules": "firebase emulators:exec --only auth,firestore --project demo-phimhay \"node test/rules.js\""
+  },
+  "dependencies": {
+    "firebase-admin": "13.10.0",
+    "firebase-functions": "6.6.0"
+  }
+}

@@ -1,3 +1,5 @@
+import 'app_free_classics.dart';
+
 class AppConfig {
   AppConfig._();
 
@@ -19,4 +21,90 @@ class AppConfig {
   static const String tmdbImageBase = 'https://image.tmdb.org/t/p/';
   static const String posterSize = 'w500';
   static const String backdropSize = 'w780';
+
+  // ===== Kiếm tiền =====
+  // App ID thật (PhimHay trên AdMob) nằm trong AndroidManifest.xml và
+  // ios/Runner/Info.plist.
+  // Bản release (flutter build ... --release) dùng mã banner THẬT → ra tiền.
+  // Bản debug / profile luôn dùng mã TEST của Google, để bấm thử quảng cáo
+  // khi phát triển mà không vi phạm chính sách AdMob.
+
+  /// Đơn vị quảng cáo "PhimHay Banner" trên AdMob.
+  static const String admobBannerAndroid = String.fromEnvironment(
+    'ADMOB_BANNER_ANDROID',
+    defaultValue: 'ca-app-pub-9007054200591229/5299223743',
+  );
+  static const String admobBannerIos = String.fromEnvironment(
+    'ADMOB_BANNER_IOS',
+    defaultValue: 'ca-app-pub-9007054200591229/2068097738',
+  );
+
+  /// Mã banner TEST của Google: hiện quảng cáo mẫu, không ra tiền.
+  static const String admobTestBannerAndroid =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String admobTestBannerIos =
+      'ca-app-pub-3940256099942544/2934735716';
+
+  /// Bán "Gỡ quảng cáo" bằng chuyển khoản VietQR thay cho App Store / Google Play.
+  /// CHỈ bật cho bản APK cài ngoài / web: hai cửa hàng không cho bán hàng hóa
+  /// số bằng cổng thanh toán riêng. Bật: --dart-define=PHIMHAY_BANK=true
+  /// Cài đặt server: docs/bank_transfer_setup.md
+  static const bool bankTransfer = bool.fromEnvironment('PHIMHAY_BANK');
+
+  /// Chuyển khoản tự động (SePay + Cloud Functions, cần gói Blaze).
+  /// Mặc định false = DUYỆT TAY: chủ app xem ngân hàng rồi duyệt trong trang Quản trị
+  /// (miễn phí, gói Spark). Xem docs/bank_transfer_setup.md.
+  static const bool bankAuto = bool.fromEnvironment('PHIMHAY_BANK_AUTO');
+
+  /// Tài khoản nhận tiền cho chế độ duyệt tay (build vào app, hiện trong mã QR).
+  /// Truyền bằng --dart-define-from-file=<file .env có BANK_BIN, BANK_ACCOUNT,
+  /// BANK_NAME, BANK_OWNER>, ví dụ dùng chung file của Lumora.
+  static const String bankBin = String.fromEnvironment('BANK_BIN');
+  static const String bankAccount = String.fromEnvironment('BANK_ACCOUNT');
+  static const String bankName = String.fromEnvironment('BANK_NAME');
+  static const String bankOwner = String.fromEnvironment('BANK_OWNER');
+
+  static bool get hasBankInfo =>
+      bankBin.isNotEmpty && bankAccount.isNotEmpty && bankOwner.isNotEmpty;
+
+  /// CHỈ để thử trên máy: app dùng Firebase Emulator (Functions + Firestore)
+  /// thay cho server thật. Bản release luôn bỏ qua cờ này (xem main.dart).
+  /// Chạy emulator: firebase emulators:start --only functions,firestore --project flutter-2026-f11f5
+  static const bool useEmulator = bool.fromEnvironment('PHIMHAY_EMULATOR');
+
+  /// Giá gói khi chuyển khoản (VND). Phải khớp functions/bank.js.
+  static const int removeAdsBankPrice = 49000;
+
+  /// Mã sản phẩm "Gỡ quảng cáo", phải trùng mã tạo trên cửa hàng.
+  static const String removeAdsProductId = String.fromEnvironment(
+    'REMOVE_ADS_PRODUCT_ID',
+    defaultValue: 'phimhay_remove_ads',
+  );
+
+  /// CHỈ ĐỂ THỬ: nhắc phim đã lưu hiện sau 1 phút thay vì ngày ra mắt
+  /// (--dart-define=NOTIF_TEST_SOON=true).
+  static const bool notifTestSoon = bool.fromEnvironment('NOTIF_TEST_SOON');
+
+  /// Giờ (giờ máy) nhắc phim đã lưu vào ngày ra mắt.
+  static const int reminderHour = 9;
+
+  /// Số thông báo giữ trong chuông 🔔 (cũ hơn bị bỏ).
+  static const int notificationInboxLimit = 50;
+
+  /// Chủ đề thông báo đẩy (Firebase Cloud Messaging): phim miễn phí mới (chủ
+  /// app gửi từ Firebase Console) và phim mới ra rạp (hàm máy chủ hằng tuần).
+  static const String topicFreeMovies = 'free_movies';
+  static const String topicNewReleases = 'new_releases';
+
+  /// Phim kinh điển đã hết bản quyền (mã TMDB) cho hàng "Phim kinh điển xem
+  /// miễn phí" và trang "Xem tất cả". Danh sách + cách chọn: [AppFreeClassics].
+  static const List<int> freeClassicIds = AppFreeClassics.ids;
+
+  /// Tên app gửi kèm khi gọi Wikidata / Wikimedia Commons (họ yêu cầu app tự
+  /// giới thiệu). Nên đặt tên app + cách liên hệ khi phát hành, vd:
+  /// --dart-define=HTTP_USER_AGENT="TenApp/1.0 (email-lien-he)".
+  static const String httpUserAgent = String.fromEnvironment(
+    'HTTP_USER_AGENT',
+    defaultValue: 'FlutterMovieApp/1.0',
+  );
 }

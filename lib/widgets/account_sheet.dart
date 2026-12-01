@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../blocs/admin/admin_access_cubit.dart';
 import '../blocs/auth/auth_cubit.dart';
 import '../common/app_colors.dart';
 import '../common/app_messages.dart';
@@ -11,14 +12,19 @@ import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../services/auth_failure.dart';
 import 'editable_avatar.dart';
+import '../pages/admin_page.dart';
+import 'notification_settings_section.dart';
+import 'premium_section.dart';
 
-/// Bảng trượt từ dưới lên khi bấm ảnh đại diện: tên, email, nút Đăng xuất.
+/// Bảng trượt từ dưới lên khi bấm ảnh đại diện: tên, email, gỡ quảng cáo,
+/// nút Đăng xuất, và dòng ghi nguồn TMDB.
 class AccountSheet extends StatelessWidget {
   const AccountSheet({super.key});
 
   static Future<void> show(BuildContext context) {
     return showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
@@ -47,7 +53,7 @@ class AccountSheet extends StatelessWidget {
     final email = user?.email;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,
           AppSpacing.xxl,
@@ -68,6 +74,22 @@ class AccountSheet extends StatelessWidget {
               Text(email, style: AppTextStyles.secondary),
             ],
             const SizedBox(height: AppSpacing.xl),
+            const PremiumSection(),
+            const NotificationSettingsSection(),
+            // Chủ app (admins/{uid}): vào trang duyệt đơn chuyển khoản.
+            BlocBuilder<AdminAccessCubit, AdminAccess>(
+              builder: (context, access) => access.isAdmin
+                  ? TextButton.icon(
+                      onPressed: () => AdminPage.open(context),
+                      icon: const Icon(Icons.admin_panel_settings_outlined),
+                      label: const Text(
+                        AppStrings.admin,
+                        style: AppTextStyles.link,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            const SizedBox(height: AppSpacing.md),
             SizedBox(
               width: double.infinity,
               height: AppSizes.buttonHeightSmall,
@@ -86,6 +108,17 @@ class AccountSheet extends StatelessWidget {
                   style: AppTextStyles.button,
                 ),
               ),
+            ),
+            const SizedBox(height: AppSpacing.l),
+            const Text(
+              AppStrings.tmdbCredit,
+              style: AppTextStyles.label,
+              textAlign: TextAlign.center,
+            ),
+            const Text(
+              AppStrings.tmdbNotice,
+              style: AppTextStyles.label,
+              textAlign: TextAlign.center,
             ),
           ],
         ),

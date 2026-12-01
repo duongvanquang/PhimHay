@@ -132,13 +132,145 @@ class AppStrings {
   // ===== Xem phim =====
   static const String watchTrailer = 'Xem trailer';
   static const String watchMovie = 'Xem phim';
-  static const String whereToWatch = 'Xem phim ở đâu';
-  static const String whereToWatchNote =
-      'Mở trang tìm kiếm của dịch vụ hợp pháp. Phim có thể chưa có ở đó; '
-      'phim mới ra thường chỉ chiếu ở rạp.';
-  static const String cinemaShowtimes = 'Lịch chiếu rạp & đặt vé';
-  static const String streamingService = 'Xem online (cần tài khoản / gói)';
+  static const String noFreeVersion =
+      'Phim chưa có bản xem miễn phí hợp pháp trong app. Mời bạn xem trailer.';
+  static const String findingFreeVersion = 'Đang tìm bản phát miễn phí…';
+  static const String siteInternetArchive = 'Internet Archive (archive.org)';
+  static const String siteWikimediaCommons =
+      'Wikimedia Commons (commons.wikimedia.org)';
+  static String publicDomainSource(String site) =>
+      'Nguồn: $site. Phim đã hết bản quyền (public domain), '
+      'xem miễn phí hợp pháp.';
+  static const String playFailed =
+      'Không phát được phim. Kiểm tra mạng rồi thử lại.';
+  static const String rowFreeClassics = 'Phim kinh điển xem miễn phí';
+  static const String seeAll = 'Xem tất cả';
+  static const String rowVietFilms = 'Phim Việt Nam xem miễn phí';
+
+  // Thông báo
+  static const String reminderTitle = 'Phim đã lưu ra mắt';
+  static String reminderMovieBody(String title) => '$title ra mắt hôm nay';
+  static String reminderTvBody(String title) => '$title lên sóng hôm nay';
+  static const String notifications = 'Thông báo';
+  static String watchNowPlayingTitle(int n) => '$n phim mới đang chiếu rạp';
+  static String watchComingSoonTitle(int n) => '$n phim sắp chiếu mới';
+  static const String watchFreeClassicsTitle = 'Có phim miễn phí mới';
+  static const String watchVietFilmsTitle = 'Có phim Việt miễn phí mới';
+  static String watchCountBody(int n) => '$n phim';
+  static const String notificationsEmpty = 'Chưa có thông báo nào';
+  static const String settingNewMovies = 'Thông báo phim mới';
+  static const String settingNewMoviesHint =
+      'Phim miễn phí mới, phim mới chiếu rạp';
+  static const String settingReminders = 'Nhắc khi phim đã lưu ra mắt';
+  static const String notificationsBlocked =
+      'Thông báo đang bị chặn. Vào Cài đặt của máy → PhimHay → Thông báo để bật.';
+  static const String settingRemindersHint =
+      'Báo 9 giờ sáng ngày ra mắt phim trong Danh sách của tôi';
+
+  /// "Vừa xong", "15 phút trước", "6 giờ trước", "Hôm qua", "3 ngày trước".
+  static String timeAgo(DateTime at, DateTime now) {
+    final diff = now.difference(at);
+    final days = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).difference(DateTime(at.year, at.month, at.day)).inDays;
+    if (diff.inMinutes < 1) return 'Vừa xong';
+    if (days <= 0) {
+      return diff.inMinutes < 60
+          ? '${diff.inMinutes} phút trước'
+          : '${diff.inHours} giờ trước';
+    }
+    return days == 1 ? 'Hôm qua' : '$days ngày trước';
+  }
+
+  static String vietFilmSource(String channel) =>
+      'Nguồn: kênh YouTube $channel. Phim được kênh đăng miễn phí.';
+  static const String loadingMore = 'Đang tải thêm phim…';
   static const String cannotOpenLink = 'Không mở được trang. Vui lòng thử lại.';
+
+  // ===== Gỡ quảng cáo =====
+  static const String removeAds = 'Gỡ quảng cáo';
+  static const String storeUnavailable =
+      'Gói gỡ quảng cáo chưa mở bán trên cửa hàng, hoặc chưa kết nối được. '
+      'Vui lòng thử lại sau.';
+  static const String removeAdsNote = 'Mua 1 lần, không phải trả theo tháng.';
+  static const String removeAdsDone = 'Bạn đã gỡ quảng cáo. Cảm ơn bạn!';
+  static const String restorePurchases = 'Khôi phục giao dịch đã mua';
+  static const String restoreChecked = 'Đã kiểm tra giao dịch đã mua.';
+  static const String purchaseSuccess = 'Đã gỡ quảng cáo. Cảm ơn bạn!';
+  static const String purchasePending = 'Giao dịch đang chờ duyệt.';
+  static const String purchaseFailed = 'Chưa mua được. Vui lòng thử lại.';
+  static const String purchaseOwnedByOther =
+      'Giao dịch này đã gắn với tài khoản khác.';
+  static const String purchaseSaveFailed =
+      'Đã thanh toán nhưng chưa lưu được vào tài khoản. Kiểm tra mạng rồi bấm '
+      '"$restorePurchases".';
+  static const String loginToBuy = 'Đăng nhập để mua gói gỡ quảng cáo.';
+
+  // ===== Chuyển khoản VietQR (chỉ bản build với PHIMHAY_BANK=true) =====
+  static const String bankTitle = 'Chuyển khoản gỡ quảng cáo';
+  static const String bankAmount = 'Số tiền';
+  static const String bankName = 'Ngân hàng';
+  static const String bankAccount = 'Số tài khoản';
+  static const String bankOwner = 'Chủ tài khoản';
+  static const String bankContent = 'Nội dung';
+  static const String bankNote =
+      'Giữ nguyên số tiền và nội dung. Tiền thường được nhận trong ít phút; '
+      'bạn có thể rời màn này, quảng cáo vẫn tự gỡ khi tiền về.';
+  static const String bankExpired = 'Mã đã hết hạn.';
+  static const String bankExpiredPaidHint =
+      'Nếu bạn đã chuyển khoản, đừng chuyển lại: app sẽ tự gỡ quảng cáo khi tiền về.';
+  static const String bankCheck = 'Tôi đã chuyển khoản';
+  static const String bankNotYet =
+      'Chưa nhận được tiền. Thường mất vài phút, app sẽ tự gỡ quảng cáo khi tiền về.';
+  static const String bankReceived = 'Đã nhận tiền. Đang gỡ quảng cáo…';
+  static const String bankRefund =
+      'Tài khoản đã gỡ quảng cáo từ trước. Khoản tiền vừa chuyển sẽ được hoàn lại.';
+  static const String bankManualNote =
+      'Chủ app kiểm tra tiền về rồi duyệt đơn, có thể mất một lúc. Bạn có thể '
+      'rời màn này, quảng cáo vẫn tự gỡ khi đơn được duyệt.';
+  static const String bankNotApproved =
+      'Đơn chưa được duyệt. Quảng cáo sẽ tự gỡ khi chủ app xác nhận tiền về.';
+  static const String bankRejected =
+      'Đơn không được duyệt. Vui lòng liên hệ hỗ trợ.';
+  static const String bankCheckFailed =
+      'Không kiểm tra được. Hãy xem lại mạng rồi thử lại.';
+  static const String bankNewCode = 'Tạo mã mới';
+  static const String bankNotConfigured =
+      'Chuyển khoản chưa được bật trên máy chủ. Vui lòng thử lại sau.';
+  static const String bankTooManyOrders =
+      'Bạn đã tạo quá nhiều mã. Vui lòng chờ ít phút rồi thử lại.';
+  static const String bankOrderFailed =
+      'Không tạo được mã chuyển khoản. Kiểm tra mạng rồi thử lại.';
+  static const String copy = 'Chép';
+  static const String copyTransferContent = 'Chép nội dung';
+  static const String copyAmount = 'Chép số tiền';
+  static const String qrLabel = 'Mã VietQR để chuyển khoản';
+  static const String copyAccount = 'Chép số tài khoản';
+  static const String copied = 'Đã chép.';
+
+  // ===== Quản trị (duyệt tay đơn chuyển khoản) =====
+  static const String admin = 'Quản trị';
+  static const String adminTitle = 'Duyệt đơn chuyển khoản';
+  static const String adminEmpty = 'Không có đơn nào chờ duyệt.';
+  static const String adminSearchHint = 'Tìm theo mã hoặc email';
+  static const String adminApprove = 'Duyệt';
+  static const String adminReject = 'Từ chối';
+  static const String adminHandled = 'Đơn này đã được xử lý.';
+  static const String adminBuyerPremium =
+      'Người mua đã gỡ quảng cáo từ trước. Hãy từ chối đơn và hoàn tiền.';
+  static const String adminFailed = 'Không xử lý được đơn. Vui lòng thử lại.';
+  static const String adminLoadFailed = 'Không tải được danh sách đơn.';
+  static const String adminApproveNote =
+      'Chỉ duyệt khi tài khoản ngân hàng đã nhận đủ tiền với đúng nội dung. '
+      'Duyệt xong không hoàn tác được.';
+  static const String cancel = 'Hủy';
+
+  // ===== Ghi nguồn dữ liệu (bắt buộc theo điều khoản TMDB) =====
+  static const String tmdbCredit = 'Dữ liệu phim và hình ảnh từ TMDB.';
+  static const String tmdbNotice =
+      'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 
   // ===== Đánh giá / chia sẻ =====
   static const String rateTitle = 'Bạn chấm phim này mấy sao?';
@@ -173,6 +305,44 @@ class AppStrings {
   /// Điểm đánh giá: "7.8"
   static String rating(double value) =>
       value.toStringAsFixed(AppLimits.ratingDecimals);
+
+  /// "Gỡ quảng cáo – 49.000 ₫"
+  static String removeAdsFor(String price) => '$removeAds – $price';
+
+  /// "49.000 ₫"
+  static String vnd(int amount) {
+    final digits = amount.toString();
+    final buffer = StringBuffer();
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write('.');
+      buffer.write(digits[i]);
+    }
+    return '$buffer ₫';
+  }
+
+  /// "Đã nhận 48.000 ₫, còn thiếu 1.000 ₫. Chuyển thêm 1.000 ₫ với cùng nội dung."
+  static String bankUnderpaid(int received, int missing) =>
+      'Đã nhận ${vnd(received)}, còn thiếu ${vnd(missing)}. '
+      'Chuyển thêm ${vnd(missing)} với cùng nội dung.';
+
+  static String adminApproved(String code) => 'Đã duyệt $code.';
+  static String adminRejected(String code) => 'Đã từ chối $code.';
+
+  /// "Đã nhận đủ 49.000 ₫ với nội dung PHM…?"
+  static String adminConfirmApprove(String code, int amount) =>
+      'Đã nhận đủ ${vnd(amount)} với nội dung $code?';
+  static String adminConfirmReject(String code) =>
+      'Từ chối đơn $code? Nếu đã nhận tiền, nhớ hoàn lại cho người mua.';
+
+  /// "30/11 18:05"
+  static String shortTime(DateTime t) =>
+      '${t.day.toString().padLeft(2, '0')}/${t.month.toString().padLeft(2, '0')} '
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  /// "Còn 29:59"
+  static String bankRemaining(Duration left) =>
+      'Còn ${left.inMinutes.toString().padLeft(2, '0')}:'
+      '${(left.inSeconds % 60).toString().padLeft(2, '0')}';
 
   /// Nhãn nút sau khi đã chấm: "Đã chấm ★4"
   static String rated(int stars) => 'Đã chấm ★$stars';

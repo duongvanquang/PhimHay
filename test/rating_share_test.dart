@@ -5,12 +5,12 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:hello/common/app_strings.dart';
-import 'package:hello/models/media_type.dart';
-import 'package:hello/models/movie.dart';
-import 'package:hello/repositories/movie_repository.dart';
-import 'package:hello/widgets/movie_action_row.dart';
-import 'package:hello/widgets/rating_sheet.dart';
+import 'package:flutter_2026/common/app_strings.dart';
+import 'package:flutter_2026/models/media_type.dart';
+import 'package:flutter_2026/models/movie.dart';
+import 'package:flutter_2026/repositories/movie_repository.dart';
+import 'package:flutter_2026/widgets/movie_action_row.dart';
+import 'package:flutter_2026/widgets/rating_sheet.dart';
 
 import 'helpers/test_app.dart';
 

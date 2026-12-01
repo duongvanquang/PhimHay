@@ -1,0 +1,8 @@
+# Mẫu cho android/key.properties (khóa ký bản release để tải lên Google Play).
+# Chép file này thành key.properties rồi điền mật khẩu. KHÔNG đẩy key.properties lên Git.
+# Giữ bản sao file .jks và mật khẩu ở nơi an toàn: mất là không cập nhật app được
+# (trừ khi nhờ Google Play đặt lại upload key).
+storeFile=/Users/duongvanquang/keystores/phimhay-upload-keystore.jks
+keyAlias=upload
+storePassword=MAT_KHAU_CUA_BAN
+keyPassword=MAT_KHAU_CUA_BAN

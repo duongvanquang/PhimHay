@@ -1,1 +1,61 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"flutter-2026-f11f5","appId":"1:268764257702:android:6a579f84e79f5c9348c367","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"flutter-2026-f11f5","appId":"1:268764257702:ios:99216501ae37330f48c367","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"flutter-2026-f11f5","configurations":{"android":"1:268764257702:android:6a579f84e79f5c9348c367","ios":"1:268764257702:ios:99216501ae37330f48c367"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "flutter-2026-f11f5",
+          "appId": "1:268764257702:android:6a579f84e79f5c9348c367",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "flutter-2026-f11f5",
+          "appId": "1:268764257702:ios:99216501ae37330f48c367",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "flutter-2026-f11f5",
+          "configurations": {
+            "android": "1:268764257702:android:6a579f84e79f5c9348c367",
+            "ios": "1:268764257702:ios:99216501ae37330f48c367"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "test",
+        "*.log",
+        ".secret.local"
+      ]
+    }
+  ],
+  "emulators": {
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "auth": {
+      "port": 9099
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

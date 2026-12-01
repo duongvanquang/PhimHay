@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hello/blocs/load_status.dart';
-import 'package:hello/blocs/search/search_bloc.dart';
-import 'package:hello/blocs/search/search_query_changed.dart';
-import 'package:hello/blocs/search/search_state.dart';
-import 'package:hello/common/app_durations.dart';
+import 'package:flutter_2026/blocs/load_status.dart';
+import 'package:flutter_2026/blocs/search/search_bloc.dart';
+import 'package:flutter_2026/blocs/search/search_query_changed.dart';
+import 'package:flutter_2026/blocs/search/search_state.dart';
+import 'package:flutter_2026/common/app_durations.dart';
 
 import '../helpers/test_app.dart';
 

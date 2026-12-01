@@ -1,10 +1,44 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'common/app_config.dart';
+import 'services/ad_service.dart';
 import 'services/auth_service.dart';
+import 'services/bank_order_service.dart';
+import 'services/firebase_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AuthService.instance.init();
-  runApp(const MyApp());
+  if (AppConfig.useEmulator && !kReleaseMode && AuthService.instance.isReady) {
+    _useEmulators();
+  }
+  final ads = AdService();
+  unawaited(ads.init()); // Không chờ: quảng cáo tải sau, app mở ngay.
+  final ready = AuthService.instance.isReady;
+  if (ready && !kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+    // Tin đẩy tới khi app chạy nền / đã tắt → ghi vào chuông.
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  }
+  final notifications = FirebaseNotificationService(firebaseReady: ready);
+  unawaited(notifications.init());
+  runApp(MyApp(adService: ads, notificationService: notifications));
+}
+
+/// Chỉ khi thử trên máy: Functions + Firestore chạy ở Firebase Emulator.
+/// Đăng nhập vẫn dùng tài khoản thật.
+void _useEmulators() {
+  // Máy ảo Android gọi máy tính qua 10.0.2.2; simulator iOS dùng localhost.
+  final host = !kIsWeb && Platform.isAndroid ? '10.0.2.2' : 'localhost';
+  FirebaseFunctions.instanceFor(region: FirebaseBankOrderService.region)
+      .useFunctionsEmulator(host, 5001);
+  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
+  debugPrint('⚠️ Đang dùng Firebase Emulator ($host)');
 }

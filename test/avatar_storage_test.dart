@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hello/services/avatar_storage.dart';
+import 'package:flutter_2026/services/avatar_storage.dart';
 
 void main() {
   late Directory base;

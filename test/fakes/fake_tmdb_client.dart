@@ -40,8 +40,10 @@ class FakeTmdbClient {
           ],
         };
       } else if (RegExp(r'/(movie|tv)/\d+$').hasMatch(path)) {
+        // Trả đúng phim được hỏi (phim 1 là phim nổi bật).
+        final id = int.parse(path.split('/').last);
         body = {
-          ..._movie(1, featuredTitle),
+          ..._movie(id, id == 1 ? featuredTitle : 'Phim $id'),
           'runtime': 128,
           'genres': [
             {'id': 28, 'name': 'Hành động'},
