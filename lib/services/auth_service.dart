@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../common/app_logs.dart';
 import '../common/app_strings.dart';
 import '../firebase_options.dart';
 import 'auth_error_messages.dart';
@@ -40,7 +41,7 @@ class AuthService {
       );
       _isReady = true;
     } catch (e) {
-      debugPrint('Firebase chưa được cấu hình: $e');
+      debugPrint(AppLogs.firebaseNotConfigured(e));
       return;
     }
     try {
@@ -48,7 +49,7 @@ class AuthService {
         await GoogleSignIn.instance.initialize(clientId: _iosGoogleClientId);
       }
     } catch (e) {
-      debugPrint('Google Sign-In chưa được cấu hình: $e');
+      debugPrint(AppLogs.googleSignInNotConfigured(e));
     }
   }
 

@@ -63,6 +63,87 @@ void main() {
     await c.dispose();
   });
 
+  group('Nhắc đi theo tài khoản', () {
+    final later = Movie(
+      id: 2,
+      title: 'Mai 2',
+      description: '',
+      rating: 7,
+      releaseDate: DateTime(2026, 12, 12),
+    );
+
+    test('Tự nghe danh sách đã lưu: đăng nhập → hẹn; đăng xuất (danh sách về '
+        'rỗng) → hủy, kể cả khi trang chủ đã đóng', () async {
+      service.grant = true;
+      await settings.init();
+      final lists = StreamController<List<Movie>>();
+      final c = NotificationCoordinator(
+        service: service,
+        inbox: inbox,
+        settings: settings,
+        clock: () => now,
+        savedLists: lists.stream,
+      );
+      await c.start();
+
+      lists.add([_soon]);
+      await pumpEventQueue();
+      expect(service.scheduled.single.movieId, 1);
+
+      lists.add(const []);
+      await pumpEventQueue();
+      expect(service.cancelled, [ReleaseReminders.idFor(_soon)]);
+      await c.dispose();
+      await lists.close();
+    });
+
+    test(
+      'Nhắc còn treo của phim KHÔNG có trong danh sách mới (bản cũ, tài '
+      'khoản trước chưa tải xong danh sách) → hủy, không báo nhầm người',
+      () async {
+        // Lần chạy trước đã hẹn nhắc cho _soon.
+        final first = await start();
+        await first.onMyListChanged(const [], [_soon]);
+        await first.dispose();
+
+        final lists = StreamController<List<Movie>>();
+        final c = NotificationCoordinator(
+          service: service,
+          inbox: inbox,
+          settings: settings,
+          clock: () => now,
+          savedLists: lists.stream,
+        );
+        await c.start();
+        // Đăng xuất / tài khoản khác: danh sách rỗng.
+        lists.add(<Movie>[]);
+        await pumpEventQueue();
+        expect(service.cancelled, [ReleaseReminders.idFor(_soon)]);
+
+        // Tới ngày ra mắt: không vào chuông của người đang dùng.
+        now = DateTime(2026, 12, 10, 9, 30);
+        await c.refresh();
+        expect(inbox.state, isEmpty);
+        await c.dispose();
+        await lists.close();
+      },
+    );
+
+    test('Danh sách đổi 2 lần liền nhau (Firestore: bản cache rồi bản máy '
+        'chủ) → không mất nhắc nào', () async {
+      final c = await start();
+      unawaited(c.onMyListChanged(const [], [_soon]));
+      await c.onMyListChanged([_soon], [later, _soon]);
+      await c.dispose();
+
+      // Qua cả hai ngày ra mắt: cả hai nhắc vào chuông.
+      now = DateTime(2026, 12, 13, 10);
+      final again = await start();
+      expect(inbox.state.map((n) => n.movieId).toSet(), {1, 2});
+      await again.dispose();
+    });
+  });
+
   test('Đã tắt nhắc phim đã lưu → lưu phim không hẹn', () async {
     final c = await start(grant: false);
     await c.onMyListChanged(const [], [_soon]);

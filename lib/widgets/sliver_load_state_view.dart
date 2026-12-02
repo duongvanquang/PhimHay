@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../blocs/load_status.dart';
 import 'empty_view.dart';
 import 'error_view.dart';
+import '../common/app_strings.dart';
 
 /// Hiển thị đúng phần theo trạng thái tải (dạng sliver, đặt trong CustomScrollView):
 /// đang tải → [skeleton] (khung shimmer); lỗi → thông báo + Thử lại; trống → [emptyMessage];
@@ -37,7 +38,7 @@ class SliverLoadStateView extends StatelessWidget {
     final Widget? fill = switch (status) {
       LoadStatus.initial || LoadStatus.loading => null,
       LoadStatus.failure => ErrorView(
-        message: errorMessage ?? '',
+        message: errorMessage ?? AppStrings.empty,
         onRetry: onRetry ?? () {},
       ),
       LoadStatus.success when isEmpty => EmptyView(

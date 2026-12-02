@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../blocs/premium/premium_cubit.dart';
 import '../blocs/premium/premium_state.dart';
-import '../common/app_colors.dart';
 import '../services/ad_service.dart';
+import 'ad_banner_view.dart';
 
 /// Banner quảng cáo phía trên thanh tab.
 /// Không chiếm chỗ khi: đã gỡ quảng cáo, quảng cáo đang tắt, hoặc tải lỗi.
@@ -66,25 +66,7 @@ class _AdBannerState extends State<AdBanner> {
     return BlocListener<PremiumCubit, PremiumState>(
       listenWhen: (before, now) => before.isPremium != now.isPremium,
       listener: (_, state) => state.isPremium ? _remove() : _load(),
-      child: _buildAd(),
-    );
-  }
-
-  Widget _buildAd() {
-    final ad = _ad;
-    if (ad == null) return const SizedBox.shrink();
-    return ColoredBox(
-      color: AppColors.surface,
-      child: SizedBox(
-        width: double.infinity,
-        height: ad.size.height.toDouble(),
-        child: Center(
-          child: SizedBox(
-            width: ad.size.width.toDouble(),
-            child: AdWidget(ad: ad),
-          ),
-        ),
-      ),
+      child: _ad == null ? const SizedBox.shrink() : AdBannerView(ad: _ad!),
     );
   }
 }

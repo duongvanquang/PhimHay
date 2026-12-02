@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../common/app_http.dart';
+import '../common/app_logs.dart';
 import '../common/app_strings.dart';
 import 'api_exception.dart';
 import 'http_method.dart';
@@ -91,12 +93,12 @@ class ApiClient {
     final uri = buildUri(path, query);
     final request = http.Request(method.name.toUpperCase(), uri)
       ..headers.addAll({
-        'Accept': 'application/json',
+        AppHttp.headerAccept: AppHttp.mimeJson,
         ...defaultHeaders,
         ...headers,
       });
     if (body != null) {
-      request.headers['Content-Type'] = 'application/json; charset=utf-8';
+      request.headers[AppHttp.headerContentType] = AppHttp.mimeJsonUtf8;
       request.bodyBytes = utf8.encode(jsonEncode(body));
     }
 
@@ -107,11 +109,11 @@ class ApiClient {
     } on TimeoutException {
       throw const ApiException(AppStrings.networkTimeout);
     } catch (e) {
-      _log('${method.name.toUpperCase()} $path → lỗi mạng: $e');
+      _log(AppLogs.apiNetworkError(method.name, path, e));
       throw const ApiException(AppStrings.noNetwork);
     }
 
-    _log('${method.name.toUpperCase()} $path → ${response.statusCode}');
+    _log(AppLogs.apiResponse(method.name, path, response.statusCode));
     final status = response.statusCode;
     if (!HttpStatusCode.isSuccess(status)) {
       throw ApiException(_messageFor(status), statusCode: status);
@@ -128,10 +130,10 @@ class ApiClient {
   /// Ghép [baseUrl] + [path] + query mặc định + [query].
   Uri buildUri(String path, [Map<String, String> query = const {}]) {
     final base = Uri.parse(baseUrl);
-    final cleanPath = path.startsWith('/') ? path : '/$path';
+    final cleanPath = AppHttp.withLeadingSlash(path);
     final allQuery = {...defaultQuery, ...query};
     return base.replace(
-      path: '${base.path}$cleanPath',
+      path: AppHttp.joinPath(base.path, cleanPath),
       queryParameters: allQuery.isEmpty ? null : allQuery,
     );
   }
@@ -147,6 +149,6 @@ class ApiClient {
 
   /// Ghi log khi chạy debug. Không in query vì có thể chứa khóa API.
   void _log(String message) {
-    if (kDebugMode) debugPrint('[API] $message');
+    if (kDebugMode) debugPrint(AppLogs.api(message));
   }
 }

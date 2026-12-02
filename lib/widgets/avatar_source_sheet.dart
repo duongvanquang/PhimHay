@@ -6,6 +6,7 @@ import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../models/avatar_action.dart';
+import 'avatar_source_option.dart';
 
 /// Bảng chọn cách đổi ảnh đại diện: Chụp ảnh / Chọn từ thư viện / Xóa ảnh.
 /// Trả về lựa chọn, hoặc null nếu đóng bảng.
@@ -31,20 +32,6 @@ class AvatarSourceSheet extends StatelessWidget {
     );
   }
 
-  Widget _option(
-    BuildContext context,
-    IconData icon,
-    String label,
-    AvatarAction action, {
-    Color color = AppColors.textPrimary,
-  }) {
-    return ListTile(
-      leading: Icon(icon, color: color),
-      title: Text(label, style: AppTextStyles.primary.copyWith(color: color)),
-      onTap: () => Navigator.of(context).pop(action),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -57,24 +44,21 @@ class AvatarSourceSheet extends StatelessWidget {
               padding: EdgeInsets.all(AppSpacing.sm),
               child: Text(AppStrings.changeAvatar, style: AppTextStyles.title),
             ),
-            _option(
-              context,
-              Icons.photo_camera_outlined,
-              AppStrings.takePhoto,
-              AvatarAction.camera,
+            AvatarSourceOption(
+              icon: Icons.photo_camera_outlined,
+              label: AppStrings.takePhoto,
+              action: AvatarAction.camera,
             ),
-            _option(
-              context,
-              Icons.photo_library_outlined,
-              AppStrings.chooseFromLibrary,
-              AvatarAction.gallery,
+            AvatarSourceOption(
+              icon: Icons.photo_library_outlined,
+              label: AppStrings.chooseFromLibrary,
+              action: AvatarAction.gallery,
             ),
             if (canRemove)
-              _option(
-                context,
-                Icons.delete_outline,
-                AppStrings.removePhoto,
-                AvatarAction.remove,
+              AvatarSourceOption(
+                icon: Icons.delete_outline,
+                label: AppStrings.removePhoto,
+                action: AvatarAction.remove,
                 color: AppColors.error,
               ),
           ],

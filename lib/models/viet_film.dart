@@ -1,5 +1,8 @@
 import 'package:equatable/equatable.dart';
 
+import '../common/app_http.dart';
+import '../common/app_strings.dart';
+
 /// Phim Việt Nam xem miễn phí HỢP PHÁP: bản trọn phim do chủ sở hữu bản quyền
 /// đăng trên kênh YouTube chính thức ([channel]), phát ngay trong app bằng
 /// trình phát YouTube. [year] null khi không rõ năm sản xuất. [tmdbId] có khi
@@ -20,10 +23,11 @@ class VietFilm extends Equatable {
   final int? tmdbId;
 
   /// Tên hiển thị: "Tên (năm)", không rõ năm thì chỉ tên.
-  String get label => year == null ? title : '$title ($year)';
+  String get label =>
+      year == null ? title : AppStrings.titleWithYear(title, year!);
 
   /// Ảnh đại diện 16:9 của video trên YouTube.
-  String get thumbnailUrl => 'https://i.ytimg.com/vi/$youtubeId/hqdefault.jpg';
+  String get thumbnailUrl => AppHttp.youtubeThumbnail(youtubeId);
 
   @override
   List<Object?> get props => [youtubeId, title, channel, year, tmdbId];

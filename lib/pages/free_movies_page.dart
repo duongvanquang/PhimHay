@@ -6,6 +6,8 @@ import '../common/app_colors.dart';
 import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
+import '../common/app_hero_tags.dart';
+import '../common/app_sizes.dart';
 import '../models/movie.dart';
 import '../widgets/sliver_movie_grid.dart';
 
@@ -25,11 +27,8 @@ class FreeMoviesPage extends StatelessWidget {
     );
   }
 
-  /// Còn cách cuối danh sách chừng này (điểm ảnh) thì tải trang tiếp.
-  static const double _loadMoreExtent = 800;
-
   bool _onScroll(BuildContext context, ScrollNotification notification) {
-    if (notification.metrics.extentAfter < _loadMoreExtent) {
+    if (notification.metrics.extentAfter < AppSizes.loadMoreExtent) {
       context.read<FreeMoviesCubit>().loadMore();
     }
     return false;
@@ -53,7 +52,7 @@ class FreeMoviesPage extends StatelessWidget {
         child: BlocBuilder<FreeMoviesCubit, List<Movie>>(
           builder: (context, movies) => CustomScrollView(
             slivers: [
-              SliverMovieGrid(movies: movies, heroPrefix: 'free'),
+              SliverMovieGrid(movies: movies, heroPrefix: AppHeroTags.free),
               if (context.read<FreeMoviesCubit>().hasMore)
                 const SliverToBoxAdapter(
                   child: Padding(

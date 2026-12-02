@@ -24,7 +24,7 @@ class MovieMetaRow extends StatelessWidget {
       runSpacing: AppSpacing.s,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        if (movie.year != null) Text('${movie.year}', style: meta),
+        if (movie.year != null) Text(movie.year.toString(), style: meta),
         if (movie.isAdult)
           Container(
             padding: const EdgeInsets.symmetric(

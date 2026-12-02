@@ -18,4 +18,13 @@ class AppDurations {
   static const Duration apiTimeout = Duration(seconds: 15);
 
   static const Duration oneDay = Duration(days: 1);
+
+  /// CHỈ ĐỂ THỬ: nhắc phim hiện sau khoảng này thay vì ngày ra mắt.
+  static const Duration testReminderDelay = Duration(minutes: 1);
+
+  /// Đồng hồ đếm ngược chờ chuyển khoản nhảy mỗi giây.
+  static const Duration countdownTick = Duration(seconds: 1);
+
+  /// Đơn chuyển khoản duyệt tay hiện mã QR trong khoảng này.
+  static const Duration bankOrderShown = Duration(minutes: 30);
 }

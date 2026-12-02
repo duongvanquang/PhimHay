@@ -1,5 +1,7 @@
 import '../common/app_config.dart';
 import '../common/app_strings.dart';
+import '../common/app_tmdb.dart';
+import '../common/app_tmdb_json.dart';
 import '../models/genre.dart';
 import '../models/home_data.dart';
 import '../models/media_type.dart';
@@ -10,6 +12,7 @@ import '../services/api_exception.dart';
 import '../services/tmdb_api.dart';
 import '../common/app_durations.dart';
 import '../common/app_limits.dart';
+import '../common/app_dates.dart';
 
 /// Lấy phim lẻ / phim bộ từ TMDB và đổi thành [Movie]. Các trang chỉ gọi lớp này.
 class MovieRepository {
@@ -31,33 +34,33 @@ class MovieRepository {
     switch (type) {
       case MediaType.tv:
         return _buildHome(
-          featuredPath: '/trending/tv/week',
+          featuredPath: AppTmdb.trendingTvWeek,
           rows: {
-            AppStrings.rowTvTrending: '/trending/tv/week',
-            AppStrings.rowTvAiringToday: '/tv/airing_today',
-            AppStrings.rowTvPopular: '/tv/popular',
-            AppStrings.rowTvTopRated: '/tv/top_rated',
+            AppStrings.rowTvTrending: AppTmdb.trendingTvWeek,
+            AppStrings.rowTvAiringToday: AppTmdb.tvAiringToday,
+            AppStrings.rowTvPopular: AppTmdb.tvPopular,
+            AppStrings.rowTvTopRated: AppTmdb.tvTopRated,
           },
         );
       case MediaType.movie:
         return _buildHome(
-          featuredPath: '/trending/movie/week',
+          featuredPath: AppTmdb.trendingMovieWeek,
           rows: {
-            AppStrings.rowMovieTrending: '/trending/movie/week',
-            AppStrings.rowNowPlaying: '/movie/now_playing',
-            AppStrings.rowPopular: '/movie/popular',
-            AppStrings.rowTopRated: '/movie/top_rated',
+            AppStrings.rowMovieTrending: AppTmdb.trendingMovieWeek,
+            AppStrings.rowNowPlaying: AppTmdb.movieNowPlaying,
+            AppStrings.rowPopular: AppTmdb.moviePopular,
+            AppStrings.rowTopRated: AppTmdb.movieTopRated,
           },
         );
       case null:
         return _buildHome(
-          featuredPath: '/trending/movie/week',
+          featuredPath: AppTmdb.trendingMovieWeek,
           rows: {
-            AppStrings.rowTrending: '/trending/movie/week',
-            AppStrings.rowTvTrending: '/trending/tv/week',
-            AppStrings.rowNowPlaying: '/movie/now_playing',
-            AppStrings.rowTvPopular: '/tv/popular',
-            AppStrings.rowTopRated: '/movie/top_rated',
+            AppStrings.rowTrending: AppTmdb.trendingMovieWeek,
+            AppStrings.rowTvTrending: AppTmdb.trendingTvWeek,
+            AppStrings.rowNowPlaying: AppTmdb.movieNowPlaying,
+            AppStrings.rowTvPopular: AppTmdb.tvPopular,
+            AppStrings.rowTopRated: AppTmdb.movieTopRated,
           },
         );
     }
@@ -67,27 +70,30 @@ class MovieRepository {
   Future<List<Genre>> loadGenres() async {
     final cached = _movieGenres;
     if (cached != null) return cached;
-    final json = await _api.get('/genre/movie/list');
+    final json = await _api.get(AppTmdb.genreMovieList);
     return _movieGenres = _parseGenres(json);
   }
 
   /// Phim phổ biến thuộc một thể loại.
   Future<List<Movie>> loadByGenre(Genre genre) => _list(
-    '/discover/movie',
-    query: {'with_genres': '${genre.id}', 'sort_by': 'popularity.desc'},
+    AppTmdb.discoverMovie,
+    query: {
+      AppTmdb.paramWithGenres: genre.id.toString(),
+      AppTmdb.paramSortBy: AppTmdb.sortPopularityDesc,
+    },
   );
 
   /// Phim sắp ra mắt (khởi chiếu từ ngày mai trở đi), được chú ý nhiều nhất,
   /// xếp theo ngày chiếu gần nhất lên trước.
   Future<List<Movie>> loadUpcoming() async {
     final tomorrow = DateTime.now().add(AppDurations.oneDay);
-    final from = tomorrow.toIso8601String().split('T').first; // yyyy-MM-dd
+    final from = AppDates.isoDay(tomorrow);
     final movies = await _list(
-      '/discover/movie',
+      AppTmdb.discoverMovie,
       query: {
-        'primary_release_date.gte': from,
-        'sort_by': 'popularity.desc',
-        'include_adult': 'false',
+        AppTmdb.paramReleaseDateFrom: from,
+        AppTmdb.paramSortBy: AppTmdb.sortPopularityDesc,
+        AppTmdb.paramIncludeAdult: AppTmdb.falseValue,
       },
     );
     final far = DateTime.utc(AppLimits.unknownReleaseYear);
@@ -100,45 +106,50 @@ class MovieRepository {
     final text = query.trim();
     if (text.isEmpty) return const [];
     final movies = await _list(
-      '/search/multi',
-      query: {'query': text, 'include_adult': 'false'},
+      AppTmdb.searchMulti,
+      query: {
+        AppTmdb.paramQuery: text,
+        AppTmdb.paramIncludeAdult: AppTmdb.falseValue,
+      },
     );
     return movies;
   }
 
   /// Thông tin đầy đủ: thể loại, thời lượng, mô tả (tiếng Anh nếu chưa có tiếng Việt).
   Future<Movie> loadDetails(Movie movie) async {
-    final path = '/${movie.mediaType.path}/${movie.id}';
+    final path = AppTmdb.detailPath(movie.mediaType.path, movie.id);
     final json = await _api.get(path);
-    if ((json['overview'] as String? ?? '').trim().isEmpty) {
+    if ((json[AppTmdbJson.overview] as String? ?? AppStrings.empty)
+        .trim()
+        .isEmpty) {
       final english = await _api.get(
         path,
         language: AppConfig.tmdbFallbackLanguage,
       );
-      json['overview'] = english['overview'];
+      json[AppTmdbJson.overview] = english[AppTmdbJson.overview];
     }
     return Movie.fromJson(json, mediaType: movie.mediaType);
   }
 
   /// Phim gợi ý tương tự; nếu TMDB không có gợi ý thì lấy phim cùng loại.
   Future<List<Movie>> loadSimilar(Movie movie) async {
-    final base = '/${movie.mediaType.path}/${movie.id}';
+    final base = AppTmdb.detailPath(movie.mediaType.path, movie.id);
     final recommended = await _list(
-      '$base/recommendations',
+      AppTmdb.recommendationsPath(base),
       type: movie.mediaType,
     );
     if (recommended.isNotEmpty) return recommended;
-    return _list('$base/similar', type: movie.mediaType);
+    return _list(AppTmdb.similarPath(base), type: movie.mediaType);
   }
 
   /// Trailer YouTube phù hợp nhất của phim; null nếu phim chưa có video.
   /// Ưu tiên: trailer > teaser > video khác; chính thức; tiếng Việt trước.
   Future<Video?> loadTrailer(Movie movie) async {
     final json = await _api.get(
-      '/${movie.mediaType.path}/${movie.id}/videos',
-      query: {'include_video_language': AppConfig.tmdbVideoLanguages},
+      AppTmdb.videosPath(movie.mediaType.path, movie.id),
+      query: {AppTmdb.paramVideoLanguage: AppConfig.tmdbVideoLanguages},
     );
-    final videos = (json['results'] as List? ?? const [])
+    final videos = (json[AppTmdbJson.results] as List? ?? const [])
         .cast<Map<String, dynamic>>()
         .map(Video.fromJson)
         .where((v) => v.isYouTube)
@@ -164,17 +175,17 @@ class MovieRepository {
   Future<void> rate(Movie movie, int stars) async {
     final sessionId = await _loadGuestSession();
     await _api.post(
-      '/${movie.mediaType.path}/${movie.id}/rating',
-      query: {'guest_session_id': sessionId},
-      body: {'value': stars * AppLimits.pointsPerStar},
+      AppTmdb.ratingPath(movie.mediaType.path, movie.id),
+      query: {AppTmdb.paramGuestSessionId: sessionId},
+      body: {AppTmdbJson.ratingValue: stars * AppLimits.pointsPerStar},
     );
   }
 
   Future<String> _loadGuestSession() async {
     final cached = _guestSessionId;
     if (cached != null) return cached;
-    final json = await _api.get('/authentication/guest_session/new');
-    final sessionId = json['guest_session_id'];
+    final json = await _api.get(AppTmdb.guestSessionNew);
+    final sessionId = json[AppTmdbJson.guestSessionId];
     if (sessionId is! String) {
       throw const ApiException(AppStrings.invalidResponse);
     }
@@ -214,21 +225,26 @@ class MovieRepository {
   }) async {
     final genreNames = await _loadGenreNames();
     final json = await _api.get(path, query: query);
-    final results = (json['results'] as List? ?? const [])
+    final results = (json[AppTmdbJson.results] as List? ?? const [])
         .cast<Map<String, dynamic>>()
         .where((item) {
-          final mediaType = item['media_type'];
-          return mediaType == null || mediaType == 'movie' || mediaType == 'tv';
+          final mediaType = item[AppTmdbJson.mediaType];
+          return mediaType == null ||
+              mediaType == AppTmdb.movie ||
+              mediaType == AppTmdb.tv;
         });
 
     // Đường dẫn /tv/... trả về phim bộ dù không ghi media_type.
-    final pathType = type ?? (path.contains('/tv') ? MediaType.tv : null);
+    final pathType =
+        type ?? (path.contains(AppTmdb.tvPathMarker) ? MediaType.tv : null);
     return results
         .map(
           (item) => Movie.fromJson(
             item,
             genreNames: genreNames,
-            mediaType: item.containsKey('media_type') ? null : pathType,
+            mediaType: item.containsKey(AppTmdbJson.mediaType)
+                ? null
+                : pathType,
           ),
         )
         .where((movie) => movie.posterUrl != null)
@@ -239,8 +255,8 @@ class MovieRepository {
     final cached = _genreNames;
     if (cached != null) return cached;
     final lists = await Future.wait([
-      _api.get('/genre/movie/list'),
-      _api.get('/genre/tv/list'),
+      _api.get(AppTmdb.genreMovieList),
+      _api.get(AppTmdb.genreTvList),
     ]);
     _movieGenres ??= _parseGenres(lists.first);
     return _genreNames = {
@@ -250,7 +266,7 @@ class MovieRepository {
   }
 
   List<Genre> _parseGenres(Map<String, dynamic> json) =>
-      (json['genres'] as List? ?? const [])
+      (json[AppTmdbJson.genres] as List? ?? const [])
           .cast<Map<String, dynamic>>()
           .map(Genre.fromJson)
           .toList();

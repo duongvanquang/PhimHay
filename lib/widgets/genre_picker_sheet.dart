@@ -14,6 +14,7 @@ import 'error_view.dart';
 import '../common/app_limits.dart';
 import 'app_shimmer.dart';
 import 'skeletons/text_lines_skeleton.dart';
+import 'genre_tile.dart';
 
 /// Bảng chọn thể loại trượt từ dưới lên, danh sách lấy bằng [GenresCubit].
 /// Trả về thể loại được chọn, hoặc null nếu đóng bảng.
@@ -70,14 +71,16 @@ class GenrePickerSheet extends StatelessWidget {
                   }
                   if (state.status.isFailure) {
                     return ErrorView(
-                      message: state.errorMessage ?? '',
+                      message: state.errorMessage ?? AppStrings.empty,
                       onRetry: context.read<GenresCubit>().load,
                     );
                   }
                   return ListView.builder(
                     itemCount: state.genres.length,
-                    itemBuilder: (context, i) =>
-                        _genreTile(context, state.genres[i]),
+                    itemBuilder: (context, i) => GenreTile(
+                      genre: state.genres[i],
+                      isSelected: state.genres[i].id == selected?.id,
+                    ),
                   );
                 },
               ),
@@ -85,20 +88,6 @@ class GenrePickerSheet extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _genreTile(BuildContext context, Genre genre) {
-    final isSelected = genre.id == selected?.id;
-    return ListTile(
-      title: Text(
-        genre.name,
-        style: isSelected ? AppTextStyles.link : AppTextStyles.primary,
-      ),
-      trailing: isSelected
-          ? const Icon(Icons.check, color: AppColors.primary)
-          : null,
-      onTap: () => Navigator.of(context).pop(genre),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/notification_settings.dart';
 import '../../services/notification_service.dart';
+import '../../common/app_storage_keys.dart';
 
 /// Cài đặt thông báo (lưu trên máy).
 /// Lần đầu [init]: hỏi quyền một lần — cho phép thì bật cả hai, từ chối thì tắt
@@ -15,9 +16,9 @@ class NotificationSettingsCubit extends Cubit<NotificationSettings> {
 
   final NotificationService _service;
 
-  static const String _kNewMovies = 'notif_new_movies';
-  static const String _kReminders = 'notif_reminders';
-  static const String _kAsked = 'notif_asked';
+  static const String _kNewMovies = AppStorageKeys.notifNewMovies;
+  static const String _kReminders = AppStorageKeys.notifReminders;
+  static const String _kAsked = AppStorageKeys.notifAsked;
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();

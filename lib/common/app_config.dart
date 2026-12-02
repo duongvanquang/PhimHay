@@ -107,4 +107,12 @@ class AppConfig {
     'HTTP_USER_AGENT',
     defaultValue: 'FlutterMovieApp/1.0',
   );
+
+  // ===== Firebase Emulator (chỉ khi thử trên máy) =====
+  /// Máy ảo Android gọi máy tính qua 10.0.2.2; simulator iOS / web dùng
+  /// localhost.
+  static const String emulatorHostAndroid = '10.0.2.2';
+  static const String emulatorHost = 'localhost';
+  static const int functionsEmulatorPort = 5001;
+  static const int firestoreEmulatorPort = 8080;
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../common/app_strings.dart';
+import '../common/app_hero_tags.dart';
 import '../widgets/sliver_my_list_grid.dart';
 import '../widgets/tab_title.dart';
 
@@ -15,7 +16,7 @@ class MyListPage extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(child: TabTitle(title: AppStrings.myListFull)),
-          SliverMyListGrid(heroPrefix: 'mylist'),
+          SliverMyListGrid(heroPrefix: AppHeroTags.myList),
         ],
       ),
     );

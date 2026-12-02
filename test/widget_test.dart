@@ -18,12 +18,14 @@ import 'package:flutter_2026/pages/main_page.dart';
 import 'package:flutter_2026/pages/movie_detail_page.dart';
 import 'package:flutter_2026/pages/register_page.dart';
 import 'package:flutter_2026/services/ad_service.dart';
+import 'package:flutter_2026/services/my_list_repository.dart';
 import 'package:flutter_2026/widgets/movie_poster.dart';
 import 'package:flutter_2026/widgets/skeletons/home_skeleton.dart';
 import 'package:flutter_2026/widgets/sliver_movie_grid.dart';
 
 import 'fakes/fake_admin_repository.dart';
 import 'fakes/fake_bank_order_service.dart';
+import 'fakes/fake_my_list_repository.dart';
 import 'fakes/fake_notification_service.dart';
 import 'fakes/fake_premium_repository.dart';
 import 'fakes/fake_premium_store.dart';
@@ -294,6 +296,68 @@ void main() {
       await tester.tap(find.text(AppStrings.myList).last);
       await tester.pump();
       expect(find.text(AppStrings.addedToList), findsWidgets);
+    });
+
+    testWidgets('Lưu phim không được (máy chủ chặn) → báo lỗi, nút về như cũ', (
+      tester,
+    ) async {
+      useIphoneSize(tester);
+      final lists = FakeMyListRepository()
+        ..failNext = const MyListSaveException('permission-denied');
+      await tester.pumpWidget(
+        testApp(
+          const MainPage(),
+          repository: fakeRepository(),
+          myListRepository: lists,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.info));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(AppStrings.myList).last);
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.myListSaveFailed), findsOneWidget);
+      expect(find.text(AppStrings.addedToList), findsNothing);
+      expect(lists.keysOf(testUserId), isEmpty);
+    });
+
+    testWidgets('Tắt app mở lại: Danh sách của tôi vẫn còn phim đã lưu', (
+      tester,
+    ) async {
+      useIphoneSize(tester);
+      final lists = FakeMyListRepository();
+      Widget open(Key key) => KeyedSubtree(
+        key: key,
+        child: testApp(
+          const MainPage(),
+          repository: fakeRepository(),
+          myListRepository: lists,
+        ),
+      );
+
+      await tester.pumpWidget(open(const ValueKey('lần 1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.info));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.myList).last);
+      await tester.pumpAndSettle();
+
+      // Mở lại app (mọi Cubit tạo mới, chỉ còn dữ liệu trên máy chủ).
+      await tester.pumpWidget(open(const ValueKey('lần 2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.bookmark_border).last);
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.myListEmpty), findsNothing);
+      expect(
+        tester
+            .element(find.byType(MainPage))
+            .read<MyListCubit>()
+            .state
+            .map((m) => m.title),
+        [FakeTmdbClient.featuredTitle],
+      );
     });
 
     testWidgets('Chip Phim bộ tải các hàng phim bộ', (tester) async {

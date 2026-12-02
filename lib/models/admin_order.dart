@@ -1,3 +1,5 @@
+import '../common/app_config.dart';
+
 /// Đơn chuyển khoản chờ duyệt trong trang Quản trị.
 class AdminOrder {
   const AdminOrder({
@@ -6,7 +8,7 @@ class AdminOrder {
     required this.email,
     required this.amount,
     required this.createdAt,
-    this.productId = 'phimhay_remove_ads',
+    this.productId = AppConfig.removeAdsProductId,
   });
 
   /// Nội dung chuyển khoản người mua phải ghi.

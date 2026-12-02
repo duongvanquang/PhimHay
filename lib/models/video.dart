@@ -1,3 +1,7 @@
+import '../common/app_strings.dart';
+import '../common/app_tmdb.dart';
+import '../common/app_tmdb_json.dart';
+
 /// Một video của phim trên TMDB (trailer, teaser...). Hiện chỉ dùng video YouTube.
 class Video {
   const Video({
@@ -10,12 +14,12 @@ class Video {
   });
 
   factory Video.fromJson(Map<String, dynamic> json) => Video(
-    key: json['key'] as String? ?? '',
-    name: json['name'] as String? ?? '',
-    site: json['site'] as String? ?? '',
-    type: json['type'] as String? ?? '',
-    isOfficial: json['official'] as bool? ?? false,
-    language: json['iso_639_1'] as String? ?? '',
+    key: json[AppTmdbJson.videoKey] as String? ?? AppStrings.empty,
+    name: json[AppTmdbJson.videoName] as String? ?? AppStrings.empty,
+    site: json[AppTmdbJson.videoSite] as String? ?? AppStrings.empty,
+    type: json[AppTmdbJson.videoType] as String? ?? AppStrings.empty,
+    isOfficial: json[AppTmdbJson.videoOfficial] as bool? ?? false,
+    language: json[AppTmdbJson.videoLanguage] as String? ?? AppStrings.empty,
   );
 
   /// Mã video trên YouTube (phần sau `watch?v=`).
@@ -26,7 +30,7 @@ class Video {
   final bool isOfficial;
   final String language;
 
-  bool get isYouTube => site == 'YouTube' && key.isNotEmpty;
-  bool get isTrailer => type == 'Trailer';
-  bool get isTeaser => type == 'Teaser';
+  bool get isYouTube => site == AppTmdb.siteYouTube && key.isNotEmpty;
+  bool get isTrailer => type == AppTmdb.typeTrailer;
+  bool get isTeaser => type == AppTmdb.typeTeaser;
 }

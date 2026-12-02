@@ -51,7 +51,4 @@ class AppPlayback {
     }
     return VideoPlayerPage.open(context, sources: sources, title: movie.title);
   }
-
-  static Future<void> openTrailer(BuildContext context, Movie movie) =>
-      TrailerPage.open(context, movie);
 }

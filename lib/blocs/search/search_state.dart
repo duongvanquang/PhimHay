@@ -2,11 +2,12 @@ import 'package:equatable/equatable.dart';
 
 import '../../models/movie.dart';
 import '../load_status.dart';
+import '../../common/app_strings.dart';
 
 /// Kết quả tìm kiếm. [LoadStatus.initial] = chưa gõ gì.
 class SearchState extends Equatable {
   const SearchState({
-    this.query = '',
+    this.query = AppStrings.empty,
     this.status = LoadStatus.initial,
     this.movies = const [],
     this.errorMessage,

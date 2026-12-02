@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../common/app_colors.dart';
 import '../common/app_limits.dart';
 import '../common/app_sizes.dart';
+import '../common/app_keys.dart';
 
 /// Hàng sao để chấm điểm (1 đến [AppLimits.maxStars]). Bấm sao thứ n = chấm n sao.
 class StarRatingBar extends StatelessWidget {
@@ -24,7 +25,7 @@ class StarRatingBar extends StatelessWidget {
       children: [
         for (var star = AppLimits.firstStar; star <= AppLimits.maxStars; star++)
           IconButton(
-            key: ValueKey('star-$star'),
+            key: AppKeys.star(star),
             iconSize: AppSizes.iconStar,
             onPressed: () => onChanged(star),
             icon: selected != null && star <= selected

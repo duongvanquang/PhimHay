@@ -1,3 +1,4 @@
+import '../common/app_auth_error_codes.dart';
 import '../common/app_strings.dart';
 import '../common/validators.dart';
 
@@ -7,25 +8,25 @@ class AuthErrorMessages {
 
   static String fromCode(String code) {
     switch (code) {
-      case 'invalid-email':
+      case AppAuthErrorCodes.invalidEmail:
         return AppStrings.emailInvalid;
-      case 'user-disabled':
+      case AppAuthErrorCodes.userDisabled:
         return AppStrings.accountDisabled;
-      case 'user-not-found':
-      case 'wrong-password':
-      case 'invalid-credential':
+      case AppAuthErrorCodes.userNotFound:
+      case AppAuthErrorCodes.wrongPassword:
+      case AppAuthErrorCodes.invalidCredential:
         return AppStrings.wrongCredentials;
-      case 'email-already-in-use':
+      case AppAuthErrorCodes.emailAlreadyInUse:
         return AppStrings.emailInUse;
-      case 'weak-password':
+      case AppAuthErrorCodes.weakPassword:
         return AppStrings.passwordTooShort(Validators.minPasswordLength);
-      case 'account-exists-with-different-credential':
+      case AppAuthErrorCodes.accountExistsWithDifferentCredential:
         return AppStrings.accountExistsOtherMethod;
-      case 'too-many-requests':
+      case AppAuthErrorCodes.tooManyRequests:
         return AppStrings.tooManyAttempts;
-      case 'network-request-failed':
+      case AppAuthErrorCodes.networkRequestFailed:
         return AppStrings.noNetwork;
-      case 'operation-not-allowed':
+      case AppAuthErrorCodes.operationNotAllowed:
         return AppStrings.signInMethodDisabled;
       default:
         return AppStrings.unknownError(code);

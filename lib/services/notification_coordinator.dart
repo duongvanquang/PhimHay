@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../blocs/notifications/notification_inbox_cubit.dart';
 import '../blocs/notifications/notification_settings_cubit.dart';
 import '../common/app_config.dart';
+import '../common/app_durations.dart';
+import '../common/app_storage_keys.dart';
 import '../models/app_notification.dart';
 import '../models/movie.dart';
 import '../models/release_reminder.dart';
@@ -27,14 +29,32 @@ class NotificationCoordinator {
     DateTime Function()? clock,
     this._testSoon = AppConfig.notifTestSoon,
     Timer Function(Duration after, void Function() run)? timer,
+    Stream<List<Movie>>? savedLists,
+    List<Movie> initialSaved = const [],
   }) : _clock = clock ?? DateTime.now,
-       _timer = timer ?? Timer.new {
+       _timer = timer ?? Timer.new,
+       _saved = initialSaved {
     // Nghe NGAY từ lúc mở app (trước cả trang đăng nhập): không lỡ lần bấm
     // thông báo nào.
     _subs
       ..add(_service.received.listen(_onReceived))
       ..add(_service.opened.listen(_open));
+    // "Danh sách của tôi" đổi (lưu / bỏ lưu, đăng nhập, đăng xuất) → hẹn / hủy
+    // nhắc. Nghe ở cấp app nên đăng xuất (trang chủ đã đóng) vẫn hủy nhắc của
+    // tài khoản cũ.
+    if (savedLists != null) {
+      _subs.add(
+        savedLists.listen((after) {
+          final before = _saved;
+          _saved = after;
+          unawaited(onMyListChanged(before, after));
+        }),
+      );
+    }
   }
+
+  /// Danh sách đã lưu lần trước (để biết phim nào vừa lưu / bỏ lưu).
+  List<Movie> _saved;
 
   final Timer Function(Duration after, void Function() run) _timer;
   Timer? _dueTimer;
@@ -52,8 +72,6 @@ class NotificationCoordinator {
   /// ra mắt.
   final bool _testSoon;
 
-  static const String _kPending = 'notif_pending_reminders';
-
   final List<StreamSubscription<Object?>> _subs = [];
   void Function(NotificationTarget)? _opener;
   NotificationTarget? _waiting;
@@ -70,8 +88,20 @@ class NotificationCoordinator {
   /// rồi hẹn đồng hồ để nhắc tới giờ lúc app đang mở cũng vào chuông ngay.
   Future<void> refresh() async {
     await _inbox.load();
-    await _moveDueReminders();
-    await _armTimer();
+    await _serial(() async {
+      await _moveDueReminders();
+      await _armTimer();
+    });
+  }
+
+  /// Việc đọc / ghi danh sách nhắc chờ chạy lần lượt: hai lần đổi liền nhau
+  /// (vd Firestore gửi bản cache rồi bản máy chủ) không ghi đè mất nhắc.
+  Future<void> _queue = Future<void>.value();
+
+  Future<void> _serial(Future<void> Function() run) {
+    final next = _queue.then((_) => run());
+    _queue = next.catchError((Object _) {});
+    return next;
   }
 
   /// Bật / tắt "Nhắc khi phim đã lưu ra mắt". Tắt: hủy ĐÚNG các nhắc đã hẹn
@@ -79,7 +109,7 @@ class NotificationCoordinator {
   Future<void> remindersChanged({
     required bool on,
     required List<Movie> saved,
-  }) async {
+  }) => _serial(() async {
     if (!on) {
       for (final r in await _readPending()) {
         await _service.cancel(r.id);
@@ -89,22 +119,31 @@ class NotificationCoordinator {
       return;
     }
     await _schedule(ReleaseReminders.diff(const [], saved, _clock()).schedule);
-  }
+  });
 
-  Future<void> onMyListChanged(List<Movie> before, List<Movie> after) async {
-    final change = ReleaseReminders.diff(before, after, _clock());
-    var pending = await _readPending();
-    for (final id in change.cancel) {
-      await _service.cancel(id);
-      pending = [
-        for (final r in pending)
-          if (r.id != id) r,
-      ];
-    }
-    await _writePending(pending);
-    if (_settings.state.savedReminders) await _schedule(change.schedule);
-    await _armTimer();
-  }
+  Future<void> onMyListChanged(List<Movie> before, List<Movie> after) =>
+      _serial(() async {
+        final change = ReleaseReminders.diff(before, after, _clock());
+        final pending = await _readPending();
+        // Hủy cả nhắc còn treo của phim KHÔNG có trong danh sách mới (từ bản
+        // cũ, hay của tài khoản trước chưa kịp tải danh sách), không chỉ phim
+        // vừa bỏ lưu.
+        final keep = {for (final m in after) ReleaseReminders.idFor(m)};
+        final cancel = {
+          ...change.cancel,
+          for (final r in pending)
+            if (!keep.contains(r.id)) r.id,
+        };
+        for (final id in cancel) {
+          await _service.cancel(id);
+        }
+        await _writePending([
+          for (final r in pending)
+            if (!cancel.contains(r.id)) r,
+        ]);
+        if (_settings.state.savedReminders) await _schedule(change.schedule);
+        await _armTimer();
+      });
 
   Future<void> _schedule(List<ReleaseReminder> planned) async {
     var pending = await _readPending();
@@ -130,17 +169,22 @@ class NotificationCoordinator {
         if (r.at.isAfter(now)) r.at,
     ]..sort();
     if (upcoming.isEmpty) return;
-    _dueTimer = _timer(upcoming.first.difference(now), () async {
-      await _moveDueReminders();
-      await _armTimer();
-    });
+    _dueTimer = _timer(
+      upcoming.first.difference(now),
+      () => unawaited(
+        _serial(() async {
+          await _moveDueReminders();
+          await _armTimer();
+        }),
+      ),
+    );
   }
 
   ReleaseReminder _soon(ReleaseReminder r) => ReleaseReminder(
     id: r.id,
     title: r.title,
     body: r.body,
-    at: _clock().add(const Duration(minutes: 1)),
+    at: _clock().add(AppDurations.testReminderDelay),
     movieId: r.movieId,
     mediaType: r.mediaType,
   );
@@ -188,7 +232,7 @@ class NotificationCoordinator {
 
   static Future<List<ReleaseReminder>> _readPending() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kPending);
+    final raw = prefs.getString(AppStorageKeys.notifPendingReminders);
     if (raw == null) return [];
     try {
       return [
@@ -203,7 +247,7 @@ class NotificationCoordinator {
   static Future<void> _writePending(List<ReleaseReminder> list) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
-      _kPending,
+      AppStorageKeys.notifPendingReminders,
       jsonEncode([for (final r in list) r.toJson()]),
     );
   }

@@ -46,4 +46,4 @@ function buildMessage(picked) {
   };
 }
 
-module.exports = { planWeekly, buildMessage, TOPIC };
+module.exports = { planWeekly, buildMessage };

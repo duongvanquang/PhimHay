@@ -4,7 +4,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../common/app_bank_order.dart';
+import '../common/app_bank_status.dart';
 import '../common/app_config.dart';
+import '../common/app_durations.dart';
+import '../common/app_firestore.dart';
+import '../common/app_limits.dart';
+import '../common/app_logs.dart';
+import '../common/app_strings.dart';
 import '../models/bank_order.dart';
 
 /// Vì sao không tạo được đơn chuyển khoản.
@@ -22,7 +29,7 @@ class BankOrderException implements Exception {
   final BankOrderFailure failure;
 
   @override
-  String toString() => 'BankOrderException(${failure.name})';
+  String toString() => AppLogs.bankOrderException(failure.name);
 }
 
 /// Trạng thái đơn trên server: 'pending', 'underpaid', 'paid', 'refund'.
@@ -59,23 +66,27 @@ class FirebaseBankOrderService implements BankOrderService {
 
   final FirebaseFunctions? _functions;
 
-  static const String region = 'asia-southeast1';
+  static const String region = AppBankOrder.region;
 
   FirebaseFunctions get _api =>
       _functions ?? FirebaseFunctions.instanceFor(region: region);
 
   @override
-  Future<BankOrder> create(String productId) =>
-      _call('bankOrderCreate', {'productId': productId}, BankOrder.fromMap);
+  Future<BankOrder> create(String productId) => _call(
+    AppBankOrder.createFunction,
+    {AppFirestore.productId: productId},
+    BankOrder.fromMap,
+  );
 
   @override
   Future<BankOrderStatus> status(String code) => _call(
-    'bankOrderGet',
-    {'code': code},
+    AppBankOrder.getFunction,
+    {AppFirestore.code: code},
     (m) => BankOrderStatus(
-      status: m['status']! as String,
-      amount: (m['amount']! as num).toInt(),
-      paidTotal: ((m['paidTotal'] as num?) ?? 0).toInt(),
+      status: m[AppFirestore.status]! as String,
+      amount: (m[AppFirestore.amount]! as num).toInt(),
+      paidTotal: ((m[AppFirestore.paidTotal] as num?) ?? AppLimits.none)
+          .toInt(),
     ),
   );
 
@@ -91,10 +102,10 @@ class FirebaseBankOrderService implements BankOrderService {
       return parse(result.data);
     } on FirebaseFunctionsException catch (e) {
       throw BankOrderException(switch (e.code) {
-        'already-exists' => BankOrderFailure.alreadyPremium,
-        'failed-precondition' => BankOrderFailure.notConfigured,
-        'resource-exhausted' => BankOrderFailure.tooManyOrders,
-        'unauthenticated' => BankOrderFailure.notSignedIn,
+        AppBankOrder.errorAlreadyExists => BankOrderFailure.alreadyPremium,
+        AppBankOrder.errorFailedPrecondition => BankOrderFailure.notConfigured,
+        AppBankOrder.errorResourceExhausted => BankOrderFailure.tooManyOrders,
+        AppBankOrder.errorUnauthenticated => BankOrderFailure.notSignedIn,
         _ => BankOrderFailure.unknown,
       });
     } catch (_) {
@@ -115,17 +126,18 @@ class FirestoreBankOrderService implements BankOrderService {
   FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
   FirebaseAuth get _users => _auth ?? FirebaseAuth.instance;
 
-  static const _letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  static const Duration _shownFor = Duration(minutes: 30);
-  static const Duration _timeout = Duration(seconds: 15);
-
   @override
   bool get isManual => true;
 
   /// "PHM" + 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I). Phải khớp firestore.rules.
   static String makeCode([Random? random]) {
     final r = random ?? Random.secure();
-    return 'PHM${List.generate(8, (_) => _letters[r.nextInt(_letters.length)]).join()}';
+    const letters = AppBankOrder.codeAlphabet;
+    final suffix = List.generate(
+      AppBankOrder.codeLength,
+      (_) => letters[r.nextInt(letters.length)],
+    ).join();
+    return AppBankOrder.codePrefix + suffix;
   }
 
   @override
@@ -138,26 +150,29 @@ class FirestoreBankOrderService implements BankOrderService {
       throw const BankOrderException(BankOrderFailure.notSignedIn);
     }
     try {
-      if ((await _db.doc('premium/${user.uid}').get().timeout(_timeout))
+      if ((await _db
+              .doc(AppFirestore.premiumDoc(user.uid))
+              .get()
+              .timeout(AppDurations.apiTimeout))
           .exists) {
         throw const BankOrderException(BankOrderFailure.alreadyPremium);
       }
       final code = makeCode();
       await _db
-          .doc('bankOrders/$code')
+          .doc(AppFirestore.bankOrderDoc(code))
           .set({
-            'uid': user.uid,
-            'email': user.email ?? '',
-            'productId': productId,
-            'amount': AppConfig.removeAdsBankPrice,
-            'status': 'pending',
-            'createdAt': FieldValue.serverTimestamp(),
+            AppFirestore.uid: user.uid,
+            AppFirestore.email: user.email ?? AppStrings.empty,
+            AppFirestore.productId: productId,
+            AppFirestore.amount: AppConfig.removeAdsBankPrice,
+            AppFirestore.status: AppBankStatus.pending,
+            AppFirestore.createdAt: FieldValue.serverTimestamp(),
           })
-          .timeout(_timeout);
+          .timeout(AppDurations.apiTimeout);
       return BankOrder(
         code: code,
         amount: AppConfig.removeAdsBankPrice,
-        expires: DateTime.now().add(_shownFor),
+        expires: DateTime.now().add(AppDurations.bankOrderShown),
         bin: AppConfig.bankBin,
         account: AppConfig.bankAccount,
         bank: AppConfig.bankName,
@@ -174,17 +189,19 @@ class FirestoreBankOrderService implements BankOrderService {
   Future<BankOrderStatus> status(String code) async {
     try {
       final snap = await _db
-          .doc('bankOrders/$code')
+          .doc(AppFirestore.bankOrderDoc(code))
           .get(const GetOptions(source: Source.server))
-          .timeout(_timeout);
-      final status = '${snap.data()?['status'] ?? 'pending'}';
+          .timeout(AppDurations.apiTimeout);
+      final status =
+          (snap.data()?[AppFirestore.status] ?? AppBankStatus.pending)
+              .toString();
       final amount =
-          (snap.data()?['amount'] as num?)?.toInt() ??
+          (snap.data()?[AppFirestore.amount] as num?)?.toInt() ??
           AppConfig.removeAdsBankPrice;
       return BankOrderStatus(
         status: status,
         amount: amount,
-        paidTotal: status == 'paid' ? amount : 0,
+        paidTotal: status == AppBankStatus.paid ? amount : AppLimits.none,
       );
     } catch (_) {
       throw const BankOrderException(BankOrderFailure.unknown);

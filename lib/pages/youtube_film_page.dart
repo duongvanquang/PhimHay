@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../common/app_colors.dart';
 import '../common/app_limits.dart';
-import '../common/app_sizes.dart';
 import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../models/viet_film.dart';
+import '../widgets/embedded_youtube_player.dart';
 
 /// Phát TRỌN PHIM Việt Nam ngay trong app, bằng trình phát YouTube nhúng
 /// (video do chủ sở hữu bản quyền đăng trên kênh chính thức).
@@ -28,7 +27,7 @@ class YoutubeFilmPage extends StatelessWidget {
   static void resetPlayer() => playerBuilder = _defaultPlayer;
 
   static Widget _defaultPlayer(String youtubeId) =>
-      _YoutubePlayerView(key: ValueKey(youtubeId), youtubeId: youtubeId);
+      EmbeddedYoutubePlayer(key: ValueKey(youtubeId), youtubeId: youtubeId);
 
   @override
   Widget build(BuildContext context) {
@@ -66,40 +65,4 @@ class YoutubeFilmPage extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Trình phát YouTube nhúng thật (gói youtube_player_iframe), tự phát ngay.
-class _YoutubePlayerView extends StatefulWidget {
-  const _YoutubePlayerView({super.key, required this.youtubeId});
-
-  final String youtubeId;
-
-  @override
-  State<_YoutubePlayerView> createState() => _YoutubePlayerViewState();
-}
-
-class _YoutubePlayerViewState extends State<_YoutubePlayerView> {
-  late final YoutubePlayerController _controller =
-      YoutubePlayerController.fromVideoId(
-        videoId: widget.youtubeId,
-        autoPlay: true,
-        params: const YoutubePlayerParams(
-          showFullscreenButton: true,
-          strictRelatedVideos: true,
-          playsInline: true,
-        ),
-      );
-
-  @override
-  void dispose() {
-    _controller.close();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => YoutubePlayer(
-    controller: _controller,
-    aspectRatio: AppSizes.backdropAspectRatio,
-    backgroundColor: AppColors.textOnLight,
-  );
 }

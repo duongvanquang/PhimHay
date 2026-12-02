@@ -62,8 +62,10 @@ class FeaturedBanner extends StatelessWidget {
                 Text(
                   [
                     if (movie.genres.isNotEmpty)
-                      movie.genres.take(AppLimits.bannerGenres).join(', '),
-                    if (movie.year != null) '${movie.year}',
+                      movie.genres
+                          .take(AppLimits.bannerGenres)
+                          .join(AppStrings.listSeparator),
+                    ?movie.year?.toString(),
                   ].join(AppStrings.metaSeparator),
                   style: AppTextStyles.caption,
                 ),

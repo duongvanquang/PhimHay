@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../blocs/notifications/notification_inbox_cubit.dart';
 import '../common/app_colors.dart';
 import '../common/app_strings.dart';
+import '../common/app_limits.dart';
 import '../models/app_notification.dart';
 import '../pages/notifications_page.dart';
 
@@ -12,22 +13,22 @@ import '../pages/notifications_page.dart';
 class NotificationBell extends StatelessWidget {
   const NotificationBell({super.key});
 
-  static const int _maxCount = 9;
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NotificationInboxCubit, List<AppNotification>>(
-      builder: (context, list) {
-        final unread = list.where((n) => !n.read).length;
+      builder: (context, _) {
+        final unread = context.read<NotificationInboxCubit>().unreadCount;
         return IconButton(
           tooltip: AppStrings.notifications,
           onPressed: () => NotificationsPage.open(context),
           icon: Badge(
-            isLabelVisible: unread > 0,
+            isLabelVisible: unread > AppLimits.none,
             backgroundColor: AppColors.primary,
-            label: Text(unread > _maxCount ? '$_maxCount+' : '$unread'),
+            label: Text(AppStrings.badgeCount(unread)),
             child: Icon(
-              unread > 0 ? Icons.notifications : Icons.notifications_none,
+              unread > AppLimits.none
+                  ? Icons.notifications
+                  : Icons.notifications_none,
               color: AppColors.textPrimary,
             ),
           ),

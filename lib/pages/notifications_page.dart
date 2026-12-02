@@ -7,6 +7,7 @@ import '../common/app_sizes.dart';
 import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
+import '../common/app_hero_tags.dart';
 import '../models/app_notification.dart';
 import '../models/movie.dart';
 import '../widgets/empty_view.dart';
@@ -51,14 +52,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
     if (id == null) return;
     MovieDetailPage.open(
       context,
-      Movie(
-        id: id,
-        title: '',
-        description: '',
-        rating: 0,
-        mediaType: n.mediaType,
-      ),
-      'notif-${n.id}',
+      Movie.placeholder(id, mediaType: n.mediaType),
+      AppHeroTags.notification(n.id),
     );
   }
 
@@ -82,7 +77,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
             : ListView.separated(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                 itemCount: list.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
+                separatorBuilder: (_, _) =>
+                    const Divider(height: AppSizes.dividerThin),
                 itemBuilder: (context, i) {
                   final n = list[i];
                   return ListTile(

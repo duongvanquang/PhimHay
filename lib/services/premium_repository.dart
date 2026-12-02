@@ -1,5 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../common/app_logs.dart';
+import '../common/app_firestore.dart';
+
 /// Kết quả gắn một giao dịch vào tài khoản.
 enum ClaimResult {
   /// Tài khoản này đã có quyền gỡ quảng cáo.
@@ -16,7 +19,7 @@ class PremiumSaveException implements Exception {
   final Object cause;
 
   @override
-  String toString() => 'PremiumSaveException($cause)';
+  String toString() => AppLogs.premiumSaveException(cause);
 }
 
 /// Nơi lưu "tài khoản nào đã gỡ quảng cáo". Test dùng bản giả.
@@ -47,14 +50,11 @@ class FirestorePremiumRepository implements PremiumRepository {
   /// nên không bao giờ chạm tới Firestore.
   FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
 
-  static const String premiumCollection = 'premium';
-  static const String purchasesCollection = 'purchases';
-
   DocumentReference<Map<String, dynamic>> _premium(String uid) =>
-      _db.collection(premiumCollection).doc(uid);
+      _db.collection(AppFirestore.premium).doc(uid);
 
   DocumentReference<Map<String, dynamic>> _purchase(String key) =>
-      _db.collection(purchasesCollection).doc(key);
+      _db.collection(AppFirestore.purchases).doc(key);
 
   @override
   Stream<bool> watch(String uid) =>
@@ -74,23 +74,23 @@ class FirestorePremiumRepository implements PremiumRepository {
         final purchase = await tx.get(purchaseRef);
         final premium = await tx.get(premiumRef);
 
-        final owner = purchase.data()?['uid'];
+        final owner = purchase.data()?[AppFirestore.uid];
         if (purchase.exists && owner != uid) return ClaimResult.ownedByOther;
 
         if (!purchase.exists) {
           tx.set(purchaseRef, {
-            'uid': uid,
-            'productId': productId,
-            'platform': platform,
-            'createdAt': FieldValue.serverTimestamp(),
+            AppFirestore.uid: uid,
+            AppFirestore.productId: productId,
+            AppFirestore.platform: platform,
+            AppFirestore.createdAt: FieldValue.serverTimestamp(),
           });
         }
         if (!premium.exists) {
           tx.set(premiumRef, {
-            'purchaseKey': purchaseKey,
-            'productId': productId,
-            'platform': platform,
-            'grantedAt': FieldValue.serverTimestamp(),
+            AppFirestore.purchaseKey: purchaseKey,
+            AppFirestore.productId: productId,
+            AppFirestore.platform: platform,
+            AppFirestore.grantedAt: FieldValue.serverTimestamp(),
           });
         }
         return ClaimResult.granted;

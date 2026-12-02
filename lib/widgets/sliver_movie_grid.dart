@@ -6,6 +6,7 @@ import 'movie_poster.dart';
 import '../common/app_spacing.dart';
 import '../common/app_limits.dart';
 import '../common/app_sizes.dart';
+import '../common/app_hero_tags.dart';
 
 /// Lưới poster (dạng sliver, đặt trong CustomScrollView).
 /// Bấm poster mở trang chi tiết. Dùng cho: thể loại, tìm kiếm,
@@ -41,7 +42,7 @@ class SliverMovieGrid extends StatelessWidget {
         itemCount: movies.length,
         itemBuilder: (context, i) {
           final movie = movies[i];
-          final tag = '$heroPrefix-${movie.key}';
+          final tag = AppHeroTags.of(heroPrefix, movie.key);
           return MoviePoster(
             movie: movie,
             heroTag: tag,

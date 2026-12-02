@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../common/app_strings.dart';
+import '../../common/app_logs.dart';
 import '../../models/admin_order.dart';
 import '../../services/admin_repository.dart';
 import 'admin_orders_state.dart';
@@ -17,7 +18,7 @@ class AdminOrdersCubit extends Cubit<AdminOrdersState> {
         if (!isClosed) emit(state.copyWith(isLoading: false, orders: orders));
       },
       onError: (Object e) {
-        debugPrint('Không tải được đơn: $e');
+        debugPrint(AppLogs.adminOrdersLoadFailed(e));
         if (!isClosed) {
           emit(
             state.copyWith(
@@ -64,7 +65,7 @@ class AdminOrdersCubit extends Cubit<AdminOrdersState> {
     } on BuyerAlreadyPremium {
       message = AppStrings.adminBuyerPremium;
     } catch (e) {
-      debugPrint('Không xử lý được đơn: $e');
+      debugPrint(AppLogs.adminOrderActionFailed(e));
       message = AppStrings.adminFailed;
     }
     if (!isClosed) emit(state.copyWith(busyCode: () => null, message: message));

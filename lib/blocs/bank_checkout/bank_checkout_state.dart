@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../models/bank_order.dart';
+import '../../common/app_limits.dart';
 
 enum BankCheckoutStatus { loading, ready, failed }
 
@@ -10,7 +11,7 @@ class BankCheckoutState extends Equatable {
     this.status = BankCheckoutStatus.loading,
     this.order,
     this.message,
-    this.paidTotal = 0,
+    this.paidTotal = AppLimits.none,
     this.checking = false,
     this.notice,
   });
@@ -33,7 +34,11 @@ class BankCheckoutState extends Equatable {
   /// Còn thiếu bao nhiêu (0 = chưa nhận gì hoặc đã đủ).
   int get missing {
     final order = this.order;
-    if (order == null || paidTotal <= 0 || paidTotal >= order.amount) return 0;
+    if (order == null ||
+        paidTotal <= AppLimits.none ||
+        paidTotal >= order.amount) {
+      return AppLimits.none;
+    }
     return order.amount - paidTotal;
   }
 

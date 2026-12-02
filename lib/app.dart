@@ -22,6 +22,7 @@ import 'services/auth_service.dart';
 import 'services/avatar_storage.dart';
 import 'services/bank_order_service.dart';
 import 'services/content_watcher.dart';
+import 'services/my_list_repository.dart';
 import 'services/firebase_notification_service.dart';
 import 'services/notification_coordinator.dart';
 import 'services/notification_service.dart';
@@ -42,6 +43,7 @@ class MyApp extends StatelessWidget {
     this.bankOrderService,
     this.adminRepository,
     this.notificationService,
+    this.myListRepository,
   });
 
   final MovieRepository? movieRepository;
@@ -54,6 +56,9 @@ class MyApp extends StatelessWidget {
 
   /// Thông báo (nhắc hẹn giờ + tin đẩy). Mặc định: dịch vụ thật.
   final NotificationService? notificationService;
+
+  /// "Danh sách của tôi" theo tài khoản. Mặc định: Firestore.
+  final MyListRepository? myListRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +108,16 @@ class MyApp extends StatelessWidget {
               ctx.read<AuthCubit>(),
             ),
           ),
-          BlocProvider(create: (_) => MyListCubit()),
+          BlocProvider(
+            create: (ctx) {
+              final auth = ctx.read<AuthCubit>();
+              return MyListCubit(
+                repository: myListRepository ?? FirestoreMyListRepository(),
+                userIds: auth.stream.map((s) => s.user?.uid).distinct(),
+                initialUserId: auth.state.user?.uid,
+              );
+            },
+          ),
           BlocProvider(create: (_) => UserRatingsCubit()),
           BlocProvider(create: (_) => NotificationInboxCubit()),
           BlocProvider(
@@ -141,11 +155,16 @@ class MyApp extends StatelessWidget {
             // thông báo nào.
             RepositoryProvider<NotificationCoordinator>(
               lazy: false,
-              create: (ctx) => NotificationCoordinator(
-                service: ctx.read<NotificationService>(),
-                inbox: ctx.read<NotificationInboxCubit>(),
-                settings: ctx.read<NotificationSettingsCubit>(),
-              ),
+              create: (ctx) {
+                final myList = ctx.read<MyListCubit>();
+                return NotificationCoordinator(
+                  service: ctx.read<NotificationService>(),
+                  inbox: ctx.read<NotificationInboxCubit>(),
+                  settings: ctx.read<NotificationSettingsCubit>(),
+                  savedLists: myList.stream,
+                  initialSaved: myList.state,
+                );
+              },
               dispose: (c) => c.dispose(),
             ),
             // Dữ liệu có phim mới → tự ghi vào chuông.

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../blocs/notifications/notification_inbox_cubit.dart';
 import '../blocs/notifications/notification_settings_cubit.dart';
+import '../common/app_content_watcher.dart';
 import '../common/app_strings.dart';
 import '../models/app_notification.dart';
 import '../models/media_type.dart';
@@ -43,10 +44,7 @@ class ContentWatcher {
   final NotificationSettingsCubit _settings;
   final DateTime Function() _clock;
 
-  static const int _keepSeen = 1000;
-  static const int _maxNames = 3;
-
-  static String _key(WatchedSource s) => 'watch_${s.name}';
+  static String _key(WatchedSource s) => AppContentWatcher.seenKey(s.name);
 
   Future<void> check(WatchedSource source, List<WatchedItem> items) async {
     if (items.isEmpty) return; // lỗi tải / chưa có dữ liệu: không ghi đè
@@ -63,7 +61,7 @@ class ContentWatcher {
       [
         ...?seenList,
         ...fresh.map((i) => i.id),
-      ].reversed.take(_keepSeen).toList().reversed.toList(),
+      ].reversed.take(AppContentWatcher.keepSeen).toList().reversed.toList(),
     );
     if (firstTime || fresh.isEmpty || !_settings.state.newMovies) return;
 
@@ -73,7 +71,11 @@ class ContentWatcher {
     );
     await _inbox.add(
       AppNotification(
-        id: 'watch-${source.name}-${_clock().millisecondsSinceEpoch}-${fresh.first.id}',
+        id: AppContentWatcher.notificationId(
+          source.name,
+          _clock().millisecondsSinceEpoch,
+          fresh.first.id,
+        ),
         title: _title(source, fresh.length),
         body: _body(fresh),
         at: _clock(),
@@ -93,10 +95,14 @@ class ContentWatcher {
   static String _body(List<WatchedItem> fresh) {
     final names = [
       for (final i in fresh)
-        if ((i.title ?? '').isNotEmpty) i.title!,
+        if ((i.title ?? AppStrings.empty).isNotEmpty) i.title!,
     ];
     if (names.isEmpty) return AppStrings.watchCountBody(fresh.length);
-    final shown = names.take(_maxNames).join(', ');
-    return fresh.length > _maxNames ? '$shown, …' : shown;
+    final shown = names
+        .take(AppContentWatcher.maxNames)
+        .join(AppStrings.listSeparator);
+    return fresh.length > AppContentWatcher.maxNames
+        ? AppContentWatcher.withMore(shown)
+        : shown;
   }
 }

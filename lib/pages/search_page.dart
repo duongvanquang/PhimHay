@@ -6,6 +6,7 @@ import '../blocs/search/search_query_changed.dart';
 import '../blocs/search/search_state.dart';
 import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
+import '../common/app_hero_tags.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/search_box.dart';
 import '../widgets/sliver_load_state_view.dart';
@@ -69,8 +70,10 @@ class _SearchPageState extends State<SearchPage> {
                 emptyIcon: Icons.search_off,
                 emptyMessage: AppStrings.searchNoResult,
                 skeleton: const PosterGridSkeleton(),
-                builder: (_) =>
-                    SliverMovieGrid(movies: state.movies, heroPrefix: 'search'),
+                builder: (_) => SliverMovieGrid(
+                  movies: state.movies,
+                  heroPrefix: AppHeroTags.search,
+                ),
               );
             },
           ),

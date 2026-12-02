@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'common/app_config.dart';
+import 'common/app_logs.dart';
 import 'services/ad_service.dart';
 import 'services/auth_service.dart';
 import 'services/bank_order_service.dart';
@@ -35,10 +36,14 @@ Future<void> main() async {
 /// Chỉ khi thử trên máy: Functions + Firestore chạy ở Firebase Emulator.
 /// Đăng nhập vẫn dùng tài khoản thật.
 void _useEmulators() {
-  // Máy ảo Android gọi máy tính qua 10.0.2.2; simulator iOS dùng localhost.
-  final host = !kIsWeb && Platform.isAndroid ? '10.0.2.2' : 'localhost';
+  final host = !kIsWeb && Platform.isAndroid
+      ? AppConfig.emulatorHostAndroid
+      : AppConfig.emulatorHost;
   FirebaseFunctions.instanceFor(region: FirebaseBankOrderService.region)
-      .useFunctionsEmulator(host, 5001);
-  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
-  debugPrint('⚠️ Đang dùng Firebase Emulator ($host)');
+      .useFunctionsEmulator(host, AppConfig.functionsEmulatorPort);
+  FirebaseFirestore.instance.useFirestoreEmulator(
+    host,
+    AppConfig.firestoreEmulatorPort,
+  );
+  debugPrint(AppLogs.usingEmulator(host));
 }

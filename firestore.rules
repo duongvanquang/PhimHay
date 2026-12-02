@@ -93,6 +93,41 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // "Danh sách của tôi": users/{uid}/myList/{loại-mã}, mỗi phim một tài liệu.
+    // Thiết kế: docs/superpowers/specs/2026-12-02-my-list-per-account-design.md
+    // Chỉ chủ tài khoản đọc / ghi / xóa; ghi phải đúng mẫu (khóa khớp loại + mã).
+    match /users/{uid}/myList/{key} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && validSavedMovie(key, request.resource.data);
+    }
+
+    function optionalText(d, field, max) {
+      return !(field in d) || (d[field] is string && d[field].size() <= max);
+    }
+
+    function validSavedMovie(key, d) {
+      return d.keys().hasAll(['id', 'mediaType', 'title', 'savedAt'])
+        && d.keys().hasOnly(['id', 'mediaType', 'title', 'originalTitle',
+          'description', 'rating', 'releaseDate', 'genres', 'runtimeMinutes',
+          'isAdult', 'posterPath', 'backdropPath', 'savedAt'])
+        && d.id is int && d.id > 0
+        && d.mediaType in ['movie', 'tv']
+        && key == d.mediaType + '-' + string(d.id)
+        && d.title is string && d.title.size() <= 500
+        && d.savedAt is timestamp
+        && optionalText(d, 'originalTitle', 500)
+        && optionalText(d, 'description', 10000)
+        && optionalText(d, 'posterPath', 300)
+        && optionalText(d, 'backdropPath', 300)
+        && (!('rating' in d) || d.rating is number)
+        && (!('releaseDate' in d) || (d.releaseDate is string
+          && d.releaseDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (!('genres' in d) || (d.genres is list && d.genres.size() <= 30))
+        && (!('runtimeMinutes' in d) || d.runtimeMinutes is int)
+        && (!('isAdult' in d) || d.isAdult is bool);
+    }
+
     // Đơn chuyển khoản tự động (orders/{mã}), khóa chống xử lý lặp (processed/{sha256})
     // và danh sách phim đã báo (notifications/newReleases) chỉ Cloud Functions
     // (functions/index.js) đọc / ghi: không có quy tắc nào ở đây nên app bị chặn

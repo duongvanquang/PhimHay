@@ -3,14 +3,22 @@
     "configurations": [
         {
             // F5: tự bật simulator iPhone 17 Pro Max rồi chạy app lên đó.
-            // Khóa API đọc từ .env.json (không đẩy lên Git).
+            // - Khóa API đọc từ .env.json (không đẩy lên Git).
+            // - Thanh toán "Gỡ quảng cáo" bằng chuyển khoản VietQR, admin duyệt
+            //   tay (PHIMHAY_BANK). Tài khoản nhận tiền đọc từ file .env của
+            //   Lumora (BANK_BIN, BANK_ACCOUNT, BANK_NAME, BANK_OWNER).
+            // - Dùng Firebase thật (đơn chuyển khoản, quyền admin admins/{uid}).
             "name": "Flutter (iPhone 17 Pro Max)",
             "type": "dart",
             "request": "launch",
             "program": "lib/main.dart",
             "deviceId": "40DCFFCF-4768-4B00-813C-EF7E4727C6C0",
             "preLaunchTask": "Bật iPhone 17 Pro Max",
-            "toolArgs": ["--dart-define-from-file=.env.json"]
+            "toolArgs": [
+                "--dart-define-from-file=.env.json",
+                "--dart-define-from-file=${userHome}/Desktop/lumora/functions/.env",
+                "--dart-define=PHIMHAY_BANK=true"
+            ]
         },
         {
             // Chạy trên thiết bị đang chọn ở góc dưới bên phải VS Code.
@@ -18,7 +26,27 @@
             "type": "dart",
             "request": "launch",
             "program": "lib/main.dart",
-            "toolArgs": ["--dart-define-from-file=.env.json"]
+            "toolArgs": [
+                "--dart-define-from-file=.env.json",
+                "--dart-define-from-file=${userHome}/Desktop/lumora/functions/.env",
+                "--dart-define=PHIMHAY_BANK=true"
+            ]
+        },
+        {
+            // CHỈ để thử trên máy: Firestore + Functions chạy ở Firebase Emulator
+            // (bật trước: cd functions && firebase emulators:start --only functions,firestore).
+            "name": "Flutter (Emulator, thử trên máy)",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart",
+            "deviceId": "40DCFFCF-4768-4B00-813C-EF7E4727C6C0",
+            "preLaunchTask": "Bật iPhone 17 Pro Max",
+            "toolArgs": [
+                "--dart-define-from-file=.env.json",
+                "--dart-define-from-file=${userHome}/Desktop/lumora/functions/.env",
+                "--dart-define=PHIMHAY_BANK=true",
+                "--dart-define=PHIMHAY_EMULATOR=true"
+            ]
         }
     ]
 }

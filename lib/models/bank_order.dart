@@ -1,9 +1,13 @@
+import '../common/app_firestore.dart';
+import '../common/app_limits.dart';
+import '../common/app_strings.dart';
+
 /// Đơn chuyển khoản do server (Cloud Function `bankOrderCreate`) tạo.
 class BankOrder {
   const BankOrder({
     required this.code,
     required this.amount,
-    this.paidTotal = 0,
+    this.paidTotal = AppLimits.none,
     required this.expires,
     required this.bin,
     required this.account,
@@ -12,16 +16,16 @@ class BankOrder {
   });
 
   factory BankOrder.fromMap(Map<Object?, Object?> m) => BankOrder(
-    code: m['code']! as String,
-    amount: (m['amount']! as num).toInt(),
-    paidTotal: ((m['paidTotal'] as num?) ?? 0).toInt(),
+    code: m[AppFirestore.code]! as String,
+    amount: (m[AppFirestore.amount]! as num).toInt(),
+    paidTotal: ((m[AppFirestore.paidTotal] as num?) ?? AppLimits.none).toInt(),
     expires: DateTime.fromMillisecondsSinceEpoch(
-      (m['expires']! as num).toInt(),
+      (m[AppFirestore.expires]! as num).toInt(),
     ),
-    bin: m['bin']! as String,
-    account: m['account']! as String,
-    bank: (m['bank'] as String?) ?? '',
-    owner: m['owner']! as String,
+    bin: m[AppFirestore.bin]! as String,
+    account: m[AppFirestore.account]! as String,
+    bank: (m[AppFirestore.bank] as String?) ?? AppStrings.empty,
+    owner: m[AppFirestore.owner]! as String,
   );
 
   /// Nội dung chuyển khoản: server dùng mã này để nhận ra đơn.

@@ -20,6 +20,17 @@ class AppStrings {
   static const String fullName = 'Họ tên';
   static const String orDivider = 'hoặc';
   static const String metaSeparator = '  •  ';
+
+  /// Kênh thông báo trên Android (người dùng thấy trong Cài đặt).
+  static const String notificationChannelName = 'Phim mới';
+  static const String notificationChannelDescription =
+      'Phim mới, phim miễn phí mới, nhắc phim đã lưu';
+
+  /// Chuỗi rỗng (chưa nhập gì / chưa có chữ).
+  static const String empty = '';
+
+  /// Ngăn cách các mục trong một dòng: "Hành động, Phiêu lưu".
+  static const String listSeparator = ', ';
   static const String adultBadge = '18+';
 
   // ===== Thanh điều hướng dưới =====
@@ -104,6 +115,8 @@ class AppStrings {
   static const String searchHint = 'Tìm phim lẻ, phim bộ...';
   static const String searchStart = 'Nhập tên phim để tìm.';
   static const String searchNoResult = 'Không tìm thấy phim nào.';
+  static const String myListSaveFailed =
+      'Không lưu được thay đổi vào danh sách. Thử lại sau.';
   static const String myListEmpty =
       'Chưa có phim nào. Bấm "$myList" trên phim để lưu vào đây.';
 
@@ -187,7 +200,6 @@ class AppStrings {
   static String vietFilmSource(String channel) =>
       'Nguồn: kênh YouTube $channel. Phim được kênh đăng miễn phí.';
   static const String loadingMore = 'Đang tải thêm phim…';
-  static const String cannotOpenLink = 'Không mở được trang. Vui lòng thử lại.';
 
   // ===== Gỡ quảng cáo =====
   static const String removeAds = 'Gỡ quảng cáo';
@@ -293,6 +305,9 @@ class AppStrings {
   static String unknownError(String code) =>
       'Có lỗi xảy ra ($code). Vui lòng thử lại.';
 
+  /// "Tên phim (1999)"
+  static String titleWithYear(String title, int year) => '$title ($year)';
+
   /// "Máy chủ đang lỗi (500)"
   static String withStatus(String message, int statusCode) =>
       '$message ($statusCode)';
@@ -344,6 +359,11 @@ class AppStrings {
       'Còn ${left.inMinutes.toString().padLeft(2, '0')}:'
       '${(left.inSeconds % 60).toString().padLeft(2, '0')}';
 
+  /// Số trên chuông thông báo: "3", quá nhiều thì "9+".
+  static String badgeCount(int count) => count > AppLimits.badgeMaxCount
+      ? '${AppLimits.badgeMaxCount}+'
+      : count.toString();
+
   /// Nhãn nút sau khi đã chấm: "Đã chấm ★4"
   static String rated(int stars) => 'Đã chấm ★$stars';
 
@@ -358,4 +378,7 @@ class AppStrings {
   static String duration(int hours, int minutes) => hours == 0
       ? '${minutes}p'
       : '${hours}g ${minutes.toString().padLeft(2, '0')}p';
+
+  /// Lỗi HTTP của các nguồn phim miễn phí: "HTTP 503".
+  static String httpError(int statusCode) => 'HTTP $statusCode';
 }

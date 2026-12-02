@@ -39,7 +39,7 @@ class SearchBox extends StatelessWidget {
                   icon: const Icon(Icons.close, color: AppColors.textSecondary),
                   onPressed: () {
                     controller.clear();
-                    onChanged('');
+                    onChanged(AppStrings.empty);
                   },
                 ),
         ),

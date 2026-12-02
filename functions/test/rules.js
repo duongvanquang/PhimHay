@@ -164,7 +164,79 @@ const approve = (admin, code, buyerUid) => [
     'gói mua qua store',
   );
 
+  // ===== "Danh sách của tôi": users/{uid}/myList/{loại-mã} =====
+  const mine = (user, key) => `users/${user.localId}/myList/${key}`;
+  // Ghi như set() của app (tạo mới hoặc ghi đè).
+  const setMovie = (user, key, over = {}, drop = []) => {
+    const fields = {
+      id: int(603),
+      mediaType: str('movie'),
+      title: str('Ma Trận'),
+      originalTitle: str('The Matrix'),
+      description: str('Mô tả'),
+      rating: { doubleValue: 8.2 },
+      releaseDate: str('1999-03-31'),
+      genres: { arrayValue: { values: [str('Hành động')] } },
+      runtimeMinutes: int(136),
+      isAdult: { booleanValue: false },
+      posterPath: str('/p.jpg'),
+      backdropPath: str('/b.jpg'),
+      savedAt: { timestampValue: '2026-12-02T01:00:00Z' },
+      ...over,
+    };
+    for (const f of drop) delete fields[f];
+    return { update: { name: `${ROOT}/${mine(user, key)}`, fields } };
+  };
+  const del = async (token, path) =>
+    (await fetch(`${DB}/${path}`, { method: 'DELETE', headers: { authorization: `Bearer ${token}` } })).status;
+
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-603')]), 200, 'lưu phim vào danh sách của mình');
+  assert.equal(
+    await commit(a.idToken, [setMovie(a, 'tv-603', { mediaType: str('tv') }, ['releaseDate', 'posterPath'])]),
+    200,
+    'phim bộ, thiếu trường tùy chọn',
+  );
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-603', { title: str('Ma Trận (1999)') })]), 200, 'lưu lại');
+  assert.equal(await get(a.idToken, mine(a, 'movie-603')), 200, 'đọc danh sách của mình');
+  assert.equal(await list(a.idToken, `users/${a.localId}/myList`), 200, 'xem cả danh sách của mình');
+
+  assert.equal(await get(b.idToken, mine(a, 'movie-603')), 403, 'đọc danh sách người khác');
+  assert.equal(await list(b.idToken, `users/${a.localId}/myList`), 403, 'xem danh sách người khác');
+  assert.equal(await commit(b.idToken, [setMovie(a, 'movie-604', { id: int(604) })]), 403, 'ghi vào danh sách người khác');
+  assert.equal(await del(b.idToken, mine(a, 'movie-603')), 403, 'xóa phim của người khác');
+
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-1')]), 403, 'khóa không khớp mã phim');
+  assert.equal(await commit(a.idToken, [setMovie(a, 'tv-603')]), 403, 'khóa phim bộ nhưng loại phim lẻ');
+  assert.equal(
+    await commit(a.idToken, [setMovie(a, 'film-603', { mediaType: str('film') })]),
+    403,
+    'loại phim lạ',
+  );
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-603', { id: str('603') })]), 403, 'mã phim sai kiểu');
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-603', { admin: str('x') })]), 403, 'trường lạ');
+  assert.equal(await commit(a.idToken, [setMovie(a, 'movie-603', {}, ['title'])]), 403, 'thiếu tên phim');
+  assert.equal(
+    await commit(a.idToken, [setMovie(a, 'movie-603', { releaseDate: str('31/03/1999') })]),
+    403,
+    'ngày ra mắt sai mẫu',
+  );
+  assert.equal(
+    await commit(a.idToken, [setMovie(a, 'movie-603', { savedAt: str('hôm nay') })]),
+    403,
+    'giờ lưu sai kiểu',
+  );
+  const anonymous = await fetch(`${DB}:commit`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ writes: [setMovie(a, 'movie-605', { id: int(605) })] }),
+  });
+  assert.equal(anonymous.status, 403, 'chưa đăng nhập');
+
+  assert.equal(await del(a.idToken, mine(a, 'movie-603')), 200, 'bỏ lưu phim của mình');
+  assert.equal(await get(a.idToken, mine(a, 'movie-603')), 404, 'đã bỏ lưu');
+
   console.log('OK: quy tắc chuyển khoản duyệt tay đúng hết.');
+  console.log('OK: quy tắc "Danh sách của tôi" đúng hết.');
 })().catch((e) => {
   console.error(e);
   process.exit(1);

@@ -2,6 +2,7 @@ import 'package:http/http.dart' as http;
 
 import '../common/app_config.dart';
 import '../common/app_strings.dart';
+import '../common/app_tmdb.dart';
 import 'api_client.dart';
 import 'api_exception.dart';
 
@@ -11,8 +12,8 @@ class TmdbApi {
   TmdbApi({http.Client? client, String? apiKey})
     : _apiKey = apiKey ?? AppConfig.tmdbApiKey,
       _client = ApiClient(
-        baseUrl: 'https://${AppConfig.tmdbHost}/3',
-        defaultQuery: {'api_key': apiKey ?? AppConfig.tmdbApiKey},
+        baseUrl: AppTmdb.baseUrl,
+        defaultQuery: {AppTmdb.paramApiKey: apiKey ?? AppConfig.tmdbApiKey},
         httpClient: client,
       );
 
@@ -24,7 +25,9 @@ class TmdbApi {
     String path, {
     String language = AppConfig.tmdbLanguage,
     Map<String, String> query = const {},
-  }) => _call(() => _client.get(path, query: {'language': language, ...query}));
+  }) => _call(
+    () => _client.get(path, query: {AppTmdb.paramLanguage: language, ...query}),
+  );
 
   /// `POST https://api.themoviedb.org/3{path}` với [body] dạng JSON.
   Future<Map<String, dynamic>> post(

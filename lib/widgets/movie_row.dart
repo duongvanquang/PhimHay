@@ -7,6 +7,7 @@ import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../common/app_spacing.dart';
 import '../common/app_sizes.dart';
+import '../common/app_hero_tags.dart';
 
 /// Một hàng phim cuộn ngang, có tiêu đề ở trên.
 /// Có [onSeeAll] thì hiện nút "Xem tất cả" cạnh tiêu đề.
@@ -55,7 +56,7 @@ class MovieRow extends StatelessWidget {
             itemBuilder: (context, index) {
               final movie = category.movies[index];
               // Mỗi poster cần một tag riêng, vì cùng một phim có thể ở nhiều hàng.
-              final heroTag = '${category.title}-${movie.key}';
+              final heroTag = AppHeroTags.of(category.title, movie.key);
               return MoviePoster(
                 movie: movie,
                 heroTag: heroTag,

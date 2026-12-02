@@ -14,6 +14,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../blocs/notifications/notification_inbox_cubit.dart';
 import '../common/app_config.dart';
+import '../common/app_logs.dart';
+import '../common/app_notification_keys.dart';
 import '../common/app_strings.dart';
 import '../models/app_notification.dart';
 import '../models/media_type.dart';
@@ -33,12 +35,24 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 /// Đổi tin đẩy Firebase thành dòng trong chuông.
 AppNotification notificationFromRemote(RemoteMessage m) => AppNotification(
-  id: m.messageId ?? 'msg-${m.sentTime?.millisecondsSinceEpoch}',
-  title: m.notification?.title ?? '${m.data['title'] ?? ''}',
-  body: m.notification?.body ?? '${m.data['body'] ?? ''}',
+  id:
+      m.messageId ??
+      AppNotificationKeys.remoteId(m.sentTime?.millisecondsSinceEpoch),
+  title:
+      m.notification?.title ??
+      (m.data[AppNotificationKeys.title] ?? AppStrings.empty).toString(),
+  body:
+      m.notification?.body ??
+      (m.data[AppNotificationKeys.body] ?? AppStrings.empty).toString(),
   at: m.sentTime ?? DateTime.now(),
-  movieId: int.tryParse('${m.data['movieId'] ?? ''}'),
-  mediaType: MediaType.fromName(m.data['mediaType'] as String?),
+  movieId: _movieIdOf(m),
+  mediaType: MediaType.fromName(
+    m.data[AppNotificationKeys.mediaType] as String?,
+  ),
+);
+
+int? _movieIdOf(RemoteMessage m) => int.tryParse(
+  (m.data[AppNotificationKeys.movieId] ?? AppStrings.empty).toString(),
 );
 
 NotificationTarget? _targetFrom(int? movieId, String? mediaType) =>
@@ -64,16 +78,16 @@ class FirebaseNotificationService implements NotificationService {
   static bool get _mobile => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
   static const _channel = AndroidNotificationChannel(
-    'new_movies',
-    'Phim mới',
-    description: 'Phim mới, phim miễn phí mới, nhắc phim đã lưu',
+    AppNotificationKeys.channelId,
+    AppStrings.notificationChannelName,
+    description: AppStrings.notificationChannelDescription,
     importance: Importance.high,
   );
 
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
-      'new_movies',
-      'Phim mới',
+      AppNotificationKeys.channelId,
+      AppStrings.notificationChannelName,
       importance: Importance.high,
       priority: Priority.high,
     ),
@@ -96,11 +110,11 @@ class FirebaseNotificationService implements NotificationService {
       final local = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(local.identifier));
     } on Object {
-      tz.setLocalLocation(tz.getLocation('Asia/Ho_Chi_Minh'));
+      tz.setLocalLocation(tz.getLocation(AppNotificationKeys.fallbackTimezone));
     }
     await _local.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings(AppNotificationKeys.androidIcon),
         // Không tự hỏi quyền lúc khởi tạo: hỏi khi vào trang chủ.
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
@@ -124,8 +138,8 @@ class FirebaseNotificationService implements NotificationService {
           notificationFromRemote(m),
         );
         final target = _targetFrom(
-          int.tryParse('${m.data['movieId'] ?? ''}'),
-          m.data['mediaType'] as String?,
+          _movieIdOf(m),
+          m.data[AppNotificationKeys.mediaType] as String?,
         );
         if (target != null) _opened.add(target);
       });
@@ -137,16 +151,18 @@ class FirebaseNotificationService implements NotificationService {
     try {
       final map = jsonDecode(payload) as Map<String, Object?>;
       return _targetFrom(
-        (map['movieId'] as num?)?.toInt(),
-        map['mediaType'] as String?,
+        (map[AppNotificationKeys.movieId] as num?)?.toInt(),
+        map[AppNotificationKeys.mediaType] as String?,
       );
     } on FormatException {
       return null;
     }
   }
 
-  static String _payload(int? movieId, MediaType type) =>
-      jsonEncode({'movieId': movieId, 'mediaType': type.path});
+  static String _payload(int? movieId, MediaType type) => jsonEncode({
+    AppNotificationKeys.movieId: movieId,
+    AppNotificationKeys.mediaType: type.path,
+  });
 
   @override
   Future<bool> requestPermission() async {
@@ -184,7 +200,7 @@ class FirebaseNotificationService implements NotificationService {
             : await messaging.unsubscribeFromTopic(topic);
       }
     } on Object catch (e) {
-      debugPrint('Không đăng ký được chủ đề thông báo: $e');
+      debugPrint(AppLogs.notificationTopicFailed(e));
     }
   }
 
@@ -218,7 +234,7 @@ class FirebaseNotificationService implements NotificationService {
     if (!_mobile) return;
     await init();
     await _local.show(
-      id: n.id.hashCode & 0x7fffffff,
+      id: n.id.hashCode & AppNotificationKeys.idMask,
       title: n.title.isEmpty ? AppStrings.appName : n.title,
       body: n.body,
       notificationDetails: _details,
@@ -248,8 +264,8 @@ class FirebaseNotificationService implements NotificationService {
     if (m == null) return null;
     await NotificationInboxCubit.appendInBackground(notificationFromRemote(m));
     return _targetFrom(
-      int.tryParse('${m.data['movieId'] ?? ''}'),
-      m.data['mediaType'] as String?,
+      _movieIdOf(m),
+      m.data[AppNotificationKeys.mediaType] as String?,
     );
   }
 }

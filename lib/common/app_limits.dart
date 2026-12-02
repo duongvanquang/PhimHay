@@ -40,4 +40,34 @@ class AppLimits {
 
   /// Số chữ số sau dấu phẩy của điểm (7.8).
   static const int ratingDecimals = 1;
+
+  /// Chưa có gì: số đếm, số tiền lúc bắt đầu.
+  static const int none = 0;
+
+  /// Vị trí đầu tiên trong danh sách.
+  static const int firstIndex = 0;
+
+  /// Điểm của phim chưa tải xong thông tin (thang 10 của TMDB).
+  static const double noScore = 0;
+
+  /// Phim miễn phí: số phim mỗi trang (cũng là số phim trên hàng ở trang
+  /// chủ) và số phim tải cùng lúc (tránh gọi TMDB dồn dập).
+  static const int freeMoviesPageSize = 20;
+  static const int freeMoviesBatch = 8;
+
+  /// Số Phim Việt hiện trên hàng ở trang chủ; còn lại xem ở "Xem tất cả".
+  static const int vietFilmsRowLimit = 12;
+
+  /// Phim ra từ năm này trở về trước mới có thể đã hết bản quyền (tại Mỹ, phim
+  /// 1930–1977 hết bản quyền nếu không gia hạn).
+  static const int lastPublicDomainYear = 1977;
+
+  /// Số cột của lưới Phim Việt.
+  static const int vietFilmColumns = 2;
+
+  /// Chuông thông báo: quá số này thì hiện "9+".
+  static const int badgeMaxCount = 9;
+
+  /// Trang Quản trị: số đơn chờ duyệt tải tối đa.
+  static const int adminOrdersMax = 100;
 }

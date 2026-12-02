@@ -1,4 +1,5 @@
 import '../common/app_config.dart';
+import '../common/app_notification_keys.dart';
 import '../common/app_strings.dart';
 import '../models/media_type.dart';
 import '../models/movie.dart';
@@ -10,12 +11,10 @@ import '../models/release_reminder.dart';
 class ReleaseReminders {
   ReleaseReminders._();
 
-  /// Phim bộ cộng thêm để không trùng mã với phim lẻ cùng số.
-  static const int _tvOffset = 1000000000;
-
   /// Mã thông báo cố định theo phim (vừa số nguyên 32 bit).
-  static int idFor(Movie movie) =>
-      movie.mediaType == MediaType.tv ? _tvOffset + movie.id : movie.id;
+  static int idFor(Movie movie) => movie.mediaType == MediaType.tv
+      ? AppNotificationKeys.tvIdOffset + movie.id
+      : movie.id;
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 

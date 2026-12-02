@@ -5,6 +5,7 @@ import '../blocs/coming_soon/coming_soon_cubit.dart';
 import '../blocs/coming_soon/coming_soon_state.dart';
 import '../common/app_colors.dart';
 import '../common/app_strings.dart';
+import '../common/app_hero_tags.dart';
 import '../widgets/coming_soon_tile.dart';
 import '../widgets/sliver_load_state_view.dart';
 import '../widgets/tab_title.dart';
@@ -42,7 +43,7 @@ class ComingSoonPage extends StatelessWidget {
                   itemCount: state.movies.length,
                   itemBuilder: (context, i) {
                     final movie = state.movies[i];
-                    final tag = 'coming-${movie.key}';
+                    final tag = AppHeroTags.comingSoon(movie.key);
                     return ComingSoonTile(
                       movie: movie,
                       heroTag: tag,

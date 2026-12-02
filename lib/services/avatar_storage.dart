@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../common/app_avatar_storage.dart';
+
 /// Lưu ảnh đại diện của từng người dùng trong bộ nhớ máy (thư mục của app).
 /// Mỗi lần đổi ảnh dùng tên file mới để giao diện không hiện ảnh cũ còn lưu tạm.
 class AvatarStorage {
@@ -10,12 +12,9 @@ class AvatarStorage {
 
   final Future<Directory> Function() _baseDirectory;
 
-  static const String _folder = 'avatars';
-  static const String _extension = '.jpg';
-
   Future<Directory> _directory() async {
     final base = await _baseDirectory();
-    final directory = Directory('${base.path}/$_folder');
+    final directory = Directory(AppAvatarStorage.directoryPath(base.path));
     if (!directory.existsSync()) await directory.create(recursive: true);
     return directory;
   }
@@ -25,7 +24,11 @@ class AvatarStorage {
     return directory
         .listSync()
         .whereType<File>()
-        .where((f) => f.uri.pathSegments.last.startsWith('$userId-'))
+        .where(
+          (f) => f.uri.pathSegments.last.startsWith(
+            AppAvatarStorage.filePrefix(userId),
+          ),
+        )
         .toList();
   }
 
@@ -41,7 +44,7 @@ class AvatarStorage {
     final directory = await _directory();
     final stamp = DateTime.now().microsecondsSinceEpoch;
     final saved = await File(sourcePath)
-        .copy('${directory.path}/$userId-$stamp$_extension');
+        .copy(AppAvatarStorage.filePath(directory.path, userId, stamp));
     return saved.path;
   }
 

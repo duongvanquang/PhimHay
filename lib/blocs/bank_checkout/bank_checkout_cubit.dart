@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../common/app_config.dart';
 import '../../common/app_strings.dart';
+import '../../common/app_bank_status.dart';
 import '../../services/bank_order_service.dart';
 import 'bank_checkout_state.dart';
 
@@ -57,10 +58,13 @@ class BankCheckoutCubit extends Cubit<BankCheckoutState> {
           checking: false,
           paidTotal: status.paidTotal,
           notice: switch (status.status) {
-            'paid' => AppStrings.bankReceived,
-            'refund' => AppStrings.bankRefund,
-            'rejected' => AppStrings.bankRejected,
-            'underpaid' => AppStrings.bankUnderpaid(status.paidTotal, missing),
+            AppBankStatus.paid => AppStrings.bankReceived,
+            AppBankStatus.refund => AppStrings.bankRefund,
+            AppBankStatus.rejected => AppStrings.bankRejected,
+            AppBankStatus.underpaid => AppStrings.bankUnderpaid(
+              status.paidTotal,
+              missing,
+            ),
             _ => isManual ? AppStrings.bankNotApproved : AppStrings.bankNotYet,
           },
         ),

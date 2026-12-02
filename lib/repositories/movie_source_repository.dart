@@ -1,3 +1,4 @@
+import '../common/app_limits.dart';
 import '../models/free_movie.dart';
 import '../models/media_type.dart';
 import '../models/movie.dart';
@@ -27,18 +28,13 @@ class MovieSourceRepository {
   final InternetArchiveApi _archive;
   final Map<String, List<FreeMovie>> _cache = {};
 
-  /// Phim ra từ năm này trở về trước mới có thể đã hết bản quyền (tại Mỹ, phim
-  /// 1930–1977 hết bản quyền nếu không gia hạn). Phim mới hơn gần như chắc chắn
-  /// còn bản quyền dù ai đó gắn nhãn public domain → không tìm.
-  static const int lastPublicDomainYear = 1977;
-
   /// Phim có thể có bản miễn phí hợp pháp (để nút Play hiện "Xem phim").
   static bool mayHaveFreeVersion(Movie movie) {
     final year = movie.releaseDate?.year;
     return movie.mediaType == MediaType.movie &&
         !movie.isUpcoming &&
         year != null &&
-        year <= lastPublicDomainYear;
+        year <= AppLimits.lastPublicDomainYear;
   }
 
   /// Các bản trọn phim miễn phí của [movie], theo thứ tự nên phát (rỗng nếu

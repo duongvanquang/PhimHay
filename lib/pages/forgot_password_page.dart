@@ -16,7 +16,7 @@ import '../widgets/text_link_row.dart';
 
 /// Trang gửi email đặt lại mật khẩu.
 class ForgotPasswordPage extends StatefulWidget {
-  const ForgotPasswordPage({super.key, this.initialEmail = ''});
+  const ForgotPasswordPage({super.key, this.initialEmail = AppStrings.empty});
 
   /// Điền sẵn email người dùng đã gõ ở trang đăng nhập.
   final String initialEmail;
@@ -93,7 +93,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               ),
               const SizedBox(height: AppSpacing.sm),
               TextLinkRow(
-                text: '',
+                text: AppStrings.empty,
                 linkText: AppStrings.backToLogin,
                 onTap: () => Navigator.of(context).pop(),
               ),

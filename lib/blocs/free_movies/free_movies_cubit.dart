@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../common/app_config.dart';
+import '../../common/app_limits.dart';
 import '../../models/movie.dart';
 import '../../repositories/movie_repository.dart';
 import '../../services/api_exception.dart';
@@ -23,12 +24,12 @@ class FreeMoviesCubit extends Cubit<List<Movie>> {
   final List<int> _ids;
 
   /// Số phim mỗi trang (cũng là số phim trên hàng ở trang chủ).
-  static const int pageSize = 20;
+  static const int pageSize = AppLimits.freeMoviesPageSize;
 
   /// Số phim tải cùng lúc (tránh gọi TMDB dồn dập).
-  static const int batchSize = 8;
+  static const int batchSize = AppLimits.freeMoviesBatch;
 
-  int _next = 0;
+  int _next = AppLimits.firstIndex;
   bool _loading = false;
 
   /// Còn phim chưa tải.
@@ -49,7 +50,11 @@ class FreeMoviesCubit extends Cubit<List<Movie>> {
     final page = _ids.sublist(_next, end);
     _next = end;
     try {
-      for (var start = 0; start < page.length; start += batchSize) {
+      for (
+        var start = AppLimits.firstIndex;
+        start < page.length;
+        start += batchSize
+      ) {
         final batch = await Future.wait([
           for (final id in page.skip(start).take(batchSize)) _loadOne(id),
         ]);
@@ -63,9 +68,7 @@ class FreeMoviesCubit extends Cubit<List<Movie>> {
 
   Future<Movie?> _loadOne(int id) async {
     try {
-      return await _repository.loadDetails(
-        Movie(id: id, title: '', description: '', rating: 0),
-      );
+      return await _repository.loadDetails(Movie.placeholder(id));
     } on ApiException {
       return null;
     }

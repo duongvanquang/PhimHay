@@ -9,6 +9,8 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
 import '../common/app_config.dart';
+import '../common/app_logs.dart';
+import '../common/app_store_products.dart';
 
 /// Kết quả cửa hàng gửi về sau khi mua / khôi phục.
 enum PurchaseOutcome { purchased, pending, canceled, failed }
@@ -80,10 +82,10 @@ class InAppPurchaseStore implements PremiumStore {
   InAppPurchase get _store => InAppPurchase.instance;
 
   static String get _platform => Platform.isAndroid
-      ? 'android'
+      ? AppStoreProducts.android
       : Platform.isIOS
-      ? 'ios'
-      : 'macos';
+      ? AppStoreProducts.ios
+      : AppStoreProducts.macos;
 
   /// Phải nghe sớm (lúc mở app) để không lỡ giao dịch cửa hàng gửi lại.
   void _listen() {
@@ -103,7 +105,7 @@ class InAppPurchaseStore implements PremiumStore {
     final String prefix;
     final String? id;
     if (purchase is SK2PurchaseDetails) {
-      prefix = 'ios';
+      prefix = AppStoreProducts.ios;
       id =
           purchase.sk2Transaction?.originalId ??
           _originalIdFromJson(
@@ -111,15 +113,15 @@ class InAppPurchaseStore implements PremiumStore {
           ) ??
           purchase.purchaseID;
     } else if (purchase is AppStorePurchaseDetails) {
-      prefix = 'ios';
+      prefix = AppStoreProducts.ios;
       final original = purchase.skPaymentTransaction.originalTransaction;
       id = original?.transactionIdentifier ?? purchase.purchaseID;
     } else {
-      prefix = 'android';
+      prefix = AppStoreProducts.android;
       id = purchase.verificationData.serverVerificationData;
     }
     if (id == null || id.isEmpty) return null;
-    return '${prefix}_$id'.replaceAll('/', '_');
+    return AppStoreProducts.purchaseKey(prefix, id);
   }
 
   /// Thư viện StoreKit 2 bỏ mã giao dịch khi mã bằng 0 (giao dịch đầu tiên khi
@@ -128,7 +130,9 @@ class InAppPurchaseStore implements PremiumStore {
     if (json.isEmpty) return null;
     try {
       final data = jsonDecode(json);
-      final id = data is Map ? data['originalTransactionId'] : null;
+      final id = data is Map
+          ? data[AppStoreProducts.originalTransactionIdKey]
+          : null;
       return id?.toString();
     } on FormatException {
       return null;
@@ -162,7 +166,7 @@ class InAppPurchaseStore implements PremiumStore {
     try {
       await _store.completePurchase(purchase);
     } catch (e) {
-      debugPrint('completePurchase lỗi: $e');
+      debugPrint(AppLogs.completePurchaseFailed(e));
     }
   }
 

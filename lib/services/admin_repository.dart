@@ -1,5 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../common/app_store_products.dart';
+import '../common/app_limits.dart';
+import '../common/app_bank_status.dart';
+import '../common/app_firestore.dart';
 import '../models/admin_order.dart';
 
 /// Đơn đã được duyệt / từ chối trước đó (vd: admin khác vừa bấm).
@@ -36,12 +40,10 @@ class FirestoreAdminRepository implements AdminRepository {
 
   FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
 
-  static const int _maxOrders = 100;
-
   @override
   Future<bool> isAdmin(String uid) async {
     try {
-      return (await _db.doc('admins/$uid').get()).exists;
+      return (await _db.doc(AppFirestore.adminDoc(uid)).get()).exists;
     } on FirebaseException {
       return false;
     }
@@ -49,21 +51,22 @@ class FirestoreAdminRepository implements AdminRepository {
 
   @override
   Stream<List<AdminOrder>> watchPending() => _db
-      .collection('bankOrders')
-      .where('status', isEqualTo: 'pending')
-      .limit(_maxOrders)
+      .collection(AppFirestore.bankOrders)
+      .where(AppFirestore.status, isEqualTo: AppBankStatus.pending)
+      .limit(AppLimits.adminOrdersMax)
       .snapshots()
       .map(
         (snap) => [
           for (final doc in snap.docs)
             AdminOrder(
               code: doc.id,
-              uid: '${doc.data()['uid']}',
-              email: '${doc.data()['email']}',
-              productId: '${doc.data()['productId']}',
-              amount: (doc.data()['amount'] as num).toInt(),
+              uid: doc.data()[AppFirestore.uid].toString(),
+              email: doc.data()[AppFirestore.email].toString(),
+              productId: doc.data()[AppFirestore.productId].toString(),
+              amount: (doc.data()[AppFirestore.amount] as num).toInt(),
               createdAt:
-                  (doc.data()['createdAt'] as Timestamp?)?.toDate() ??
+                  (doc.data()[AppFirestore.createdAt] as Timestamp?)
+                      ?.toDate() ??
                   DateTime.now(),
             ),
         ],
@@ -72,26 +75,31 @@ class FirestoreAdminRepository implements AdminRepository {
   @override
   Future<void> approve(AdminOrder order, String adminUid) => _db.runTransaction(
     (tx) async {
-      final orderRef = _db.doc('bankOrders/${order.code}');
-      final premiumRef = _db.doc('premium/${order.uid}');
+      final orderRef = _db.doc(AppFirestore.bankOrderDoc(order.code));
+      final premiumRef = _db.doc(AppFirestore.premiumDoc(order.uid));
       final snap = await tx.get(orderRef);
-      if (snap.data()?['status'] != 'pending') throw const OrderHandled();
+      if (snap.data()?[AppFirestore.status] != AppBankStatus.pending) {
+        throw const OrderHandled();
+      }
       if ((await tx.get(premiumRef)).exists) throw const BuyerAlreadyPremium();
-      final purchaseKey = 'bank_${order.code}';
-      final productId = '${snap.data()?['productId']}';
+      final purchaseKey = AppStoreProducts.purchaseKey(
+        AppStoreProducts.bank,
+        order.code,
+      );
+      final productId = snap.data()?[AppFirestore.productId].toString();
       tx
-        ..update(orderRef, _handled('paid', adminUid))
-        ..set(_db.doc('purchases/$purchaseKey'), {
-          'uid': order.uid,
-          'productId': productId,
-          'platform': 'bank',
-          'createdAt': FieldValue.serverTimestamp(),
+        ..update(orderRef, _handled(AppBankStatus.paid, adminUid))
+        ..set(_db.doc(AppFirestore.purchaseDoc(purchaseKey)), {
+          AppFirestore.uid: order.uid,
+          AppFirestore.productId: productId,
+          AppFirestore.platform: AppStoreProducts.bank,
+          AppFirestore.createdAt: FieldValue.serverTimestamp(),
         })
         ..set(premiumRef, {
-          'purchaseKey': purchaseKey,
-          'productId': productId,
-          'platform': 'bank',
-          'grantedAt': FieldValue.serverTimestamp(),
+          AppFirestore.purchaseKey: purchaseKey,
+          AppFirestore.productId: productId,
+          AppFirestore.platform: AppStoreProducts.bank,
+          AppFirestore.grantedAt: FieldValue.serverTimestamp(),
         });
     },
   );
@@ -99,15 +107,17 @@ class FirestoreAdminRepository implements AdminRepository {
   @override
   Future<void> reject(AdminOrder order, String adminUid) =>
       _db.runTransaction((tx) async {
-        final orderRef = _db.doc('bankOrders/${order.code}');
+        final orderRef = _db.doc(AppFirestore.bankOrderDoc(order.code));
         final snap = await tx.get(orderRef);
-        if (snap.data()?['status'] != 'pending') throw const OrderHandled();
-        tx.update(orderRef, _handled('rejected', adminUid));
+        if (snap.data()?[AppFirestore.status] != AppBankStatus.pending) {
+          throw const OrderHandled();
+        }
+        tx.update(orderRef, _handled(AppBankStatus.rejected, adminUid));
       });
 
   static Map<String, Object> _handled(String status, String adminUid) => {
-    'status': status,
-    'handledBy': adminUid,
-    'handledAt': FieldValue.serverTimestamp(),
+    AppFirestore.status: status,
+    AppFirestore.handledBy: adminUid,
+    AppFirestore.handledAt: FieldValue.serverTimestamp(),
   };
 }

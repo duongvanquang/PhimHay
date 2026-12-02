@@ -31,6 +31,7 @@ import 'package:flutter_2026/services/tmdb_api.dart';
 
 import '../fakes/fake_admin_repository.dart';
 import '../fakes/fake_bank_order_service.dart';
+import '../fakes/fake_my_list_repository.dart';
 import '../fakes/fake_notification_service.dart';
 import '../fakes/fake_premium_repository.dart';
 import '../fakes/fake_premium_store.dart';
@@ -79,6 +80,7 @@ Widget testApp(
   AdminRepository? adminRepository,
   MovieSourceRepository? movieSource,
   NotificationService? notificationService,
+  FakeMyListRepository? myListRepository,
 }) {
   return MultiRepositoryProvider(
     providers: [
@@ -110,7 +112,13 @@ Widget testApp(
             ctx.read<AuthCubit>(),
           ),
         ),
-        BlocProvider(create: (_) => MyListCubit()),
+        BlocProvider(
+          create: (_) => MyListCubit(
+            repository: myListRepository ?? FakeMyListRepository(),
+            userIds: const Stream.empty(),
+            initialUserId: testUserId,
+          ),
+        ),
         BlocProvider(create: (_) => UserRatingsCubit()),
         BlocProvider(create: (_) => NotificationInboxCubit()),
         BlocProvider(
@@ -137,11 +145,16 @@ Widget testApp(
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider<NotificationCoordinator>(
-            create: (ctx) => NotificationCoordinator(
-              service: ctx.read<NotificationService>(),
-              inbox: ctx.read<NotificationInboxCubit>(),
-              settings: ctx.read<NotificationSettingsCubit>(),
-            ),
+            create: (ctx) {
+              final myList = ctx.read<MyListCubit>();
+              return NotificationCoordinator(
+                service: ctx.read<NotificationService>(),
+                inbox: ctx.read<NotificationInboxCubit>(),
+                settings: ctx.read<NotificationSettingsCubit>(),
+                savedLists: myList.stream,
+                initialSaved: myList.state,
+              );
+            },
             dispose: (c) => c.dispose(),
           ),
           RepositoryProvider<ContentWatcher>(

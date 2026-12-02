@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../common/app_strings.dart';
+import '../../common/app_limits.dart';
 import '../../services/premium_repository.dart';
 import '../../services/premium_store.dart';
 import 'premium_state.dart';
@@ -37,7 +38,7 @@ class PremiumCubit extends Cubit<PremiumState> {
   PurchaseEvent? _pending;
 
   /// Số giao dịch đang ghi lên máy chủ.
-  int _claiming = 0;
+  int _claiming = AppLimits.none;
 
   /// Gọi 1 lần lúc mở app: nghe cửa hàng, nghe đổi tài khoản, lấy giá.
   Future<void> init() async {
@@ -123,7 +124,7 @@ class PremiumCubit extends Cubit<PremiumState> {
     emit(state.copyWith(status: PremiumStatus.busy));
     await _store.restore();
     // Không có giao dịch cũ thì cửa hàng không gửi gì về.
-    if (!isClosed && state.isBusy && _claiming == 0) {
+    if (!isClosed && state.isBusy && _claiming == AppLimits.none) {
       emit(
         state.copyWith(
           status: PremiumStatus.free,
@@ -165,8 +166,8 @@ class PremiumCubit extends Cubit<PremiumState> {
         result = await _repository.claim(
           uid: uid,
           purchaseKey: key,
-          productId: event.productId ?? '',
-          platform: event.platform ?? '',
+          productId: event.productId ?? AppStrings.empty,
+          platform: event.platform ?? AppStrings.empty,
         );
       } catch (_) {
         // Không lưu được (mất mạng, lỗi lạ): KHÔNG báo cửa hàng "đã giao hàng",

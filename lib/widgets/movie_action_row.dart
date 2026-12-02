@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../blocs/my_list/my_list_cubit.dart';
 import '../blocs/user_ratings/user_ratings_cubit.dart';
+import '../common/app_my_list.dart';
 import '../common/app_share.dart';
 import '../common/app_strings.dart';
 import '../models/movie.dart';
@@ -29,7 +30,7 @@ class MovieActionRow extends StatelessWidget {
           icon: saved ? Icons.check : Icons.add,
           label: saved ? AppStrings.addedToList : AppStrings.myList,
           highlighted: saved,
-          onTap: () => myList.toggle(movie),
+          onTap: () => AppMyList.toggle(context, movie),
         ),
         IconLabelButton(
           icon: stars == null ? Icons.star_border_rounded : Icons.star_rounded,

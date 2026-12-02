@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../common/app_config.dart';
+import '../../common/app_storage_keys.dart';
 import '../../models/app_notification.dart';
 
 /// Danh sách thông báo trong chuông 🔔 (mới nhất trước), lưu trên máy.
@@ -12,7 +13,7 @@ import '../../models/app_notification.dart';
 class NotificationInboxCubit extends Cubit<List<AppNotification>> {
   NotificationInboxCubit() : super(const []);
 
-  static const String _key = 'notification_inbox';
+  static const String _key = AppStorageKeys.notificationInbox;
 
   /// Các lần ghi chạy lần lượt (đọc → sửa → ghi), không chen nhau làm mất dòng.
   Future<void> _queue = Future.value();

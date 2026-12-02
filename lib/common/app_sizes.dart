@@ -1,3 +1,5 @@
+import 'app_spacing.dart';
+
 /// Kích thước cố định: biểu tượng, nút, ảnh, thanh, đường viền.
 class AppSizes {
   AppSizes._();
@@ -37,14 +39,26 @@ class AppSizes {
   static const double buttonLoader = 22;
   static const double loaderStroke = 2.5;
 
+  /// Vòng xoay nhỏ trong một dòng danh sách (trang Quản trị).
+  static const double loaderStrokeThin = 2;
+
   // ===== Đường viền / đường kẻ =====
   static const double borderWidth = 1.5;
   static const double dividerThick = 2;
+
+  /// Đường kẻ mảnh giữa các dòng danh sách.
+  static const double dividerThin = 1;
 
   // ===== Phim =====
   static const double posterWidth = 120;
   static const double posterRowHeight = 180;
   static const double videoCardWidth = 240;
+
+  /// Phần một dòng tên dưới ảnh thẻ video.
+  static const double videoCardCaption = AppSpacing.xl * 2;
+
+  /// Thẻ trong lưới Phim Việt (ảnh 16:9 + một dòng tên): rộng / cao.
+  static const double vietFilmTileAspectRatio = 1.25;
   static const double bannerHeight = 520;
   static const double detailHeaderHeight = 260;
 
@@ -71,4 +85,7 @@ class AppSizes {
 
   /// Bảng chọn thể loại cao bằng phần này của màn hình.
   static const double sheetHeightRatio = 0.6;
+
+  /// Cuộn còn cách cuối danh sách chừng này thì tải trang tiếp.
+  static const double loadMoreExtent = 800;
 }

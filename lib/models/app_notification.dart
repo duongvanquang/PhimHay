@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../common/app_notification_keys.dart';
+import '../common/app_strings.dart';
 import 'media_type.dart';
 
 /// Một thông báo trong chuông 🔔: tin đẩy đã nhận hoặc nhắc phim đã lưu.
@@ -35,24 +37,28 @@ class AppNotification extends Equatable {
   );
 
   Map<String, Object?> toJson() => {
-    'id': id,
-    'title': title,
-    'body': body,
-    'at': at.toIso8601String(),
-    'movieId': movieId,
-    'mediaType': mediaType.path,
-    'read': read,
+    AppNotificationKeys.id: id,
+    AppNotificationKeys.title: title,
+    AppNotificationKeys.body: body,
+    AppNotificationKeys.at: at.toIso8601String(),
+    AppNotificationKeys.movieId: movieId,
+    AppNotificationKeys.mediaType: mediaType.path,
+    AppNotificationKeys.read: read,
   };
 
   factory AppNotification.fromJson(Map<String, Object?> json) =>
       AppNotification(
-        id: '${json['id']}',
-        title: '${json['title'] ?? ''}',
-        body: '${json['body'] ?? ''}',
-        at: DateTime.tryParse('${json['at']}') ?? DateTime(1970),
-        movieId: (json['movieId'] as num?)?.toInt(),
-        mediaType: MediaType.fromName(json['mediaType'] as String?),
-        read: json['read'] == true,
+        id: json[AppNotificationKeys.id].toString(),
+        title: (json[AppNotificationKeys.title] ?? AppStrings.empty).toString(),
+        body: (json[AppNotificationKeys.body] ?? AppStrings.empty).toString(),
+        at:
+            DateTime.tryParse(json[AppNotificationKeys.at].toString()) ??
+            DateTime(AppNotificationKeys.fallbackYear),
+        movieId: (json[AppNotificationKeys.movieId] as num?)?.toInt(),
+        mediaType: MediaType.fromName(
+          json[AppNotificationKeys.mediaType] as String?,
+        ),
+        read: json[AppNotificationKeys.read] == true,
       );
 
   @override

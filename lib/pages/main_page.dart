@@ -16,7 +16,10 @@ import '../common/app_config.dart';
 import '../common/app_sizes.dart';
 import '../common/app_strings.dart';
 import '../common/app_viet_films.dart';
+import '../common/app_logs.dart';
+import '../common/app_hero_tags.dart';
 import '../models/main_tab.dart';
+import '../models/media_type.dart';
 import '../models/movie.dart';
 import '../models/notification_settings.dart';
 import '../repositories/movie_repository.dart';
@@ -78,8 +81,6 @@ class _MainPageState extends State<MainPage> {
   late final NotificationCoordinator _notifications = context
       .read<NotificationCoordinator>();
 
-  /// Danh sách đã lưu lần trước (để biết phim nào vừa lưu / bỏ lưu).
-  late List<Movie> _savedBefore;
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(
     onResume: () => unawaited(_notifications.refresh()),
   );
@@ -88,7 +89,6 @@ class _MainPageState extends State<MainPage> {
   void initState() {
     super.initState();
     _lifecycle; // tạo để nghe app quay lại
-    _savedBefore = context.read<MyListCubit>().state;
     // Lần đầu vào trang chủ: hỏi quyền thông báo (một lần), rồi bắt đầu.
     unawaited(_notificationsReady);
     _notifications.attachOpener(_openFromNotification);
@@ -106,12 +106,12 @@ class _MainPageState extends State<MainPage> {
     try {
       await settings.init();
     } on Object catch (e) {
-      debugPrint('Không khởi tạo được cài đặt thông báo: $e');
+      debugPrint(AppLogs.notificationSettingsFailed(e));
     }
     await _notifications.refresh(); // nhắc tới giờ (cần cài đặt đã đọc)
     await watcher.check(WatchedSource.freeClassics, [
       for (final id in AppConfig.freeClassicIds)
-        WatchedItem(id: 'movie-$id', movieId: id),
+        WatchedItem(id: Movie.keyFor(MediaType.movie, id), movieId: id),
     ]);
     await watcher.check(WatchedSource.vietFilms, [
       for (final f in AppVietFilms.films)
@@ -145,16 +145,14 @@ class _MainPageState extends State<MainPage> {
 
   void _openNow(NotificationTarget target) {
     if (!mounted) return;
+    final movie = Movie.placeholder(
+      target.movieId,
+      mediaType: target.mediaType,
+    );
     MovieDetailPage.open(
       context,
-      Movie(
-        id: target.movieId,
-        title: '',
-        description: '',
-        rating: 0,
-        mediaType: target.mediaType,
-      ),
-      'notif-open-${target.mediaType.path}-${target.movieId}',
+      movie,
+      AppHeroTags.notificationOpen(movie.key),
     );
   }
 
@@ -177,13 +175,6 @@ class _MainPageState extends State<MainPage> {
       ],
       child: MultiBlocListener(
         listeners: [
-          // Lưu / bỏ lưu phim → hẹn / hủy nhắc ngày ra mắt.
-          BlocListener<MyListCubit, List<Movie>>(
-            listener: (context, saved) {
-              unawaited(_notifications.onMyListChanged(_savedBefore, saved));
-              _savedBefore = saved;
-            },
-          ),
           // Bật / tắt nhắc → hẹn lại / hủy đúng các nhắc.
           BlocListener<NotificationSettingsCubit, NotificationSettings>(
             listenWhen: (a, b) => a.savedReminders != b.savedReminders,

@@ -69,4 +69,4 @@ function settle(order, amount, alreadyPremium) {
   return { status: 'paid', total, excess: total - order.amount };
 }
 
-module.exports = { PRODUCTS, BankError, makeCode, findCodes, createOrder, sameKey, settle };
+module.exports = { BankError, makeCode, findCodes, createOrder, sameKey, settle };

@@ -49,7 +49,7 @@ class AccountSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.read<AuthCubit>().state.user;
-    final displayName = user?.displayName ?? '';
+    final displayName = user?.displayName ?? AppStrings.empty;
     final email = user?.email;
 
     return SafeArea(

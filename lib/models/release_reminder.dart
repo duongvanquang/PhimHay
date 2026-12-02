@@ -1,5 +1,8 @@
 import 'package:equatable/equatable.dart';
 
+import '../common/app_notification_keys.dart';
+import '../common/app_strings.dart';
+import '../common/app_dates.dart';
 import 'app_notification.dart';
 import 'media_type.dart';
 
@@ -24,7 +27,7 @@ class ReleaseReminder extends Equatable {
 
   /// Dòng tương ứng trong chuông 🔔 (mã theo phim + ngày để không ghi trùng).
   AppNotification toNotification() => AppNotification(
-    id: 'reminder-$id-${at.toIso8601String().substring(0, 10)}',
+    id: AppNotificationKeys.reminderId(id, AppDates.isoDay(at)),
     title: title,
     body: body,
     at: at,
@@ -33,22 +36,24 @@ class ReleaseReminder extends Equatable {
   );
 
   Map<String, Object?> toJson() => {
-    'id': id,
-    'title': title,
-    'body': body,
-    'at': at.toIso8601String(),
-    'movieId': movieId,
-    'mediaType': mediaType.path,
+    AppNotificationKeys.id: id,
+    AppNotificationKeys.title: title,
+    AppNotificationKeys.body: body,
+    AppNotificationKeys.at: at.toIso8601String(),
+    AppNotificationKeys.movieId: movieId,
+    AppNotificationKeys.mediaType: mediaType.path,
   };
 
   factory ReleaseReminder.fromJson(Map<String, Object?> json) =>
       ReleaseReminder(
-        id: (json['id'] as num).toInt(),
-        title: '${json['title'] ?? ''}',
-        body: '${json['body'] ?? ''}',
-        at: DateTime.parse('${json['at']}'),
-        movieId: (json['movieId'] as num).toInt(),
-        mediaType: MediaType.fromName(json['mediaType'] as String?),
+        id: (json[AppNotificationKeys.id] as num).toInt(),
+        title: (json[AppNotificationKeys.title] ?? AppStrings.empty).toString(),
+        body: (json[AppNotificationKeys.body] ?? AppStrings.empty).toString(),
+        at: DateTime.parse(json[AppNotificationKeys.at].toString()),
+        movieId: (json[AppNotificationKeys.movieId] as num).toInt(),
+        mediaType: MediaType.fromName(
+          json[AppNotificationKeys.mediaType] as String?,
+        ),
       );
 
   @override

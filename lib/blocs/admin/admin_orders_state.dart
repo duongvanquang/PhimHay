@@ -1,13 +1,14 @@
 import 'package:equatable/equatable.dart';
 
 import '../../models/admin_order.dart';
+import '../../common/app_strings.dart';
 
 /// Trang Quản trị: đơn chờ duyệt, ô tìm kiếm, đơn đang xử lý, thông báo.
 class AdminOrdersState extends Equatable {
   const AdminOrdersState({
     this.isLoading = true,
     this.orders = const [],
-    this.query = '',
+    this.query = AppStrings.empty,
     this.busyCode,
     this.message,
   });
@@ -55,7 +56,7 @@ class AdminOrdersState extends Equatable {
   @override
   List<Object?> get props => [
     isLoading,
-    orders.map((o) => o.code).join(','),
+    [for (final o in orders) o.code],
     query,
     busyCode,
     message,
