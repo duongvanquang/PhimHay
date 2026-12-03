@@ -47,6 +47,15 @@ class AppLimits {
   /// Vị trí đầu tiên trong danh sách.
   static const int firstIndex = 0;
 
+  /// Phim chỉ có chừng này video là phim lẻ; nhiều hơn là phim bộ.
+  static const int singleVideo = 1;
+
+  /// Số thứ tự hiện của tập đầu ("Tập 1" ứng với chỉ số [firstIndex]).
+  static const int firstEpisodeNumber = 1;
+
+  /// Bước sang tập sau.
+  static const int episodeStep = 1;
+
   /// Điểm của phim chưa tải xong thông tin (thang 10 của TMDB).
   static const double noScore = 0;
 

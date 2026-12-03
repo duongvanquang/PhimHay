@@ -45,7 +45,7 @@ Widget _tetRow() => SingleChildScrollView(
 void main() {
   setUp(() {
     // Không chạy trình phát YouTube thật trong test.
-    YoutubeFilmPage.playerBuilder = (id) => Text('youtube:$id');
+    YoutubeFilmPage.playerBuilder = (id, _) => Text('youtube:$id');
   });
   tearDown(YoutubeFilmPage.resetPlayer);
 

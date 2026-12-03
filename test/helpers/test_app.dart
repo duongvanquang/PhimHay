@@ -62,6 +62,8 @@ MovieSourceRepository offlineMovieSource() => MovieSourceRepository(
 final FilmCatalog testCatalog = FilmCatalog.fromJson(
   vietFilms: File(AppAssets.vietFilms).readAsStringSync(),
   freeClassics: File(AppAssets.freeClassics).readAsStringSync(),
+  aiFilms: File(AppAssets.aiFilms).readAsStringSync(),
+  cultivationSeries: File(AppAssets.cultivationSeries).readAsStringSync(),
 );
 
 /// Tài khoản đăng nhập giả trong [testApp].

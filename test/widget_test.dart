@@ -139,6 +139,13 @@ void main() {
       // Hàng phim kinh điển xem miễn phí ngay trong app, rồi các hàng TMDB.
       await expectRow(tester, AppStrings.rowFreeClassics);
       await expectRow(tester, AppStrings.rowTetFilms);
+      await expectRow(tester, AppStrings.rowCultivationSeries);
+      await expectRow(tester, AppStrings.rowAiFilms);
+      // Hàng phim robot đã bỏ (người dùng không cần nữa).
+      expect(
+        find.text('Phim robot xem miễn phí', skipOffstage: false),
+        findsNothing,
+      );
       await expectRow(tester, AppStrings.rowTrending);
     });
 

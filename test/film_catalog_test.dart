@@ -24,7 +24,31 @@ const _vietJson = '''
 ''';
 const _classicsJson = '''
 {"films": [{"tmdbId": 3085, "title": "His Girl Friday", "year": 1940},
+           {"tmdbId": 4808}],
+ "robot": [{"tmdbId": 45607, "title": "The Phantom Creeps", "year": 1939},
            {"tmdbId": 4808}]}
+''';
+
+/// Phim làm bằng AI: cùng dạng file phim Việt (kênh + danh sách phim).
+const _aiJson = '''
+{
+  "channels": {"c": {"name": "Kênh C", "note": "ghi chú"}},
+  "films": [
+    {"youtubeId": "ccccccccccc", "title": "Phim AI C", "channel": "c",
+     "year": 2025}
+  ]
+}
+''';
+
+/// Phim bộ: không có "youtubeId", ảnh lấy từ tập 1.
+const _seriesJson = '''
+{
+  "channels": {"d": {"name": "Kênh D"}},
+  "films": [
+    {"title": "Phim Bộ D", "channel": "d",
+     "episodes": ["ddddddddd01", "ddddddddd02"]}
+  ]
+}
 ''';
 
 Movie _movie(int id, {MediaType type = MediaType.movie}) => Movie(
@@ -43,6 +67,8 @@ void main() {
     final catalog = FilmCatalog.fromJson(
       vietFilms: _vietJson,
       freeClassics: _classicsJson,
+      aiFilms: _aiJson,
+      cultivationSeries: _seriesJson,
     );
 
     test('Tên kênh lấy theo khóa; năm, mã TMDB đọc đúng', () {
@@ -64,8 +90,34 @@ void main() {
       expect(catalog.tetFilms.single.tmdbId, isNull);
     });
 
-    test('Phim kinh điển: lấy mã TMDB theo thứ tự', () {
+    test('Phim kinh điển: lấy mã TMDB theo thứ tự; bỏ qua danh sách khác', () {
+      // Hàng phim robot đã bỏ: danh sách "robot" cũ (nếu còn) không được đọc.
       expect(catalog.freeClassicIds, [3085, 4808]);
+    });
+
+    test('Phim làm bằng AI: đọc kênh, năm; không lẫn vào phim Việt', () {
+      final c = catalog.aiFilms.single;
+      expect(c.youtubeId, 'ccccccccccc');
+      expect(c.title, 'Phim AI C');
+      expect(c.channel, 'Kênh C');
+      expect(c.year, 2025);
+      expect(
+        catalog.vietFilms.map((f) => f.youtubeId),
+        isNot(contains(c.youtubeId)),
+      );
+    });
+
+    test('Phim bộ: đọc danh sách tập theo thứ tự, ảnh lấy từ tập 1', () {
+      expect(catalog.aiFilms.map((f) => f.youtubeId), ['ccccccccccc']);
+      final d = catalog.cultivationSeries.single;
+      expect(d.title, 'Phim Bộ D');
+      expect(d.channel, 'Kênh D');
+      expect(d.episodes, ['ddddddddd01', 'ddddddddd02']);
+      expect(d.youtubeId, 'ddddddddd01');
+      expect(d.isSeries, isTrue);
+      // Phim lẻ không có danh sách tập.
+      expect(catalog.vietFilms.first.episodes, isEmpty);
+      expect(catalog.vietFilms.first.isSeries, isFalse);
     });
 
     test('Tìm phim Việt theo mã TMDB, chỉ phim lẻ', () {
@@ -76,7 +128,7 @@ void main() {
   });
 
   test(
-    'Đọc file trong assets: đủ phim Việt, phim Tết, phim kinh điển',
+    'Đọc file trong assets: đủ phim Việt, Tết, kinh điển, AI, tu tiên',
     () async {
       final catalog = await FilmCatalog.load(rootBundle);
 
@@ -88,9 +140,17 @@ void main() {
         catalog.vietFilms.first.channel,
         'TRẤN THÀNH TOWN (kênh của Trấn Thành)',
       );
+      // 326 phim kinh điển (hàng phim robot đã bỏ).
       expect(catalog.freeClassicIds, hasLength(326));
       expect(catalog.freeClassicIds.first, 3085); // His Girl Friday
       expect(catalog.freeClassicIds.toSet(), hasLength(326)); // không trùng
+      expect(catalog.freeClassicIds, isNot(contains(45607))); // phim robot cũ
+      // Phim làm bằng AI gộp một hàng: phim Việt trước, rồi phim Trung Quốc.
+      expect(catalog.aiFilms.length, greaterThan(15));
+      expect(catalog.aiFilms.first.youtubeId, 'd6-KAHnXCgM'); // Thánh Gióng
+      // Phim tu tiên trọn bộ: Mục Thần Ký đầu tiên.
+      expect(catalog.cultivationSeries, hasLength(15));
+      expect(catalog.cultivationSeries.first.title, 'Mục Thần Ký');
     },
   );
 }

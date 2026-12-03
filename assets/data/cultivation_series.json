@@ -1,0 +1,142 @@
+{
+  "note": "Phim hoạt hình tu tiên (Trung Quốc) xem TRỌN BỘ miễn phí hợp pháp: mỗi phim ghi mã YouTube của TỪNG TẬP theo thứ tự tập 1, 2, 3... (\"episodes\"), lấy từ danh sách phát chính thức trên kênh của hãng phim, phụ đề tiếng Việt. Mọi tập: YouTube oEmbed 200, playableInEmbed, YouTube đánh dấu an toàn cho gia đình. Kiểm tra 03/12/2026. Không dùng bản ALL IN ONE (đã có từng tập). Phim còn ra tập mới (Mục Thần Ký, Vạn Cổ Chí Tôn, Đạo Yêu Hành, Huyền Giới Chi Môn, Tương Dạ, Thần Đạo Đế Tôn, Đại Đạo Độc Hành): thêm mã tập mới vào cuối \"episodes\" sau khi tập đã phát; Mục Thần Ký tập 111 (6YZRQApz2N0) đang chờ công chiếu nên chưa thêm. Kiếm Lai (剑来, Trần Bình An) mùa 1 (26 tập) và mùa 2 (27 tập): kênh chính thức Tencent Video Animation, phụ đề tiếng Anh/Trung (chưa có tiếng Việt). Sư Huynh A Sư Huynh (师兄啊师兄): kênh chính thức YOUKU ANIMATION chỉ có đủ tập 1–90 ở bản gộp một video (-CCwYkvb9xU, phụ đề có tiếng Việt); danh sách tập lẻ thiếu tập 1–13, 52, 61, 64, 72, 79 và tập 160 trở đi chỉ dành cho hội viên, nên dùng bản gộp. Trạch Nhật Phi Thăng (择日飞升): tập 1–20 trên kênh chính thức iQIYI Animation, phụ đề có tiếng Việt; kênh ghi \"限时免费\" (miễn phí có thời hạn), nếu tập nào chuyển sang chỉ dành cho hội viên thì bỏ khỏi danh sách; tập mới thêm vào cuối sau khi miễn phí (bỏ các video \"抢先看\" 8 phút). Đã bỏ: Tiên Nghịch (kênh chính thức Tencent Video Animation chỉ có trailer và PV phim điện ảnh; các kênh đăng trọn bộ hoặc bản cắt 8 phút như \"Review 5 Phút\" là kênh review / vietsub, không chứng minh có bản quyền), Phàm Nhân Tu Tiên (kênh chính thức chỉ có tập 177-180, không trọn bộ), Quân Hữu Vân Phần II (thiếu 7 tập lẻ, chỉ có bản ALL IN ONE), các phim YOUKU Vietnam (mô tả kênh trống, chưa chứng minh là kênh chính thức).",
+  "channels": {
+    "bilibiliVn": {
+      "name": "Made By Bilibili Vietnam",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi \"Kênh YouTube chính thức của hoạt hình bilibili dành riêng cho nội dung hoạt hình nguyên chế và hàng đầu của Trung Quốc\"; mọi tập đều do kênh này đăng (mã kênh UCf0Cm-kI0Tg1nSML99RUChQ)."
+    },
+    "tencentAnimation": {
+      "name": "腾讯视频 - 动漫 (Tencent Video Animation)",
+      "note": "Kiểm tra 03/12/2026: kênh @TencentVideoAnimation (mã UCdpiId0eJGnnIvfhpbJIM1w), mô tả kênh ghi \"欢迎来到【腾讯视频- 动漫】\" và lịch phát các phim Tencent Video; Kiếm Lai là phim của Tencent Video. Mỗi tập: oEmbed 200, playableInEmbed, an toàn cho gia đình, không cần hội viên."
+    },
+    "youkuAnimation": {
+      "name": "YOUKU ANIMATION (Alibaba)",
+      "note": "Kiểm tra 03/12/2026: kênh @youkuanimation (mã UCcYw1UUwxjIMYfvmdQrcyUA), mô tả kênh dẫn tới ứng dụng YOUKU International và email @alibaba-inc.com; Sư Huynh A Sư Huynh do Youku sản xuất. Video -CCwYkvb9xU: oEmbed 200, playableInEmbed, an toàn cho gia đình, phụ đề có tiếng Việt."
+    },
+    "iqiyiAnimation": {
+      "name": "爱奇艺国漫 iQIYI Animation",
+      "note": "Kiểm tra 03/12/2026: kênh @iQIYIAnimation (mã UCQe8YEJaNoqWQCiw0p6XjXg), mô tả kênh ghi \"观看更多精彩的爱奇艺动画正片\" kèm gói hội viên PLATIN của iQIYI và lịch phát phim iQIYI (thứ Bảy: 择日飞升). Mỗi tập: oEmbed 200, playableInEmbed, an toàn cho gia đình, không cần hội viên."
+    }
+  },
+  "films": [
+    {"title": "Mục Thần Ký", "channel": "bilibiliVn", "episodes": [
+      "MEY1y_VXUBs", "ydoWnC19-_E", "w9c0qYyPj5A", "tugOPxjfuCY", "eaJvwZDnfpg", "7ruuaMfHcQg",
+      "ybLuQWWDvY4", "DHquNu6QKS8", "uPM2_5hiJtY", "u8TYBMkv2aI", "pB1MUS4uGBA", "4FlmsuoZrQs",
+      "qRGMnoFBDNg", "QdaxQyrqOss", "IMUdbzwsfGQ", "3CzZJEcy3Xk", "IvtEjy5ZoKA", "mKhxi5fLfU8",
+      "tXBIkWUBf2o", "YFDnP1yOVCY", "NkapsJEXZIQ", "amdUne_Tw4I", "IHVCYluj83g", "Mhbo3wFeIYI",
+      "lef1A_KBYWQ", "IewSVZpq7fE", "Nik4iEJmJio", "qt5VolXwFBM", "am1ET5eTPOY", "W2ZGnUmEphM",
+      "YRcjrSs1JKM", "vPmVXIt9blo", "w_klcOrcTsg", "n3Eqc_1n6kY", "6RdQ0NUR3-4", "IXGkQNd8Hcs",
+      "OKIpAvYPLVc", "nu-DlBSZGQk", "9qAKFjaCL1Q", "VTjquLO3NlA", "bGpvcLR1l5A", "EhxerTkTnRw",
+      "VQlXCpUFVwM", "idVRk5E_tsU", "vyxE1PdU5NI", "9TrAjzh9WD0", "yzHxEvwF6hQ", "mzSJuhn4UoI",
+      "3l3IdTHhx0Y", "eHyYk97rN0c", "FQjHqMrZIyw", "GomHhBHPChU", "9HReyrWOkOM", "5C1jB_3b_TY",
+      "k6JG4r_VN88", "1_groawjUgc", "3s-iTejz8zc", "BDQ9sdP2ESs", "c3KFRND4bh0", "Gyb38rXwU_c",
+      "Vo0qDf9iVDg", "A2wHk1e5kiA", "ykpqB9OiWbU", "arTJqnh1efA", "utsIkQQcGFg", "t2eMG7_9WEY",
+      "X0SAPuQhKI4", "yLhsGQycn3E", "Msmazr0IcBw", "IYpDdJrMCrU", "PYG6BYQdFaE", "xverRXaF1Mw",
+      "Q2Zhg20adUI", "0ilU9XHNgXg", "kdamFvzVUIg", "twga0z1877A", "eP8m0WrPaYk", "lFgjyxLJAZI",
+      "l4AzqCoiYs0", "OJuv1P2Ryf8", "DYmcAaIOH5M", "fXiM5T9WRh4", "jZH9mH3vpfk", "qPuIiFVQ_GE",
+      "eb3QfcYStpY", "j3do6CbPTKU", "y8LrqeumiIg", "F5Ojp4k2Mxc", "45z6lXGPl3I", "euwAJx0l3-I",
+      "25qfa9jt00s", "YXouiJ4GuBs", "-yL34nEjfiU", "KD2Y9Yafrc4", "EVx2rTVBsEE", "l8j6xefZ-Y4",
+      "8qVxeLrtlP8", "navLnUncAuw", "KtVmMkBYprI", "VvvuikFypB0", "Xaap0eQqOvM", "IaikhqE2qbY",
+      "3PWaTdp7TOk", "DatnW1Bnvgo", "BYydSBAT1lk", "eQpgTeiW96c", "R5jUl-q9QCo", "oWipAYPrCLE",
+      "qFK4p4h30sw", "vBUNblZTPWE"
+    ]},
+    {"title": "Kiếm Lai", "channel": "tencentAnimation", "episodes": [
+      "lCG3B9M461k", "OezCnnsoQHA", "VqW_WQDoBgQ", "sJlUbMyiniI", "JHcF9dsZ_gc", "m9HcEk4HTPo",
+      "6hRhfjUuHxk", "jR2BHAbLSFc", "fKsHVxynris", "17dbFBcgYy8", "2YkvPtYYZFQ", "Y4TWL0m2i4c",
+      "3SJS8Q272Rc", "Fo3qBTiuqvU", "DDNQFgY_6u8", "UV-ZdKZcAXU", "vkyvJPwz3O0", "UKtJ5uVgIzA",
+      "nhwUy3Ha9pU", "-__MR8VUhHc", "wiI6dKOCBuU", "Jr_tInzf1Kc", "Rdx8mOpZAxA", "qi5JvaXnbzE",
+      "Xfjz_857p3w", "MI1Wl3V5WBE"
+    ]},
+    {"title": "Kiếm Lai 2", "channel": "tencentAnimation", "episodes": [
+      "JNwv6ybjxLA", "Bgpkxqoxu3c", "aodfBVMS7dM", "4Gwl3HWUAA8", "lQVWvhhCDtQ", "6CeJPSXvh9g",
+      "B9PtKD1UTFA", "FM8n4z0EeOk", "CcEoWl20k0I", "FCvhr0MvvYo", "ktNzHT89aSY", "uVa8-r5SKKw",
+      "IY5eTsvfyIY", "aTqxZPInpmM", "A5akAxsu3Og", "cUdNtK_Ao68", "ytW41mQ_sIY", "io-hSpVXPrU",
+      "Z-TJJDgnVuw", "HNHWrJMuICk", "TEr1Fm4noQE", "aTGlQCpotBA", "fM3peVJPYR0", "wmEgHyZMfJY",
+      "ap52lVW5sEA", "5VBPNJ5K1EE", "SiV3JOlCEys"
+    ]},
+    {"title": "Sư Huynh A Sư Huynh (Tập 1–90)", "channel": "youkuAnimation", "youtubeId": "-CCwYkvb9xU"},
+    {"title": "Trạch Nhật Phi Thăng", "channel": "iqiyiAnimation", "episodes": [
+      "HDAma-gUUQs", "SYSYjhq2mGA", "D65aWCF45l0", "N4jFWIdmuRA", "xOm6cfevyg4", "0emvIPebT-Q",
+      "SIJx3_we8XY", "ToiPM0LNzuI", "bC2hc02l57Q", "Em3w0mXUxtM", "eEM8fbpXGGc", "VpZBaNWb7CU",
+      "PGKqk0mPC-g", "_O3QwkCQuhs", "x3Bb82D6gcs", "yHhzQda8UBM", "-fUzTzMNSJA", "gcxA0o00YNc",
+      "YrMlZYIAJsE", "F99EDhbTy7I"
+    ]},
+    {"title": "Vạn Cổ Chí Tôn", "channel": "bilibiliVn", "episodes": [
+      "cokS1C_PKDI", "wiRQh969yDs", "DNFxcQe32bM", "JPAKX7nRtrQ", "KYCegB7_a3o", "UW5YcRhe0EY",
+      "zpuvEtACU0o", "iVja3uWUR2A", "w98oT-kVgLU", "5leygjm2MUY", "JBuMlghtG9I", "gaDMrNx_j3A",
+      "bpSl7sVvE8c", "af8eEQBxU1I", "TOo1T9QHR2U", "1vSvqbyzTXY", "WWg1N88nc_s", "IXdKzFlIq4A",
+      "f1Wto_qSbBg", "V7bnAnuZakI", "YtgW4wEJzHY", "haOgAmmrK5M", "nSt9JfSqF8U", "FWFG0l50UDw",
+      "Nl2pDu8JLEc", "Lmzhf6dANjA", "tF-fbDIua8k", "mey4EFoGaP0", "dbzu2Bakozs", "yBGPTehp2_Y",
+      "Zrj6Bx15bdY", "Pn3Pkf5s0ys", "rXB9FTffZes", "DS3Xvbgw9L0"
+    ]},
+    {"title": "Tiên Đế Trở Về", "channel": "bilibiliVn", "episodes": [
+      "LPqbExe339k", "kgGXFh37QLA", "mHwNJSf7prk", "oWoCHuygSo4", "sD7aUHkolZA", "EBS85unEm94",
+      "84C1NWOxcc0", "XC8EHKHsVQI", "c48MYr5MV7Q", "ofR5lFAmPTM", "9LUa6co0uX0", "dM6EFYywziQ",
+      "9YexTTYpfdM", "96-beaIQrso", "qj7WEqQn6Ww", "h6u8eg2JqJE"
+    ]},
+    {"title": "Đạo Yêu Hành", "channel": "bilibiliVn", "episodes": [
+      "iOB73X7otOE", "JG6X48A35Ls", "D5XvHudrVNg", "b4YX77BNa8Y", "hWByx-CsmGI", "wSpCcgJPWXc",
+      "BteNDusF6nw", "4UySIPwFxDw", "mscCoHeq2EE", "w-iMRe5IrjM", "CKaea0iGSBA", "LLvkM8L6tTc",
+      "VsX_iiiqE38", "9r-rLLwtd94", "OsyI-1fyRJI", "tP5_9N07aX8", "BgJVEwG3jMk", "JRX-JHBWk8A",
+      "Vj_jczK1KlQ", "2UIxLKLrQl8", "K01tS1yfDTs", "FgFIUdeMtYA", "2wliOsxxR-w", "q8_AwBf7wrE",
+      "4JKkPfVRHf0", "AgP0Rle0ATY", "ieM8Z4VWf7c", "20B1znX972Y", "CP_zrdeHv-M", "SxAtKDZ_v1g",
+      "NGKoj1G_xyg", "ONyBhZX9-U8", "Bjeia0oEUeE", "FQDW5IZXVJI", "5CWGsYghxn4", "58KWwDrC4W4",
+      "NCCLWcrItgw", "ZvMYMEp9jPU", "NM04DfFDqN0", "bizHGxN16Nc", "RYITXO27pyQ", "nE5uY0FiYnE",
+      "Q9cHnkqU3lI", "C7QbIfqPB2o", "FqQcKxhiVzQ", "6oteSXDiUDc", "Uru63q0XKEA", "8z_JHV2lAIo",
+      "AZlR2fjadIs", "qCf69Dhh_pU", "xDLMq9seinc", "FvyE9nmp0qQ", "fvST-uIg5eA", "IqJvtL90Yko",
+      "qftWwY5F0Bo", "mJ30oFbbyso", "u3luyZtexn8", "KWIavH2I7q0", "wJIx2sQH1Rc", "ncZBDBX8drY"
+    ]},
+    {"title": "Sư Huynh Của Tôi Quá Mạnh", "channel": "bilibiliVn", "episodes": [
+      "ZjncFOzLNao", "LCgZZ09f7Q4", "EKH3adPHbAg", "0akXpVJLfTo", "f1jUrbvHpdo", "7A6mY1cpafg",
+      "zHuSud9O9UU", "YvQAcSGtazM", "_Q63T3svpjM", "KTPUH-9pLlQ", "SGtUDGsecZ0", "1118NkM_3a8",
+      "MaSsLYE7Pb0", "gg-86PPxjSw", "6w52Ax6NviU", "KrlZWlIyWjA", "lf2VDTE4yjU", "6F-IKrNZe68",
+      "0q5NcokjdRk", "6KacKPCRBs8", "4IhWN_9GXpQ", "T6IrZUhd7TQ", "txKX2qIi0Vc", "TmA8S1XKloI",
+      "ZUnvGUImBLE", "bojR_SLelBw", "3fc_W0w_RzM", "bidiFOqBdl0", "OOt9eklKOuQ", "lu3xmHm1FVw",
+      "loGBCl4Ufl0", "sCikbvEQr0Q", "hyNRDS8nilk", "gbvqiFNx6IM", "26dmioYsvd4", "5le72ucdCAA",
+      "_7jngrNj8j8", "DdYaU-T0J-Y", "E0OGGE2KIw0", "1dSQNEqgPXE", "ihljJ8S97jw", "lam0VzMGPws",
+      "ci7l3fgdoRE", "ul852xxGrpk", "3rYdtZEO8VI", "qqPHsL9AqeY", "B0l7sOcf8eY", "kiSumVD4s5g"
+    ]},
+    {"title": "Huyền Giới Chi Môn", "channel": "bilibiliVn", "episodes": [
+      "iTJq0vK9j-Y", "t9Hr3dmUxy4", "qv9aOl3zIYM", "M4I6gayYQ7c", "z4bg1UvBJW4", "iLq9M-TugDA",
+      "HFEydzamnnI", "wXwZvHJ1Upo", "Lm6qCfBFwPU", "7pvfqDRDfoM", "HYxoj9XFsNg", "uTZlnZGOieY",
+      "I9GCCtqcbms", "Y9luVNAC-p4", "JDmTjHzvE0Y", "A1z5rpoawq4", "CKsMsx1Af0o", "509O-ORy87I",
+      "zFFAoF2NI2g", "pLHBnAYB0IE", "XYo_Uic8Ado", "xv2orGC3COg", "25H-dK-Nav0", "yywUnS6ljGI",
+      "aq9tWvTPdAo", "Wb4OH5reRMQ"
+    ]},
+    {"title": "Tương Dạ", "channel": "bilibiliVn", "episodes": [
+      "A56_c1KTpDg", "zXGcktYLeKE", "QcxHt6llOZA", "Ho45gZsMkfo", "aiJ9jg_nq_c", "ylqQAjJUhk8",
+      "oOqj3a89PZE", "ewsmopK4n0Q", "Mh4nKaB5HIA", "XrT2gcOsxXU", "jSPKa-mB_qo", "dA6SDisd3Rg",
+      "4drbCMtNC6w", "giQ-Rbt4kAw", "8BrHwJ_BXcM", "hfyPtz6cSZ8", "7fxJUt3hlmk", "d1IAXkGGW0s",
+      "yV8F1o-PsbY"
+    ]},
+    {"title": "Đại Đạo Triều Thiên", "channel": "bilibiliVn", "episodes": [
+      "2ns2Tc5meaQ", "fUyudGoSYnc", "KshNfJ8T-To", "PVZ6ngQJDVk", "VI-zoIZ4HZ4", "S--74eC9NRo",
+      "Brk21uAb_4g", "TgnOKj2fpcA", "zH2_iagYwn0", "Fh4iwaLJNr4", "05SDeyyo8CU", "Xgyy6hUxv0E",
+      "dVKaP3qgBlI", "om9QLCGgd0w", "y3k_WFRJleo", "6aVF9eJQoA0"
+    ]},
+    {"title": "Đại Đạo Độc Hành", "channel": "bilibiliVn", "episodes": [
+      "lyLAhX_MPS0", "ogTW2z1wztg", "vqKP3g1allY", "ZsqiR6wa3RY", "0Ad4nsNxWTU", "dXSbMo_Kcxs",
+      "dP8pRk0apaA", "LS1SSRiqb7M", "UFPFOT2hgxs", "i5JiJLUGDNw", "3x5QemUbd9M", "kf8QG1qiI3w",
+      "EChXXlHqpIQ", "vcBkcWK3GSA", "elWv7dBQyZs", "5BdEPkB9t2g"
+    ]},
+    {"title": "Thần Đạo Đế Tôn", "channel": "bilibiliVn", "episodes": [
+      "TUpzT4dZxcE", "4tY7A3WEpjY", "p-1DNMmHP-o", "uksTKEqJWEU", "eaa6dE_DsfI", "K7hODxe2FwQ",
+      "4g5v9z7uVT8", "dJVvTI_7mIU", "r7CxF4eTs7g", "LXj1DtMj3Yc", "9O_HsqGYIww", "HxNV0yEr_lI",
+      "AWJvbf88jmM", "YrEwDPXs7yg", "gVwzEmwKbtw", "IBOGqngAadY", "e2a6R761AoM", "p5VbAeTz4OM",
+      "52LrWcgOsxU", "KsMAhZG-4Pc", "JJAktqwR_1I", "EijiHvs59hI", "_RaKuCgxQCg", "AQQEQ2VVFpA",
+      "fjyFdhoL7uY", "JYZ_kJ0MT8I", "o3AweWDd1fA", "HsDXCIcZW5Q", "68CzKh6_GFc", "YX0oGn_DNCs",
+      "AdTCMqalyPg", "QQbKnZGIKKU", "aGE6aRfPDio", "1hChrBYgzcc", "F4x3zduzMQs", "opHZ87ICpgM",
+      "w6u_1KPDVdc", "Xf9kbvCRl20", "Co9BJYUSwLw", "8NQ76z9iZpQ", "wbiNREXz0Kk", "xO9r7Qw-wlc",
+      "a6J7KCbbL_U", "fAf08KCrQMU", "rG8dMh-vlaU", "m3P40yqmgHw", "j0YnHW3QAuA", "JiwYQXAKnUg"
+    ]},
+    {"title": "Thiên Mệnh Đại Chúa Tể", "channel": "bilibiliVn", "episodes": [
+      "GdKIZYy08Nk", "2ifwXcCDEMQ", "3Xv1U6fli6k", "d-wH4svYYcM", "hsnpHNDSe-A", "aibZN6_x-jQ",
+      "d7ucSQbPpGo", "Y-JDRwao7lo", "mzkr1Qgb78A", "j-Yhi6z8EcA", "YE9PecCLrMU", "wkKktycL6gQ",
+      "BP3meTpLCRs", "fAkwMufcF2s", "lC5ifflV4Zc", "AfVqHav7qPY", "UpRgfczAzks", "TKQ9_T4wJ0E",
+      "kEggLN8iajo", "WlI6fWjhb-M", "EnuGBB-Zhhc", "jX6PVl1f7qg", "YohugWdg5MY", "RlTQaEySYM8",
+      "3MbUJERGp7Y", "hmU_fGPoZmQ", "rPtmWNumC5I", "YI0Avof4hV8", "S2OP6eXsKIo", "eJu-1TietZY",
+      "WI7Xow8YtMo", "wnBjnhgYdfc", "y16C9LPdpBg", "vVtM-vj0g7s", "sZWrvcfZGYU", "kFirM4CLsa8",
+      "R6rCjWncIZ8", "vC4p3hBW8Lw", "qPfseMgeOOc", "jOYeNMmxi0E"
+    ]}
+  ]
+}

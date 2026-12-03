@@ -19,7 +19,12 @@ void main() {
     final cubit = FreeMoviesCubit(fakeRepository(), ids: ids);
     await cubit.load();
     await tester.pumpWidget(
-      testApp(BlocProvider.value(value: cubit, child: const FreeMoviesPage())),
+      testApp(
+        BlocProvider.value(
+          value: cubit,
+          child: const FreeMoviesPage(title: AppStrings.rowFreeClassics),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
 

@@ -18,4 +18,7 @@ class AppCatalogJson {
   static const String youtubeId = 'youtubeId';
   static const String channel = 'channel';
   static const String tmdbId = 'tmdbId';
+
+  /// Phim bộ: mã YouTube các tập, theo thứ tự tập 1, 2, 3...
+  static const String episodes = 'episodes';
 }

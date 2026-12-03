@@ -11,21 +11,27 @@ import '../common/app_sizes.dart';
 import '../models/movie.dart';
 import '../widgets/sliver_movie_grid.dart';
 
-/// "Xem tất cả" phim kinh điển xem miễn phí: lưới poster, cuộn gần cuối thì
+/// "Xem tất cả" một hàng phim kinh điển xem miễn phí ([title]): lưới poster, cuộn gần cuối thì
 /// tải thêm trang phim tiếp theo ([FreeMoviesCubit.loadMore]).
 class FreeMoviesPage extends StatelessWidget {
-  const FreeMoviesPage({super.key});
+  const FreeMoviesPage({super.key, required this.title});
 
-  /// Mở trang, dùng chung [FreeMoviesCubit] của trang chủ (không tải lại).
-  static Future<void> open(BuildContext context) {
-    final cubit = context.read<FreeMoviesCubit>();
-    return Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            BlocProvider.value(value: cubit, child: const FreeMoviesPage()),
+  /// Tiêu đề trang (tiêu đề hàng ở trang chủ).
+  final String title;
+
+  /// Mở trang, dùng chung [cubit] của hàng ở trang chủ (không tải lại).
+  static Future<void> open(
+    BuildContext context, {
+    required String title,
+    required FreeMoviesCubit cubit,
+  }) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => BlocProvider<FreeMoviesCubit>.value(
+        value: cubit,
+        child: FreeMoviesPage(title: title),
       ),
-    );
-  }
+    ),
+  );
 
   bool _onScroll(BuildContext context, ScrollNotification notification) {
     if (notification.metrics.extentAfter < AppSizes.loadMoreExtent) {
@@ -42,10 +48,7 @@ class FreeMoviesPage extends StatelessWidget {
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        title: const Text(
-          AppStrings.rowFreeClassics,
-          style: AppTextStyles.title,
-        ),
+        title: Text(title, style: AppTextStyles.title),
       ),
       body: NotificationListener<ScrollNotification>(
         onNotification: (n) => _onScroll(context, n),

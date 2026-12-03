@@ -1,0 +1,70 @@
+{
+  "note": "Phim làm bằng AI (hình ảnh tạo bằng AI) xem miễn phí hợp pháp: mỗi phim do chính tác giả / studio làm phim đăng trên kênh YouTube của mình (mô tả kênh chứng minh), cho phép nhúng (YouTube oEmbed 200, playableInEmbed), YouTube đánh dấu an toàn cho gia đình. Phim AI thường ngắn nên chọn phim ≥ 4 phút (không áp dụng mức ≥ 60 phút của phim Việt). Mọi phim AI chung một hàng \"Phim làm bằng AI xem miễn phí\" (người dùng yêu cầu gộp 03/12/2026): phim Việt trước, rồi phim AI Trung Quốc (Kuaishou, Kling AI), rồi phim nước ngoài khác; năm = năm kênh đăng. Kiểm tra 03/12/2026. Đã bỏ: bản đăng lại (vd \"The Frost\" trên kênh EdgeStudios, phim của Waymark), kênh dịch / lồng tiếng phim AI nước ngoài, kênh không có mô tả nên không rõ tác giả (forevercoast \"ERASE\", A Life Cinema \"Vua Chó Xấu\"), kênh thiên về kinh dị (The Flo Factory), kênh chỉ ghi \"chia sẻ\" truyện (Thế Giới Truyện), video bàn luận / hướng dẫn làm phim AI.",
+  "channels": {
+    "chuyenXuaTv": {
+      "name": "Chuyện Xưa TV",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh (@chuyenxuatv1, mã UC_zw83nHLy5g45W9deYGtOw) ghi \"những câu chuyện dân gian, truyền thuyết Việt Nam và những câu chuyện do tác giả sáng tác được kể lại qua những thước phim AI\". Phim gia đình lấy từ danh sách phát \"Chuyện xóm cũ\", phim cổ tích từ \"TRUYỀN THUYẾT VIỆT NAM – PHIM CỔ TÍCH 4K\"; mỗi phim oEmbed 200, playableInEmbed, an toàn cho gia đình. Chưa lấy \"Chồng Đần Vợ Khôn\" vì mới có tập 1."
+    },
+    "coTichAi": {
+      "name": "Cổ Tích AI – Hoạt Hình 3D",
+      "note": "Kiểm tra 03/12/2026: kênh (@AIFilmnVideo) làm phim hoạt hình 3D bằng AI kể truyện cổ tích Việt Nam cho trẻ em, lời kể tiếng Việt."
+    },
+    "kwaiDrama": {
+      "name": "快手短剧 – KwaiDrama (Kuaishou)",
+      "note": "Kiểm tra 03/12/2026: kênh chính thức của Kuaishou (mô tả kênh: \"快手短剧官方频道… 版权所有，搬运必究\" / \"the official channel of KwaiDrama. All rights reserved\"). 山海奇镜之劈波斩浪: mô tả video ghi \"快手首部AIGC原创奇幻微短剧\" (phim ngắn giả tưởng AIGC đầu tiên Kuaishou tự làm), phụ đề nhiều thứ tiếng. Phim AI Trung Quốc khác trên YouTube hầu hết là kênh đăng lại / tổng hợp nên không lấy; 山海经密码 (kênh 捷成华视 là nhà phát hành, mô tả kênh không ghi có bản quyền) và 中国神话 (kênh 华语动漫 không chứng minh là CMG) cũng chưa lấy."
+    },
+    "klingAi": {
+      "name": "Kling AI (Kuaishou)",
+      "note": "Kiểm tra 03/12/2026: kênh chính thức của Kling AI, công cụ tạo video bằng AI của Kuaishou (mô tả kênh: \"This is our OFFICIAL & ONLY ACCOUNT\"). Phim lấy từ danh sách phát \"AI Movie Plan\" (KLING AI Movie Co-Creation Project): phim ngắn AI đầu tay của các đạo diễn Trung Quốc làm cùng Kling AI, theo mô tả từng video. Bỏ phim dưới 4 phút (của Li Shaohong, Momo Wang, Chiyu Zhang) và phim Kling AI Originals của tác giả nước ngoài."
+    },
+    "primordialSoup": {
+      "name": "Primordial Soup",
+      "note": "Kiểm tra 03/12/2026: studio của đạo diễn Darren Aronofsky làm phim Ancestra (cùng Google DeepMind); mô tả kênh ghi studio làm phim bằng quy trình AI tạo sinh."
+    },
+    "jacobAdler": {
+      "name": "Jacob Adler",
+      "note": "Kiểm tra 03/12/2026: kênh của chính tác giả Jacob Adler (mô tả kênh dẫn tới jacobadler.us); Total Pixel Space đoạt giải lớn Runway AI Film Festival 2025."
+    },
+    "openAi": {
+      "name": "OpenAI",
+      "note": "Kiểm tra 03/12/2026: kênh chính thức của OpenAI; Critterz bản làm lại bằng Sora."
+    },
+    "maxBarskih": {
+      "name": "Max Barskih",
+      "note": "Kiểm tra 03/12/2026: kênh chính thức của nghệ sĩ Max Barskih (mô tả kênh ghi The official YouTube channel); phim ngắn AI dự Higgsfield Film Festival."
+    },
+    "runway": {
+      "name": "Runway",
+      "note": "Kiểm tra 03/12/2026: kênh chính thức của Runway (công ty làm công cụ tạo video bằng AI); phim ngắn do Runway làm."
+    }
+  },
+  "films": [
+    {"youtubeId": "d6-KAHnXCgM", "title": "Thánh Gióng – Vị Anh Hùng Dân Tộc", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "soXt2irld4A", "title": "Mười Bốn Lá Thư Anh Gửi Về", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "IaXXs26DrRM", "title": "Cả Nhà Mơ Đi Đài Loan Đổi Đời", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "e1gCvhtCB2A", "title": "Em Chồng Hắt Gà Cho Chó Mặc Chị Dâu Ăn Sắn Nguội", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "pCGzPeumZ98", "title": "Món Nợ Hai Chỉ Vàng, Đôi Hoa Tai Lạ", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "POa8LIR7XS0", "title": "Chồng Đuổi Vợ Về Ngoại Ngày 23 Tết", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "AgYcxzTQ6Y0", "title": "Xấu Hổ Mẹ \"Chửa Hoang\" Không Ai Cưới", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "nXobZtzsNZI", "title": "Chê Mẹ Chồng Giữ Hết Tiền Chồng Gửi", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "_ReSfpldmcQ", "title": "Chiếc Máy Khâu Con Bướm", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "kenIWo_ewYg", "title": "Ổ Trứng Gà Ri", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "kG4SmvWtZ8Q", "title": "Mẹ Chồng Nấu Cơm Khê Bị Con Dâu Mắng", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "l7r2cdK-fZU", "title": "Tấm Cám – Mùa Cúc Họa Mi Năm Ấy", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "OtaxhmEpvU8", "title": "Mai An Tiêm – Sinh Tồn Ngoài Hoang Đảo", "channel": "chuyenXuaTv", "year": 2026},
+    {"youtubeId": "OGPH2FYGXcw", "title": "Sơn Tinh Thủy Tinh", "channel": "coTichAi", "year": 2026},
+    {"youtubeId": "kp7xF1fqB8I", "title": "Cây Khế – Ăn Khế Trả Vàng", "channel": "coTichAi", "year": 2026},
+    {"youtubeId": "5VZxtv1d-Ng", "title": "Sơn Hải Kỳ Kính: Phách Ba Trảm Lãng (山海奇镜)", "channel": "kwaiDrama", "year": 2024},
+    {"youtubeId": "7vJfyDgPc7o", "title": "Mùa Gặt Lúa Mì (Giả Chương Kha)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "YTVRhTgogsY", "title": "Người Đưa Thư Vũ Trụ (Diệp Cẩm Thiêm)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "CFqpevWNAxA", "title": "Duyên Mèo (Tiết Hiểu Lộ)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "NyZOduHY9rs", "title": "Tà Ma Tránh Xa (Du Bạch Mi)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "q45jI7n4jA4", "title": "Hoa Cúc (Vương Tử Xuyên)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "0UlaeEvdUrs", "title": "Thế Giới Mới (Đổng Nhuận Niên)", "channel": "klingAi", "year": 2024},
+    {"youtubeId": "HEs9miwtwh4", "title": "Ancestra", "channel": "primordialSoup", "year": 2025},
+    {"youtubeId": "zpAeygE4d1A", "title": "Total Pixel Space", "channel": "jacobAdler", "year": 2024},
+    {"youtubeId": "qjuk0YCUdo8", "title": "Critterz (bản làm lại bằng Sora)", "channel": "openAi", "year": 2025},
+    {"youtubeId": "BMLTQ0ouz1U", "title": "Reset", "channel": "maxBarskih", "year": 2026},
+    {"youtubeId": "3GAsTlClkkQ", "title": "Last Night – Project Luxo", "channel": "runway", "year": 2026}
+  ]
+}

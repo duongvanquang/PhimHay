@@ -160,6 +160,16 @@ class AppStrings {
   static const String seeAll = 'Xem tất cả';
   static const String rowVietFilms = 'Phim Việt Nam xem miễn phí';
   static const String rowTetFilms = 'Phim Tết xem miễn phí';
+  static const String rowAiFilms = 'Phim làm bằng AI xem miễn phí';
+  static const String rowCultivationSeries = 'Phim tu tiên xem trọn bộ';
+
+  // Phim bộ (nhiều tập)
+  static const String episodesHeader = 'Danh sách tập';
+  static String episode(int number) => 'Tập $number';
+  static String episodeProgress(int number, int total) =>
+      'Đang xem tập $number / $total';
+  static String seriesLabel(String title, int episodes) =>
+      '$title · $episodes tập';
 
   // Thông báo
   static const String reminderTitle = 'Phim đã lưu ra mắt';
