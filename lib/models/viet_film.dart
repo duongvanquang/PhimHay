@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../common/app_catalog_json.dart';
+import '../common/app_json_keys.dart';
 import '../common/app_http.dart';
 import '../common/app_strings.dart';
 
@@ -15,6 +17,19 @@ class VietFilm extends Equatable {
     this.year,
     this.tmdbId,
   });
+
+  /// Đọc một phim trong file JSON danh sách phim ([AppCatalogJson]);
+  /// [channels]: khóa kênh → tên kênh.
+  factory VietFilm.fromJson(
+    Map<String, Object?> json,
+    Map<String, String> channels,
+  ) => VietFilm(
+    youtubeId: json[AppCatalogJson.youtubeId]! as String,
+    title: json[AppJsonKeys.title]! as String,
+    channel: channels[json[AppCatalogJson.channel]]!,
+    year: json[AppJsonKeys.year] as int?,
+    tmdbId: json[AppCatalogJson.tmdbId] as int?,
+  );
 
   final String youtubeId;
   final String title;

@@ -1,4 +1,5 @@
 import 'http_status_code.dart';
+import 'app_json_keys.dart';
 
 /// Wikidata + Wikimedia Commons: máy chủ, tham số và khóa JSON để tìm phim
 /// public domain theo mã TMDB. Giá trị là giao thức của Wikimedia, không đổi.
@@ -50,16 +51,16 @@ class AppWikimedia {
   static const String paramOrigin = 'origin';
 
   // ===== Tham số truy vấn (giá trị) =====
-  static const String actionQuery = 'query';
+  static const String actionQuery = AppJsonKeys.query;
   static const String actionGetEntities = 'wbgetentities';
-  static const String listSearch = 'search';
+  static const String listSearch = AppJsonKeys.search;
   static const String searchLimitOne = '1';
   static const String propClaims = 'claims';
   static const String propVideoInfo = 'videoinfo';
   static const String videoInfoProps = 'size|derivatives|extmetadata';
   static const String metadataFilterLicense = 'License';
   static const String formatVersion2 = '2';
-  static const String formatJson = 'json';
+  static const String formatJson = AppJsonKeys.json;
   static const String originAny = '*';
 
   /// Tìm phim Wikidata mang mã TMDB (thuộc tính P4947).
@@ -75,19 +76,19 @@ class AppWikimedia {
   static String fileTitle(String file) => 'File:$file';
 
   // ===== Khóa JSON =====
-  static const String keyQuery = 'query';
-  static const String keySearch = 'search';
-  static const String keyTitle = 'title';
+  static const String keyQuery = AppJsonKeys.query;
+  static const String keySearch = AppJsonKeys.search;
+  static const String keyTitle = AppJsonKeys.title;
   static const String keyEntities = 'entities';
-  static const String keyClaims = 'claims';
+  static const String keyClaims = propClaims;
   static const String keyMainSnak = 'mainsnak';
   static const String keyDataValue = 'datavalue';
-  static const String keyValue = 'value';
+  static const String keyValue = AppJsonKeys.value;
   static const String keyPages = 'pages';
-  static const String keyVideoInfo = 'videoinfo';
+  static const String keyVideoInfo = propVideoInfo;
   static const String keyDuration = 'duration';
   static const String keyExtMetadata = 'extmetadata';
-  static const String keyLicense = 'License';
+  static const String keyLicense = metadataFilterLicense;
   static const String keyDerivatives = 'derivatives';
   static const String keyTranscodeKey = 'transcodekey';
   static const String keySrc = 'src';

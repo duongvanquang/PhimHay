@@ -1,3 +1,5 @@
+import 'app_json_keys.dart';
+
 /// Khóa, mã và hằng số kỹ thuật của thông báo (kênh Android, tin đẩy FCM,
 /// JSON lưu trên máy). Đổi giá trị là đổi giao thức / dữ liệu đã lưu.
 class AppNotificationKeys {
@@ -15,12 +17,12 @@ class AppNotificationKeys {
   static const String fallbackTimezone = 'Asia/Ho_Chi_Minh';
 
   // ===== Khóa JSON (lưu SharedPreferences, payload, data của tin đẩy) =====
-  static const String id = 'id';
-  static const String title = 'title';
+  static const String id = AppJsonKeys.id;
+  static const String title = AppJsonKeys.title;
   static const String body = 'body';
   static const String at = 'at';
   static const String movieId = 'movieId';
-  static const String mediaType = 'mediaType';
+  static const String mediaType = AppJsonKeys.mediaType;
   static const String read = 'read';
 
   // ===== Mã thông báo =====

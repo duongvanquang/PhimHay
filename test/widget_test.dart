@@ -40,6 +40,7 @@ void main() {
       useIphoneSize(tester);
       await tester.pumpWidget(
         MyApp(
+          filmCatalog: testCatalog,
           movieRepository: fakeRepository(),
           adService: const AdService.disabled(),
           premiumStore: FakePremiumStore(),
@@ -59,6 +60,7 @@ void main() {
       useIphoneSize(tester);
       await tester.pumpWidget(
         MyApp(
+          filmCatalog: testCatalog,
           movieRepository: fakeRepository(),
           adService: const AdService.disabled(),
           premiumStore: FakePremiumStore(),
@@ -81,6 +83,7 @@ void main() {
       useIphoneSize(tester);
       await tester.pumpWidget(
         MyApp(
+          filmCatalog: testCatalog,
           movieRepository: fakeRepository(),
           adService: const AdService.disabled(),
           premiumStore: FakePremiumStore(),
@@ -135,6 +138,7 @@ void main() {
       expect(find.text(FakeTmdbClient.featuredTitle), findsOneWidget);
       // Hàng phim kinh điển xem miễn phí ngay trong app, rồi các hàng TMDB.
       await expectRow(tester, AppStrings.rowFreeClassics);
+      await expectRow(tester, AppStrings.rowTetFilms);
       await expectRow(tester, AppStrings.rowTrending);
     });
 

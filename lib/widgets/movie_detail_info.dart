@@ -1,8 +1,10 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../blocs/movie_detail/movie_detail_state.dart';
 import '../common/app_colors.dart';
 import '../common/app_playback.dart';
+import '../repositories/film_catalog.dart';
 import '../common/app_sizes.dart';
 import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
@@ -44,7 +46,7 @@ class MovieDetailInfo extends StatelessWidget {
           const SizedBox(height: AppSpacing.l),
           WideButton(
             icon: Icons.play_arrow,
-            label: AppPlayback.labelFor(movie),
+            label: AppPlayback.labelFor(context.read<FilmCatalog>(), movie),
             background: AppColors.textPrimary,
             foreground: AppColors.textOnLight,
             onTap: () => AppPlayback.play(context, movie),

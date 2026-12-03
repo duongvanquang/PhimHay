@@ -1,3 +1,6 @@
+import 'app_json_keys.dart';
+import 'app_symbols.dart';
+
 /// Tên "hero" (ảnh poster bay sang trang chi tiết). Mỗi chỗ hiện poster dùng
 /// một tiền tố riêng để hai poster cùng phim trên một màn hình không trùng tên.
 class AppHeroTags {
@@ -8,9 +11,9 @@ class AppHeroTags {
   static const String genre = 'genre';
   static const String featured = 'featured';
   static const String myList = 'mylist';
-  static const String search = 'search';
+  static const String search = AppJsonKeys.search;
 
-  static const String _separator = '-';
+  static const String _separator = AppSymbols.dash;
   static const String _comingSoon = 'coming';
   static const String _similar = 'similar';
   static const String _notification = 'notif';

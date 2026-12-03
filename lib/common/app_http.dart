@@ -1,3 +1,5 @@
+import 'app_symbols.dart';
+
 /// Header, kiểu nội dung và đường dẫn dùng chung khi gọi API / tải ảnh.
 class AppHttp {
   AppHttp._();
@@ -8,7 +10,7 @@ class AppHttp {
   static const String mimeJsonUtf8 = 'application/json; charset=utf-8';
 
   /// Dấu phân cách đoạn trong đường dẫn.
-  static const String pathSeparator = '/';
+  static const String pathSeparator = AppSymbols.slash;
 
   /// Thêm dấu / ở đầu nếu thiếu.
   static String withLeadingSlash(String path) =>

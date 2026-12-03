@@ -28,6 +28,7 @@ import 'services/notification_coordinator.dart';
 import 'services/notification_service.dart';
 import 'services/premium_repository.dart';
 import 'services/premium_store.dart';
+import 'repositories/film_catalog.dart';
 import 'repositories/movie_source_repository.dart';
 
 /// Gốc của app: cung cấp repository và các Cubit dùng chung cho mọi trang.
@@ -35,6 +36,7 @@ import 'repositories/movie_source_repository.dart';
 class MyApp extends StatelessWidget {
   const MyApp({
     super.key,
+    required this.filmCatalog,
     this.movieRepository,
     this.authService,
     this.adService,
@@ -45,6 +47,9 @@ class MyApp extends StatelessWidget {
     this.notificationService,
     this.myListRepository,
   });
+
+  /// Các phim xem miễn phí (đọc từ assets lúc mở app).
+  final FilmCatalog filmCatalog;
 
   final MovieRepository? movieRepository;
   final AuthService? authService;
@@ -70,6 +75,7 @@ class MyApp extends StatelessWidget {
 
     return MultiRepositoryProvider(
       providers: [
+        RepositoryProvider<FilmCatalog>.value(value: filmCatalog),
         RepositoryProvider<MovieRepository>(
           create: (_) => movieRepository ?? MovieRepository(),
         ),

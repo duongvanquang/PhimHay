@@ -1,3 +1,5 @@
+import 'app_symbols.dart';
+
 /// Tên thư mục và file ảnh đại diện lưu trên máy.
 class AppAvatarStorage {
   AppAvatarStorage._();
@@ -5,8 +7,8 @@ class AppAvatarStorage {
   static const String folder = 'avatars';
   static const String extension = '.jpg';
 
-  static const String _pathSeparator = '/';
-  static const String _nameSeparator = '-';
+  static const String _pathSeparator = AppSymbols.slash;
+  static const String _nameSeparator = AppSymbols.dash;
 
   /// "{base}/avatars"
   static String directoryPath(String basePath) =>

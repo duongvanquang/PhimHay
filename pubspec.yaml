@@ -86,6 +86,7 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/data/
 
   # Phông chữ Be Vietnam Pro (Google Fonts, giấy phép OFL: assets/fonts/OFL.txt)
   fonts:

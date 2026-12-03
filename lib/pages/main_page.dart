@@ -12,16 +12,15 @@ import '../blocs/my_list/my_list_cubit.dart';
 import '../blocs/notifications/notification_settings_cubit.dart';
 import '../blocs/search/search_bloc.dart';
 import '../common/app_colors.dart';
-import '../common/app_config.dart';
 import '../common/app_sizes.dart';
 import '../common/app_strings.dart';
-import '../common/app_viet_films.dart';
 import '../common/app_logs.dart';
 import '../common/app_hero_tags.dart';
 import '../models/main_tab.dart';
 import '../models/media_type.dart';
 import '../models/movie.dart';
 import '../models/notification_settings.dart';
+import '../repositories/film_catalog.dart';
 import '../repositories/movie_repository.dart';
 import '../services/content_watcher.dart';
 import '../services/notification_coordinator.dart';
@@ -101,6 +100,7 @@ class _MainPageState extends State<MainPage> {
   Future<void> _startNotifications() async {
     final watcher = context.read<ContentWatcher>();
     final settings = context.read<NotificationSettingsCubit>();
+    final catalog = context.read<FilmCatalog>();
     // Chuông + mở phim từ thông báo chạy NGAY, không chờ hộp hỏi quyền / mạng.
     await _notifications.start();
     try {
@@ -110,11 +110,11 @@ class _MainPageState extends State<MainPage> {
     }
     await _notifications.refresh(); // nhắc tới giờ (cần cài đặt đã đọc)
     await watcher.check(WatchedSource.freeClassics, [
-      for (final id in AppConfig.freeClassicIds)
+      for (final id in catalog.freeClassicIds)
         WatchedItem(id: Movie.keyFor(MediaType.movie, id), movieId: id),
     ]);
     await watcher.check(WatchedSource.vietFilms, [
-      for (final f in AppVietFilms.films)
+      for (final f in catalog.vietFilms)
         WatchedItem(id: f.youtubeId, title: f.title, movieId: f.tmdbId),
     ]);
   }
@@ -171,7 +171,12 @@ class _MainPageState extends State<MainPage> {
         BlocProvider(create: (_) => HomeCubit(repository)..load()),
         BlocProvider(create: (_) => SearchBloc(repository)),
         BlocProvider(create: (_) => ComingSoonCubit(repository)..load()),
-        BlocProvider(create: (_) => FreeMoviesCubit(repository)..load()),
+        BlocProvider(
+          create: (_) => FreeMoviesCubit(
+            repository,
+            ids: context.read<FilmCatalog>().freeClassicIds,
+          )..load(),
+        ),
       ],
       child: MultiBlocListener(
         listeners: [

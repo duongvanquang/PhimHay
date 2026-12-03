@@ -5,14 +5,14 @@ import '../models/movie.dart';
 import '../pages/trailer_page.dart';
 import '../pages/video_player_page.dart';
 import '../pages/youtube_film_page.dart';
+import '../repositories/film_catalog.dart';
 import '../repositories/movie_source_repository.dart';
 import 'app_messages.dart';
 import 'app_strings.dart';
-import 'app_viet_films.dart';
 
 /// Quyết định nút Phát làm gì, dùng chung cho banner và trang chi tiết.
 /// MỌI THỨ PHÁT NGAY TRONG APP, không mở web / app khác:
-/// - Phim Việt có bản trọn phim trên kênh YouTube chính thức ([AppVietFilms])
+/// - Phim Việt có bản trọn phim trên kênh YouTube chính thức ([FilmCatalog])
 ///   → phát trọn phim bằng trình phát YouTube nhúng.
 /// - Phim có bản hợp pháp miễn phí ([MovieSourceRepository]) → phát nguyên phim.
 /// - Còn lại (phim sắp chiếu, phim mới còn bản quyền) → phát trailer.
@@ -20,14 +20,14 @@ class AppPlayback {
   AppPlayback._();
 
   /// "Xem phim" chỉ khi phim có thể có bản miễn phí (phim kinh điển).
-  static String labelFor(Movie movie) =>
-      AppVietFilms.forMovie(movie) != null ||
+  static String labelFor(FilmCatalog catalog, Movie movie) =>
+      catalog.vietFilmFor(movie) != null ||
           MovieSourceRepository.mayHaveFreeVersion(movie)
       ? AppStrings.watchMovie
       : AppStrings.watchTrailer;
 
   static Future<void> play(BuildContext context, Movie movie) async {
-    final vietFilm = AppVietFilms.forMovie(movie);
+    final vietFilm = context.read<FilmCatalog>().vietFilmFor(movie);
     if (vietFilm != null) return YoutubeFilmPage.open(context, vietFilm);
     if (!MovieSourceRepository.mayHaveFreeVersion(movie)) {
       // Phim sắp chiếu: chỉ có trailer. Phim mới đã ra: nói rõ vì sao chỉ có trailer.

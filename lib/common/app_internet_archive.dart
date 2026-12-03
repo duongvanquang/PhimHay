@@ -1,4 +1,6 @@
 import 'http_status_code.dart';
+import 'app_json_keys.dart';
+import 'app_symbols.dart';
 
 /// Internet Archive (archive.org): máy chủ, đường dẫn, tham số tìm kiếm và
 /// khóa JSON để tìm phim public domain. Giá trị là giao thức của archive.org.
@@ -37,7 +39,7 @@ class AppInternetArchive {
 
   static const List<String> fields = [keyIdentifier, keyTitle, keyYear];
   static const String sortByDownloads = 'downloads desc';
-  static const String outputJson = 'json';
+  static const String outputJson = AppJsonKeys.json;
 
   /// Dấu nháy kép bị bỏ khỏi tên phim trước khi đưa vào câu truy vấn.
   static const String quote = '"';
@@ -58,14 +60,14 @@ class AppInternetArchive {
   static const String videoExtension = '.mp4';
 
   /// Ngăn cách phần năm trong ngày tháng ("1950-01-01").
-  static const String yearSeparator = '-';
+  static const String yearSeparator = AppSymbols.dash;
 
   // ===== Khóa JSON =====
   static const String keyResponse = 'response';
   static const String keyDocs = 'docs';
   static const String keyIdentifier = 'identifier';
-  static const String keyTitle = 'title';
-  static const String keyYear = 'year';
+  static const String keyTitle = AppJsonKeys.title;
+  static const String keyYear = AppJsonKeys.year;
   static const String keyFiles = 'files';
-  static const String keyName = 'name';
+  static const String keyName = AppJsonKeys.name;
 }

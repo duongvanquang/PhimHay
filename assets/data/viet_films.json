@@ -1,0 +1,149 @@
+{
+  "note": "Phim Việt Nam xem miễn phí hợp pháp. Mỗi phim là bản TRỌN PHIM do chủ sở hữu bản quyền đăng trên kênh YouTube của mình (mô tả kênh chứng minh), dài ≥ 60 phút, cho phép nhúng (YouTube oEmbed 200). Không dùng bản do người khác đăng lại, bỏ phim có tên mang nội dung tình dục. \"films\": thứ tự hiện trên hàng \"Phim Việt Nam xem miễn phí\" (Trấn Thành luôn đứng đầu). \"tet\": hàng \"Phim Tết xem miễn phí\", mới nhất trước; năm = năm kênh đăng bản đầy đủ; đã bỏ kênh tổng hợp / đăng lại (Tuyệt Đỉnh Phim Việt, Đam Mê Phim Việt, Phim Việt Nam THVL, Mê Phim Việt...), kênh \"HTVC Phim\" / \"HTVC Phim Giờ Vàng\" (mô tả kênh không ghi phim thuộc HTV), phim chiếu rạp do kênh khác đăng, tập lẻ < 60 phút, và \"Đệ Nhất Kỹ Nam\".",
+  "channels": {
+    "tranThanh": {
+      "name": "TRẤN THÀNH TOWN (kênh của Trấn Thành)",
+      "note": "Kiểm tra 01/12/2026: mô tả kênh (@TRANTHANHTOWN) ghi là kênh YouTube chính thức do Trấn Thành trực tiếp quản lý. Lấy 4 bản đầy đủ, bỏ tập lẻ, liveshow, tiểu phẩm; không rõ năm phát hành gốc. Phim điện ảnh của Trấn Thành không có bản miễn phí hợp pháp."
+    },
+    "vienPhim": {
+      "name": "Viện Phim Việt Nam",
+      "note": "Kiểm tra 01/12/2026: mô tả kênh (@vienphimvietnam5184) ghi bản quyền thuộc Viện Phim Việt Nam; 9 phim điện ảnh đăng 07/2021."
+    },
+    "htvc": {
+      "name": "HTVC Mê Phim (Đài Truyền hình TP.HCM)",
+      "note": "Kiểm tra 01/12/2026: mô tả kênh (@HTVCMePhim) ghi phim thuộc kho phim của HTV. Kênh đăng / gỡ video thường xuyên."
+    },
+    "htv": {
+      "name": "Kho Phim HTV (Đài Truyền hình TP.HCM)",
+      "note": "Kiểm tra 01/12/2026: mô tả kênh (@KhoPhimHTV) ghi phim thuộc kho phim của HTV. Kênh đăng / gỡ video thường xuyên."
+    },
+    "huynhLap": {
+      "name": "Huỳnh Lập Official (kênh của Huỳnh Lập)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức của Huỳnh Lập."
+    },
+    "duyKhanh": {
+      "name": "DUY KHÁNH Official (kênh của Duy Khánh)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức của Duy Khánh."
+    },
+    "voTanPhat": {
+      "name": "Võ Tấn Phát (kênh của Võ Tấn Phát)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh dẫn tới chính kênh này và Facebook của Võ Tấn Phát (không ghi chữ \"chính thức\")."
+    },
+    "minhDu": {
+      "name": "Minh Dự Official (kênh của Minh Dự)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức của diễn viên Minh Dự."
+    },
+    "ngocThanhTam": {
+      "name": "Ngọc Thanh Tâm Official (kênh của Ngọc Thanh Tâm)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức của Ngọc Thanh Tâm."
+    },
+    "thuTrang": {
+      "name": "Thu Trang Official (kênh của Thu Trang)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube của nghệ sĩ Thu Trang."
+    },
+    "quachNgocTuyen": {
+      "name": "Quách Ngọc Tuyên Official (kênh của Quách Ngọc Tuyên)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức của diễn viên Quách Ngọc Tuyên."
+    },
+    "hoBichTram": {
+      "name": "HỒ BÍCH TRÂM OFFICIAL (kênh của Hồ Bích Trâm)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh YouTube chính thức và duy nhất của Hồ Bích Trâm."
+    },
+    "hariWon": {
+      "name": "Hari Won (kênh của Hari Won)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh giới thiệu Hari Won và mời đăng ký kênh của Hari Won."
+    },
+    "vietHuong": {
+      "name": "Việt Hương TV (kênh của Việt Hương)",
+      "note": "Kiểm tra 03/12/2026: mô tả kênh ghi là kênh cập nhật các dự án của nghệ sĩ Việt Hương."
+    }
+  },
+  "films": [
+    {"youtubeId": "oA-BhGNK7qw", "title": "Bố Già (Web Drama)", "channel": "tranThanh"},
+    {"youtubeId": "TnMrrg9ssXA", "title": "Hẻm Cụt", "channel": "tranThanh"},
+    {"youtubeId": "Xi9yUx8Gm94", "title": "Tui Là Tư Hậu", "channel": "tranThanh"},
+    {"youtubeId": "ViiVWsTIGAY", "title": "The Call – Cuộc Gọi Giữa Đêm", "channel": "tranThanh"},
+    {"youtubeId": "-Wu55EY9Cj0", "title": "Cuộc Đời Của Yến", "channel": "vienPhim", "year": 2015, "tmdbId": 405114},
+    {"youtubeId": "0ydYmbQxfjQ", "title": "Đừng Đốt", "channel": "vienPhim", "year": 2009, "tmdbId": 229557},
+    {"youtubeId": "EekirrxwHWQ", "title": "Mùa Ổi", "channel": "vienPhim", "year": 2001, "tmdbId": 276689},
+    {"youtubeId": "5QnUoIiWKAk", "title": "Nhà Tiên Tri", "channel": "vienPhim", "year": 2015, "tmdbId": 997613},
+    {"youtubeId": "aPwIEWDY2Xg", "title": "Nhìn Ra Biển Cả", "channel": "vienPhim", "year": 2010},
+    {"youtubeId": "HQeoaNgNExY", "title": "Mặt Trận Không Tiếng Súng", "channel": "vienPhim", "year": 2000},
+    {"youtubeId": "-_28TiBzFPM", "title": "Chung Cư", "channel": "vienPhim", "year": 1999, "tmdbId": 270398},
+    {"youtubeId": "9L0NV2-LiZE", "title": "Lương Tâm Bé Bỏng", "channel": "vienPhim", "year": 1993},
+    {"youtubeId": "8bsP5wz3Zu8", "title": "Dòng Sông Hoa Trắng", "channel": "vienPhim", "year": 1989, "tmdbId": 1603760},
+    {"youtubeId": "gQf1poxvgIY", "title": "Lật Ngược Tình Thế", "channel": "htvc"},
+    {"youtubeId": "UklZwmKRJcE", "title": "Ông Trùm Trốn Thoát", "channel": "htv"},
+    {"youtubeId": "TH2ajUCzELQ", "title": "Thóa Mạ Con Chồng", "channel": "htvc"},
+    {"youtubeId": "fZ69ue-GzZg", "title": "Phản Bội Đại Ca", "channel": "htv"},
+    {"youtubeId": "40Vli9aJNNU", "title": "Kẻ Thế Mạng", "channel": "htvc"},
+    {"youtubeId": "vdmak3Pjh8I", "title": "Giang Hồ Tranh Địa Bàn", "channel": "htv"},
+    {"youtubeId": "mI7J60xynJ0", "title": "Lừa Gạt Đoạt Tình", "channel": "htvc"},
+    {"youtubeId": "k9K5WzEWY7M", "title": "2 Băng Đảng Chạm Trán", "channel": "htv"},
+    {"youtubeId": "6CKGMOCOUnA", "title": "Núp Bóng Hình Sự Buôn Người", "channel": "htvc"},
+    {"youtubeId": "-CpqEPJDpQM", "title": "Truy Sát Trong Bệnh Viện", "channel": "htv"},
+    {"youtubeId": "asyOA4rxCpI", "title": "Đoạt Mạng Bịt Miệng", "channel": "htvc"},
+    {"youtubeId": "Yjpub0A9Tk8", "title": "Chị Đại Dạy Dỗ Đàn Em", "channel": "htv"},
+    {"youtubeId": "M7kKtyIL17k", "title": "Chơi Khăm Rể Hại Con Chồng", "channel": "htvc"},
+    {"youtubeId": "amtq1y8Qib4", "title": "Bẫy Tình Đại Gia", "channel": "htv"},
+    {"youtubeId": "g6NG-b74RQg", "title": "Đường Dây Buôn Người", "channel": "htvc"},
+    {"youtubeId": "o7ca0SEkWyw", "title": "Đánh Ghen Nhầm Người", "channel": "htv"},
+    {"youtubeId": "0g43Wgfk2Hk", "title": "Đứa Con Sa Đọa", "channel": "htvc"},
+    {"youtubeId": "Jbs--sQ8ZEc", "title": "So Trình Chị Đại Nhà Giam", "channel": "htv"},
+    {"youtubeId": "YjLvBn8h5Ew", "title": "Hại Vợ Sảy Thai", "channel": "htvc"},
+    {"youtubeId": "l2gDnmruVU4", "title": "Bán Thận Hóa Điên", "channel": "htvc"},
+    {"youtubeId": "QAXM_8B0eVI", "title": "Địa Ngục Chồng Hèn", "channel": "htvc"},
+    {"youtubeId": "ocPzA6p3ecQ", "title": "Cha Dượng Sở Khanh", "channel": "htvc"},
+    {"youtubeId": "W-rVAql6tuM", "title": "Xúi Con Rể Bỏ Vợ", "channel": "htvc"},
+    {"youtubeId": "4ibXBGRYMKA", "title": "Đời Người Cay Đắng", "channel": "htvc"},
+    {"youtubeId": "mCrgE95bKkk", "title": "Dì Ghẻ Trắc Nết", "channel": "htvc"},
+    {"youtubeId": "LieVZ3dP4WE", "title": "Nữ Sinh Bị Sát Hại", "channel": "htvc"},
+    {"youtubeId": "vVO929xTQEw", "title": "Một Đời Trôi Nổi", "channel": "htvc"},
+    {"youtubeId": "_Px5MfSWmMw", "title": "Bêu Xấu Con Chồng", "channel": "htvc"},
+    {"youtubeId": "1nm9A1sdlz4", "title": "Chuyên Án Nữ Sinh Giao Hàng", "channel": "htvc"},
+    {"youtubeId": "hZSWZ9IIBdQ", "title": "Trốn Đi Biệt Xứ", "channel": "htvc"},
+    {"youtubeId": "uMjFJociQkU", "title": "Sát Hại Nhân Tình", "channel": "htvc"},
+    {"youtubeId": "XmXt3Vpsrag", "title": "Bỏ Trốn Bị Ngược Đãi", "channel": "htvc"},
+    {"youtubeId": "ywz3R-dyf_U", "title": "Bịt Miệng Nhân Chứng", "channel": "htvc"},
+    {"youtubeId": "dwUdiOiD-AI", "title": "Hẩm Hiu Phận Hèn", "channel": "htvc"},
+    {"youtubeId": "9SmfE_nlIaQ", "title": "Ngày Tàn Kẻ Tạo Phản", "channel": "htvc"},
+    {"youtubeId": "l9_2MScWko0", "title": "Cấm Đoán Nghiệp Duyên", "channel": "htvc"},
+    {"youtubeId": "0Pn4V-NemYM", "title": "Phản Bội Ông Trùm", "channel": "htvc"},
+    {"youtubeId": "AWxH1z0ZBtE", "title": "Ép Duyên Chồng Giàu", "channel": "htvc"},
+    {"youtubeId": "ziR0o--E32Y", "title": "Chuyến Hàng Triệu Đô", "channel": "htvc"},
+    {"youtubeId": "gsETapwTryY", "title": "Kẻ Không Danh Phận", "channel": "htvc"},
+    {"youtubeId": "dxFgdhu4b1U", "title": "Kẻ Trùm Lộ Diện", "channel": "htvc"},
+    {"youtubeId": "rz5XlvNxxLo", "title": "Ra Tay Trừ Khử", "channel": "htvc"},
+    {"youtubeId": "2Hu6CDsLMmE", "title": "Nghiệp Quả Thất Đức", "channel": "htvc"},
+    {"youtubeId": "Jj_SLXkvn1g", "title": "Khống Chế Con Tin", "channel": "htvc"},
+    {"youtubeId": "UxRjaPoM-F4", "title": "Bức Tử Dâu Bầu", "channel": "htvc"},
+    {"youtubeId": "tlpWcZQM6KU", "title": "Ám Sát Trong Bệnh Viện", "channel": "htvc"},
+    {"youtubeId": "zgH4VAKMuuc", "title": "Gài Bẫy Ngoại Tình", "channel": "htvc"},
+    {"youtubeId": "PuxKghBrIq4", "title": "Cầu Thủ Bị Thủ Tiêu", "channel": "htvc"},
+    {"youtubeId": "9f2fyRTKolY", "title": "Báo Ứng Trả Nghiệp", "channel": "htvc"},
+    {"youtubeId": "dZAX1z4-xJE", "title": "Chuyên Án Bán Độ", "channel": "htvc"},
+    {"youtubeId": "olp8-DcUEoA", "title": "Bóng Đêm Tội Ác", "channel": "htvc"},
+    {"youtubeId": "ZzcimIKxvfU", "title": "Chồng Điên Lên Cơn", "channel": "htvc"}
+  ],
+  "tet": [
+    {"youtubeId": "aw6rLeAo4gk", "title": "Cậu Út Cậu Con Cúc – Phần 5", "channel": "huynhLap", "year": 2026},
+    {"youtubeId": "j0PRorno7Ag", "title": "Về Quê Có Gì Vui 2", "channel": "duyKhanh", "year": 2026},
+    {"youtubeId": "CuwAafEPe40", "title": "Gia Đình Cục Súc Đón Tết", "channel": "voTanPhat", "year": 2026},
+    {"youtubeId": "0DVVomZLJQs", "title": "Cậu Út Cậu Con Cúc – Phần 4", "channel": "huynhLap", "year": 2025},
+    {"youtubeId": "ysC3_0nZPPk", "title": "Về Quê Có Gì Vui", "channel": "duyKhanh", "year": 2025},
+    {"youtubeId": "B1Q900fDMJs", "title": "Chuyện Nhà Tí: Hoa Lệ", "channel": "minhDu", "year": 2025},
+    {"youtubeId": "eNgBeQqgbKo", "title": "Cậu Út Cậu Con Cúc – Phần 3", "channel": "huynhLap", "year": 2024},
+    {"youtubeId": "A-Zbzn5X6uc", "title": "Mắc Gì Tết", "channel": "ngocThanhTam", "year": 2024},
+    {"youtubeId": "_IHdLC5OkoA", "title": "Chuyện Tết", "channel": "thuTrang", "year": 2024},
+    {"youtubeId": "M73zNzBazdk", "title": "Tết Miền Quê", "channel": "quachNgocTuyen", "year": 2024},
+    {"youtubeId": "U3ScHadoJ_U", "title": "Gia Đình Cục Súc Đón Tết 2", "channel": "voTanPhat", "year": 2024},
+    {"youtubeId": "vw9lxgqsuIs", "title": "Cậu Út Cậu Con Cúc – Phần 2", "channel": "huynhLap", "year": 2023},
+    {"youtubeId": "WTvrMTtKccI", "title": "Về Nhà Là Tết", "channel": "quachNgocTuyen", "year": 2023},
+    {"youtubeId": "orvlp8ikMsA", "title": "Cậu Út Cậu Con Cúc – Phần 1", "channel": "huynhLap", "year": 2022},
+    {"youtubeId": "xktj5Bm7H8g", "title": "Về Nhà Là Tết", "channel": "quachNgocTuyen", "year": 2022},
+    {"youtubeId": "_tlukL6vweU", "title": "Tết Này Có Chồng", "channel": "hoBichTram", "year": 2022},
+    {"youtubeId": "ohAdrZdEV5c", "title": "Mén Du Xuân", "channel": "hariWon", "year": 2022},
+    {"youtubeId": "o1tvXOJ8nC4", "title": "Về Quê Ăn Tết", "channel": "vietHuong", "year": 2022},
+    {"youtubeId": "AkcXqPGs50E", "title": "Về Nhà Ăn Tết", "channel": "hoBichTram", "year": 2021}
+  ]
+}

@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/app_colors.dart';
@@ -12,6 +13,7 @@ import '../common/app_sizes.dart';
 import '../common/app_limits.dart';
 import '../common/app_gradients.dart';
 import '../common/app_playback.dart';
+import '../repositories/film_catalog.dart';
 
 /// Banner lớn đầu trang chủ giới thiệu một phim nổi bật.
 class FeaturedBanner extends StatelessWidget {
@@ -100,7 +102,10 @@ class FeaturedBanner extends StatelessWidget {
                       ),
                       icon: const Icon(Icons.play_arrow, size: AppSizes.iconL),
                       label: Text(
-                        AppPlayback.labelFor(movie),
+                        AppPlayback.labelFor(
+                          context.read<FilmCatalog>(),
+                          movie,
+                        ),
                         style: AppTextStyles.button,
                       ),
                     ),

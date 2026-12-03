@@ -2,23 +2,20 @@ import 'dart:math';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../common/app_config.dart';
 import '../../common/app_limits.dart';
 import '../../models/movie.dart';
 import '../../repositories/movie_repository.dart';
 import '../../services/api_exception.dart';
 
 /// Phim kinh điển xem miễn phí: các phim đã hết bản quyền
-/// ([AppConfig.freeClassicIds]) có bản phát hợp pháp ngay trong app.
+/// (mã TMDB [ids], từ [FilmCatalog.freeClassicIds]) có bản phát hợp pháp ngay trong app.
 /// Thông tin (tên tiếng Việt, poster) lấy từ TMDB.
 ///
 /// Danh sách dài nên tải theo TRANG: [load] lấy trang đầu (hàng trên trang
 /// chủ), [loadMore] lấy trang tiếp khi cuộn trang "Xem tất cả".
 /// Phim nào tải lỗi thì bỏ phim đó; lỗi hết → danh sách rỗng (ẩn hàng).
 class FreeMoviesCubit extends Cubit<List<Movie>> {
-  FreeMoviesCubit(this._repository, {List<int>? ids})
-    : _ids = ids ?? AppConfig.freeClassicIds,
-      super(const []);
+  FreeMoviesCubit(this._repository, {required this._ids}) : super(const []);
 
   final MovieRepository _repository;
   final List<int> _ids;

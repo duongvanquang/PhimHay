@@ -15,6 +15,8 @@ import 'package:flutter_2026/blocs/notifications/notification_inbox_cubit.dart';
 import 'package:flutter_2026/blocs/notifications/notification_settings_cubit.dart';
 import 'package:flutter_2026/blocs/premium/premium_cubit.dart';
 import 'package:flutter_2026/blocs/user_ratings/user_ratings_cubit.dart';
+import 'package:flutter_2026/common/app_assets.dart';
+import 'package:flutter_2026/repositories/film_catalog.dart';
 import 'package:flutter_2026/repositories/movie_repository.dart';
 import 'package:flutter_2026/services/auth_service.dart';
 import 'package:flutter_2026/services/ad_service.dart';
@@ -56,6 +58,12 @@ MovieSourceRepository offlineMovieSource() => MovieSourceRepository(
   ),
 );
 
+/// Danh sách phim thật của app (đọc thẳng file JSON trong assets/data).
+final FilmCatalog testCatalog = FilmCatalog.fromJson(
+  vietFilms: File(AppAssets.vietFilms).readAsStringSync(),
+  freeClassics: File(AppAssets.freeClassics).readAsStringSync(),
+);
+
 /// Tài khoản đăng nhập giả trong [testApp].
 const String testUserId = 'test-user';
 
@@ -84,6 +92,7 @@ Widget testApp(
 }) {
   return MultiRepositoryProvider(
     providers: [
+      RepositoryProvider<FilmCatalog>.value(value: testCatalog),
       RepositoryProvider<MovieRepository>.value(
         value: repository ?? fakeRepository(),
       ),

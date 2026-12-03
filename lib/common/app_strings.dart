@@ -159,6 +159,7 @@ class AppStrings {
   static const String rowFreeClassics = 'Phim kinh điển xem miễn phí';
   static const String seeAll = 'Xem tất cả';
   static const String rowVietFilms = 'Phim Việt Nam xem miễn phí';
+  static const String rowTetFilms = 'Phim Tết xem miễn phí';
 
   // Thông báo
   static const String reminderTitle = 'Phim đã lưu ra mắt';

@@ -67,16 +67,25 @@ void main() {
   group('Nhãn nút Play', () {
     test('Phim sắp chiếu → Xem trailer', () {
       expect(upcoming.isUpcoming, isTrue);
-      expect(AppPlayback.labelFor(upcoming), AppStrings.watchTrailer);
+      expect(
+        AppPlayback.labelFor(testCatalog, upcoming),
+        AppStrings.watchTrailer,
+      );
     });
 
     test('Phim mới đã ra (còn bản quyền) → Xem trailer', () {
       expect(released.isUpcoming, isFalse);
-      expect(AppPlayback.labelFor(released), AppStrings.watchTrailer);
+      expect(
+        AppPlayback.labelFor(testCatalog, released),
+        AppStrings.watchTrailer,
+      );
     });
 
     test('Phim kinh điển (có thể có bản miễn phí) → Xem phim', () {
-      expect(AppPlayback.labelFor(_classic), AppStrings.watchMovie);
+      expect(
+        AppPlayback.labelFor(testCatalog, _classic),
+        AppStrings.watchMovie,
+      );
     });
 
     test('Đã chiếu (kể cả hôm nay) là đã ra; chưa biết ngày coi như đã ra', () {

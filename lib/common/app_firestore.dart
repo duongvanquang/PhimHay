@@ -1,3 +1,5 @@
+import 'app_json_keys.dart';
+
 /// Tên collection và trường trên Cloud Firestore / Cloud Functions.
 /// PHẢI khớp firestore.rules và functions/ — đổi ở đây là đổi cả máy chủ.
 class AppFirestore {
@@ -34,14 +36,14 @@ class AppFirestore {
   static const String handledAt = 'handledAt';
 
   // ===== Trường của phim đã lưu =====
-  static const String id = 'id';
-  static const String mediaType = 'mediaType';
-  static const String title = 'title';
+  static const String id = AppJsonKeys.id;
+  static const String mediaType = AppJsonKeys.mediaType;
+  static const String title = AppJsonKeys.title;
   static const String originalTitle = 'originalTitle';
   static const String description = 'description';
   static const String rating = 'rating';
   static const String releaseDate = 'releaseDate';
-  static const String genres = 'genres';
+  static const String genres = AppJsonKeys.genres;
   static const String runtimeMinutes = 'runtimeMinutes';
   static const String isAdult = 'isAdult';
   static const String posterPath = 'posterPath';
@@ -54,7 +56,7 @@ class AppFirestore {
   static const String expires = 'expires';
   static const String bin = 'bin';
   static const String account = 'account';
-  static const String bank = 'bank';
+  static const String bank = AppJsonKeys.bank;
   static const String owner = 'owner';
 
   // ===== Đường dẫn tài liệu =====

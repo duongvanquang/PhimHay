@@ -24,7 +24,7 @@ import 'notification_service.dart';
 
 /// Tin đẩy tới khi app chạy nền / đã tắt (Android): ghi vào chuông để mở app
 /// thấy. Phải là hàm cấp cao nhất (chạy ở luồng riêng).
-@pragma('vm:entry-point')
+@pragma(AppConfig.vmEntryPoint)
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Luồng chạy nền: đăng ký plugin (shared_preferences) trước khi dùng.
   DartPluginRegistrant.ensureInitialized();

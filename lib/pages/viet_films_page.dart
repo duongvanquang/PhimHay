@@ -2,31 +2,39 @@ import 'package:material_ui/material_ui.dart';
 
 import '../common/app_colors.dart';
 import '../common/app_spacing.dart';
-import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
-import '../common/app_viet_films.dart';
 import '../common/app_limits.dart';
 import '../common/app_sizes.dart';
+import '../models/viet_film.dart';
 import '../widgets/viet_film_card.dart';
 
-/// "Xem tất cả" phim Việt Nam xem miễn phí: lưới 2 cột thẻ ngang.
+/// "Xem tất cả" của một hàng phim Việt xem miễn phí ([title], [films]): lưới
+/// 2 cột thẻ ngang.
 class VietFilmsPage extends StatelessWidget {
-  const VietFilmsPage({super.key});
+  const VietFilmsPage({super.key, required this.title, required this.films});
 
-  static Future<void> open(BuildContext context) =>
-      Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => const VietFilmsPage()));
+  final String title;
+  final List<VietFilm> films;
+
+  static Future<void> open(
+    BuildContext context, {
+    required String title,
+    required List<VietFilm> films,
+  }) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => VietFilmsPage(title: title, films: films),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    const films = AppVietFilms.films;
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        title: const Text(AppStrings.rowVietFilms, style: AppTextStyles.title),
+        title: Text(title, style: AppTextStyles.title),
       ),
       body: GridView.builder(
         padding: const EdgeInsets.fromLTRB(

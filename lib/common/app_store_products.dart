@@ -1,3 +1,6 @@
+import 'app_json_keys.dart';
+import 'app_symbols.dart';
+
 /// Tên nền tảng thanh toán và cách đặt mã giao dịch.
 class AppStoreProducts {
   AppStoreProducts._();
@@ -8,11 +11,11 @@ class AppStoreProducts {
   static const String macos = 'macos';
 
   /// Chuyển khoản ngân hàng (chủ app duyệt tay).
-  static const String bank = 'bank';
+  static const String bank = AppJsonKeys.bank;
 
   // ===== Mã giao dịch =====
   static const String _keySeparator = '_';
-  static const String _slash = '/';
+  static const String _slash = AppSymbols.slash;
 
   /// Mã tài liệu `purchases/{key}`: "ios_123", "bank_PHMABC..." ('/' bị đổi
   /// thành '_' vì không được có trong mã tài liệu Firestore).

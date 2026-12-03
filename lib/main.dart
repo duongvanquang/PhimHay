@@ -5,11 +5,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'common/app_config.dart';
 import 'common/app_logs.dart';
+import 'repositories/film_catalog.dart';
 import 'services/ad_service.dart';
 import 'services/auth_service.dart';
 import 'services/bank_order_service.dart';
@@ -30,7 +32,15 @@ Future<void> main() async {
   }
   final notifications = FirebaseNotificationService(firebaseReady: ready);
   unawaited(notifications.init());
-  runApp(MyApp(adService: ads, notificationService: notifications));
+  // Danh sách phim miễn phí (file JSON trong assets, đọc rất nhanh).
+  final filmCatalog = await FilmCatalog.load(rootBundle);
+  runApp(
+    MyApp(
+      filmCatalog: filmCatalog,
+      adService: ads,
+      notificationService: notifications,
+    ),
+  );
 }
 
 /// Chỉ khi thử trên máy: Functions + Firestore chạy ở Firebase Emulator.

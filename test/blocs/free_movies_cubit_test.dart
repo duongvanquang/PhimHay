@@ -5,7 +5,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:flutter_2026/blocs/free_movies/free_movies_cubit.dart';
-import 'package:flutter_2026/common/app_config.dart';
 
 import '../fakes/fake_tmdb_client.dart';
 import '../helpers/test_app.dart';
@@ -16,8 +15,8 @@ final _ids = [for (var i = 0; i < 45; i++) 100 + i];
 void main() {
   test('Danh sách phim miễn phí không trùng mã', () {
     expect(
-      AppConfig.freeClassicIds.toSet(),
-      hasLength(AppConfig.freeClassicIds.length),
+      testCatalog.freeClassicIds.toSet(),
+      hasLength(testCatalog.freeClassicIds.length),
     );
   });
 

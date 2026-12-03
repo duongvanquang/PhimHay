@@ -1,7 +1,9 @@
-import 'app_free_classics.dart';
-
 class AppConfig {
   AppConfig._();
+
+  /// Đánh dấu hàm được gọi từ phía máy (vd nhận tin đẩy khi app chạy nền) để
+  /// trình biên dịch giữ lại: `@pragma(AppConfig.vmEntryPoint)`.
+  static const String vmEntryPoint = 'vm:entry-point';
 
   static const String tmdbApiKey = String.fromEnvironment('TMDB_API_KEY');
 
@@ -95,10 +97,6 @@ class AppConfig {
   /// app gửi từ Firebase Console) và phim mới ra rạp (hàm máy chủ hằng tuần).
   static const String topicFreeMovies = 'free_movies';
   static const String topicNewReleases = 'new_releases';
-
-  /// Phim kinh điển đã hết bản quyền (mã TMDB) cho hàng "Phim kinh điển xem
-  /// miễn phí" và trang "Xem tất cả". Danh sách + cách chọn: [AppFreeClassics].
-  static const List<int> freeClassicIds = AppFreeClassics.ids;
 
   /// Tên app gửi kèm khi gọi Wikidata / Wikimedia Commons (họ yêu cầu app tự
   /// giới thiệu). Nên đặt tên app + cách liên hệ khi phát hành, vd:

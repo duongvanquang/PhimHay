@@ -1,4 +1,7 @@
 import 'app_config.dart';
+import 'app_json_keys.dart';
+import 'app_symbols.dart';
+import 'app_tmdb_json.dart';
 
 /// Địa chỉ API, tham số và giá trị cố định của TMDB (khớp đúng giao thức
 /// TMDB, không đổi chữ).
@@ -42,13 +45,13 @@ class AppTmdb {
   // ===== Tên tham số query =====
   static const String paramApiKey = 'api_key';
   static const String paramLanguage = 'language';
-  static const String paramQuery = 'query';
+  static const String paramQuery = AppJsonKeys.query;
   static const String paramWithGenres = 'with_genres';
   static const String paramSortBy = 'sort_by';
   static const String paramIncludeAdult = 'include_adult';
   static const String paramReleaseDateFrom = 'primary_release_date.gte';
   static const String paramVideoLanguage = 'include_video_language';
-  static const String paramGuestSessionId = 'guest_session_id';
+  static const String paramGuestSessionId = AppTmdbJson.guestSessionId;
 
   // ===== Giá trị tham số =====
   static const String sortPopularityDesc = 'popularity.desc';
@@ -60,7 +63,7 @@ class AppTmdb {
   static const String typeTeaser = 'Teaser';
 
   /// Dấu nối loại phim và id trong khóa phim: "movie-123".
-  static const String keySeparator = '-';
+  static const String keySeparator = AppSymbols.dash;
 
   /// "/movie/123".
   static String detailPath(String type, int id) => '/$type/$id';
