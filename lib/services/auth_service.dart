@@ -3,15 +3,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../common/app_durations.dart';
 import '../common/app_logs.dart';
 import '../common/app_strings.dart';
 import '../firebase_options.dart';
+import 'account_remover.dart';
 import 'auth_error_messages.dart';
 import 'auth_failure.dart';
 
 /// Mọi thao tác đăng nhập / đăng ký / đăng xuất đi qua lớp này.
 /// Các trang chỉ gọi AuthService, không gọi thẳng Firebase.
-class AuthService {
+class AuthService implements AccountRemover {
   AuthService._();
 
   static final AuthService instance = AuthService._();
@@ -90,13 +92,34 @@ class AuthService {
       _run(() => _auth.sendPasswordResetEmail(email: email));
 
   Future<void> signOut() => _run(() async {
+    await _signOutGoogle();
+    await _auth.signOut();
+  });
+
+  @override
+  Future<void> deleteAccount(Future<void> Function(String uid) deleteData) =>
+      _run(() async {
+        final user = _auth.currentUser;
+        if (user == null) throw const AuthFailure(AppStrings.notSignedIn);
+        // Firebase từ chối xóa nếu đăng nhập đã lâu: kiểm tra TRƯỚC để không
+        // xóa dữ liệu rồi mới báo lỗi.
+        final signedInAt = (await user.getIdTokenResult()).authTime;
+        if (signedInAt == null ||
+            DateTime.now().difference(signedInAt) > AppDurations.recentSignIn) {
+          throw const AuthFailure(AppStrings.deleteAccountNeedsRelogin);
+        }
+        await deleteData(user.uid);
+        await _signOutGoogle();
+        await user.delete();
+      });
+
+  Future<void> _signOutGoogle() async {
     try {
       if (_isGoogleConfigured) await GoogleSignIn.instance.signOut();
     } catch (_) {
       // Không đăng nhập bằng Google thì bỏ qua.
     }
-    await _auth.signOut();
-  });
+  }
 
   /// Chạy thao tác và đổi mọi lỗi thành [AuthFailure] có câu tiếng Việt.
   Future<void> _run(Future<void> Function() action) async {

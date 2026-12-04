@@ -25,6 +25,10 @@ class AppDurations {
   /// Đồng hồ đếm ngược chờ chuyển khoản nhảy mỗi giây.
   static const Duration countdownTick = Duration(seconds: 1);
 
+  /// Firebase chỉ cho xóa tài khoản khi vừa đăng nhập trong khoảng này;
+  /// quá hạn thì nhắc đăng nhập lại TRƯỚC khi xóa dữ liệu.
+  static const Duration recentSignIn = Duration(minutes: 5);
+
   /// Đơn chuyển khoản duyệt tay hiện mã QR trong khoảng này.
   static const Duration bankOrderShown = Duration(minutes: 30);
 }

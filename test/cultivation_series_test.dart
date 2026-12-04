@@ -47,21 +47,24 @@ void main() {
       }
     });
 
-    test('Đủ 15 bộ, có Kiếm Lai, Sư Huynh A Sư Huynh, Trạch Nhật Phi Thăng', () {
-      final titles = testCatalog.cultivationSeries.map((s) => s.title);
-      expect(titles, hasLength(15));
-      expect(
-        titles,
-        containsAll(<String>[
-          'Vạn Cổ Chí Tôn',
-          'Sư Huynh Của Tôi Quá Mạnh',
-          'Kiếm Lai',
-          'Kiếm Lai 2',
-          'Sư Huynh A Sư Huynh (Tập 1–90)',
-          'Trạch Nhật Phi Thăng',
-        ]),
-      );
-    });
+    test(
+      'Đủ 15 bộ, có Kiếm Lai, Sư Huynh A Sư Huynh, Trạch Nhật Phi Thăng',
+      () {
+        final titles = testCatalog.cultivationSeries.map((s) => s.title);
+        expect(titles, hasLength(15));
+        expect(
+          titles,
+          containsAll(<String>[
+            'Vạn Cổ Chí Tôn',
+            'Sư Huynh Của Tôi Quá Mạnh',
+            'Kiếm Lai',
+            'Kiếm Lai 2',
+            'Sư Huynh A Sư Huynh (Tập 1–90)',
+            'Trạch Nhật Phi Thăng',
+          ]),
+        );
+      },
+    );
 
     test('Kiếm Lai (Trần Bình An) đủ 2 mùa trên kênh Tencent Video', () {
       final byTitle = {

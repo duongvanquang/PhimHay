@@ -16,6 +16,7 @@ import 'common/app_text_styles.dart';
 import 'pages/auth_gate.dart';
 import 'repositories/movie_repository.dart';
 import 'common/app_config.dart';
+import 'services/account_deletion_service.dart';
 import 'services/ad_service.dart';
 import 'services/admin_repository.dart';
 import 'services/auth_service.dart';
@@ -103,13 +104,24 @@ class MyApp extends StatelessWidget {
                 firebaseReady: ctx.read<AuthService>().isReady,
               ),
         ),
+        RepositoryProvider<AvatarStorage>(create: (_) => AvatarStorage()),
+        RepositoryProvider<MyListRepository>(
+          create: (_) => myListRepository ?? FirestoreMyListRepository(),
+        ),
+        RepositoryProvider<AccountDeletionService>(
+          create: (ctx) => AccountDeletionService(
+            remover: ctx.read<AuthService>(),
+            myList: ctx.read<MyListRepository>(),
+            avatars: ctx.read<AvatarStorage>(),
+          ),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (ctx) => AuthCubit(ctx.read<AuthService>())),
           BlocProvider(
             create: (ctx) => AvatarCubit(
-              AvatarStorage(),
+              ctx.read<AvatarStorage>(),
               ImagePicker(),
               ctx.read<AuthCubit>(),
             ),
@@ -118,7 +130,7 @@ class MyApp extends StatelessWidget {
             create: (ctx) {
               final auth = ctx.read<AuthCubit>();
               return MyListCubit(
-                repository: myListRepository ?? FirestoreMyListRepository(),
+                repository: ctx.read<MyListRepository>(),
                 userIds: auth.stream.map((s) => s.user?.uid).distinct(),
                 initialUserId: auth.state.user?.uid,
               );

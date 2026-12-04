@@ -28,6 +28,10 @@ abstract interface class MyListRepository {
 
   /// Bỏ phim có khóa [key] ([Movie.key]). Ném [MyListSaveException] khi lỗi.
   Future<void> remove(String uid, String key);
+
+  /// Xóa toàn bộ danh sách của [uid] (khi xóa tài khoản).
+  /// Ném [MyListSaveException] khi lỗi.
+  Future<void> clear(String uid);
 }
 
 /// Bản thật trên Cloud Firestore: `users/{uid}/myList/{Movie.key}`.
@@ -60,6 +64,18 @@ class FirestoreMyListRepository implements MyListRepository {
   @override
   Future<void> remove(String uid, String key) =>
       _write(() => _list(uid).doc(key).delete());
+
+  @override
+  Future<void> clear(String uid) => _write(() async {
+    final docs = (await _list(uid).get()).docs;
+    for (var i = 0; i < docs.length; i += AppLimits.firestoreBatchWrites) {
+      final batch = _db.batch();
+      for (final doc in docs.skip(i).take(AppLimits.firestoreBatchWrites)) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+    }
+  });
 
   static Future<void> _write(Future<void> Function() action) async {
     try {

@@ -64,6 +64,14 @@ class FakeMyListRepository implements MyListRepository {
     _changes.add(uid);
   }
 
+  @override
+  Future<void> clear(String uid) async {
+    _throwIfFailing();
+    lists.remove(uid);
+    savedAt.removeWhere((key, _) => key.startsWith('$uid/'));
+    _changes.add(uid);
+  }
+
   void _throwIfFailing() {
     final error = failNext;
     if (error == null) return;

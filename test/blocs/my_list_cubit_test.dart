@@ -20,6 +20,9 @@ class _NeverLoads implements MyListRepository {
 
   @override
   Future<void> remove(String uid, String key) async {}
+
+  @override
+  Future<void> clear(String uid) async {}
 }
 
 const _movie = Movie(id: 1, title: 'Phim', description: '', rating: 7);

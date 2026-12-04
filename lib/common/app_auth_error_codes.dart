@@ -14,4 +14,5 @@ class AppAuthErrorCodes {
   static const String tooManyRequests = 'too-many-requests';
   static const String networkRequestFailed = 'network-request-failed';
   static const String operationNotAllowed = 'operation-not-allowed';
+  static const String requiresRecentLogin = 'requires-recent-login';
 }

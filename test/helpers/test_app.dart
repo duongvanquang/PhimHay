@@ -31,6 +31,10 @@ import 'package:flutter_2026/services/notification_service.dart';
 import 'package:flutter_2026/services/premium_store.dart';
 import 'package:flutter_2026/services/tmdb_api.dart';
 
+import 'package:flutter_2026/services/account_deletion_service.dart';
+import 'package:flutter_2026/services/account_remover.dart';
+
+import '../fakes/fake_account_remover.dart';
 import '../fakes/fake_admin_repository.dart';
 import '../fakes/fake_bank_order_service.dart';
 import '../fakes/fake_my_list_repository.dart';
@@ -91,7 +95,10 @@ Widget testApp(
   MovieSourceRepository? movieSource,
   NotificationService? notificationService,
   FakeMyListRepository? myListRepository,
+  AccountRemover? accountRemover,
 }) {
+  final myList = myListRepository ?? FakeMyListRepository();
+  final avatars = AvatarStorage(baseDirectory: Directory.systemTemp.createTemp);
   return MultiRepositoryProvider(
     providers: [
       RepositoryProvider<FilmCatalog>.value(value: testCatalog),
@@ -112,20 +119,24 @@ Widget testApp(
       RepositoryProvider<NotificationService>.value(
         value: notificationService ?? FakeNotificationService(),
       ),
+      RepositoryProvider<AccountDeletionService>.value(
+        value: AccountDeletionService(
+          remover: accountRemover ?? FakeAccountRemover(uid: testUserId),
+          myList: myList,
+          avatars: avatars,
+        ),
+      ),
     ],
     child: MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => AuthCubit(AuthService.instance)),
         BlocProvider(
-          create: (ctx) => AvatarCubit(
-            AvatarStorage(baseDirectory: Directory.systemTemp.createTemp),
-            ImagePicker(),
-            ctx.read<AuthCubit>(),
-          ),
+          create: (ctx) =>
+              AvatarCubit(avatars, ImagePicker(), ctx.read<AuthCubit>()),
         ),
         BlocProvider(
           create: (_) => MyListCubit(
-            repository: myListRepository ?? FakeMyListRepository(),
+            repository: myList,
             userIds: const Stream.empty(),
             initialUserId: testUserId,
           ),

@@ -290,6 +290,20 @@ class AppStrings {
       'Duyệt xong không hoàn tác được.';
   static const String cancel = 'Hủy';
 
+  // ===== Xóa tài khoản =====
+  static const String deleteAccount = 'Xóa tài khoản';
+  static const String deleteAccountTitle = 'Xóa tài khoản vĩnh viễn?';
+  static const String deleteAccountMessage =
+      'Tài khoản, danh sách phim đã lưu và ảnh đại diện sẽ bị xóa, không khôi '
+      'phục được. Gói "Gỡ quảng cáo" đã mua (nếu có) cũng mất theo tài khoản.';
+  static const String deleteAccountConfirm = 'Xóa vĩnh viễn';
+  static const String deleteAccountDone = 'Đã xóa tài khoản.';
+  static const String deleteAccountNeedsRelogin =
+      'Để bảo mật, hãy đăng xuất, đăng nhập lại rồi xóa tài khoản ngay sau đó.';
+  static const String deleteAccountFailed =
+      'Không xóa được tài khoản. Vui lòng thử lại.';
+  static const String notSignedIn = 'Bạn chưa đăng nhập.';
+
   // ===== Chính sách bảo mật =====
   static const String privacyPolicy = 'Chính sách bảo mật';
   static const String linkOpenFailed = 'Không mở được liên kết.';

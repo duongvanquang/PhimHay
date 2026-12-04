@@ -11,6 +11,7 @@ import '../common/app_spacing.dart';
 import '../common/app_strings.dart';
 import '../common/app_text_styles.dart';
 import '../services/auth_failure.dart';
+import 'delete_account_button.dart';
 import 'editable_avatar.dart';
 import '../pages/admin_page.dart';
 import 'notification_settings_section.dart';
@@ -18,7 +19,8 @@ import 'premium_section.dart';
 import 'privacy_policy_link.dart';
 
 /// Bảng trượt từ dưới lên khi bấm ảnh đại diện: tên, email, gỡ quảng cáo,
-/// nút Đăng xuất, và dòng ghi nguồn TMDB.
+/// nút Đăng xuất, nút Xóa tài khoản, link Chính sách bảo mật và dòng ghi
+/// nguồn TMDB.
 class AccountSheet extends StatelessWidget {
   const AccountSheet({super.key});
 
@@ -110,6 +112,8 @@ class AccountSheet extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: AppSpacing.xs),
+            const DeleteAccountButton(),
             const SizedBox(height: AppSpacing.md),
             const PrivacyPolicyLink(),
             const Text(

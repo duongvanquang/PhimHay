@@ -33,10 +33,7 @@ void main() {
 
     expect(find.byType(PrivacyPolicyLink), findsOneWidget);
     expect(find.text(AppStrings.privacyPolicy), findsOneWidget);
-    expect(
-      AppConfig.privacyPolicyUrl,
-      startsWith(AppConfig.developerWebsite),
-    );
+    expect(AppConfig.privacyPolicyUrl, startsWith(AppConfig.developerWebsite));
   });
 
   testWidgets('Chưa mua: có nút Gỡ quảng cáo kèm giá, bấm thì mở thanh toán', (

@@ -15,8 +15,7 @@ class _SlowAuthService implements AuthService {
   void fail(AuthFailure failure) => _signIn.completeError(failure);
 
   @override
-  Future<void> signInWithEmail(String email, String password) =>
-      _signIn.future;
+  Future<void> signInWithEmail(String email, String password) => _signIn.future;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

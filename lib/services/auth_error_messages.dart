@@ -28,6 +28,8 @@ class AuthErrorMessages {
         return AppStrings.noNetwork;
       case AppAuthErrorCodes.operationNotAllowed:
         return AppStrings.signInMethodDisabled;
+      case AppAuthErrorCodes.requiresRecentLogin:
+        return AppStrings.deleteAccountNeedsRelogin;
       default:
         return AppStrings.unknownError(code);
     }

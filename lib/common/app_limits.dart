@@ -28,6 +28,9 @@ class AppLimits {
   /// TMDB chấm thang 10: mỗi sao = 2 điểm.
   static const int pointsPerStar = 2;
 
+  /// Số thao tác tối đa trong một lần ghi gộp (batch) của Firestore.
+  static const int firestoreBatchWrites = 500;
+
   /// Chất lượng nén ảnh đại diện (0–100).
   static const int avatarQuality = 85;
 
