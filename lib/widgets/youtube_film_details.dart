@@ -25,7 +25,11 @@ class YoutubeFilmDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final count = film.videoIds.length;
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.screen),
+      // Chừa chỗ cho thanh điều hướng của máy (3 nút / thanh vuốt) ở đáy màn
+      // hình: kéo hết cỡ thì tập cuối nằm trên thanh đó, bấm được.
+      padding:
+          const EdgeInsets.all(AppSpacing.screen) +
+          EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
       children: [
         Text(film.label, style: AppTextStyles.title),
         if (film.isSeries) ...[

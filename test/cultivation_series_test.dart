@@ -157,6 +157,38 @@ void main() {
     expect(find.text(AppStrings.episodeProgress(2, 3)), findsOneWidget);
   });
 
+  testWidgets('Phim bộ nhiều tập: kéo xuống cuối, tập cuối không bị thanh '
+      'điều hướng che và bấm được', (tester) async {
+    useIphoneSize(tester);
+    // Thanh điều hướng của điện thoại (3 nút Android ≈ 48dp) nằm đè đáy màn
+    // hình; app vẽ tràn xuống dưới thanh này.
+    const navBar = 48.0;
+    tester.view.padding = FakeViewPadding(
+      bottom: navBar * tester.view.devicePixelRatio,
+    );
+    final film = testCatalog.cultivationSeries.first; // Mục Thần Ký
+    final count = film.episodes.length;
+    await tester.pumpWidget(testApp(YoutubeFilmPage(film: film)));
+    await tester.pumpAndSettle();
+
+    // Kéo hết cỡ xuống cuối danh sách tập.
+    await tester.drag(find.byType(ListView), const Offset(0, -20000));
+    await tester.pumpAndSettle();
+
+    final last = find.text(AppStrings.episode(count));
+    final screenBottom =
+        tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    expect(
+      tester.getRect(last).bottom,
+      lessThanOrEqualTo(screenBottom - navBar),
+    );
+
+    await tester.tap(last);
+    await tester.pumpAndSettle();
+    // Trình phát (đứng yên ở trên) chuyển sang tập cuối.
+    expect(find.text('youtube:${film.episodes.last}'), findsOneWidget);
+  });
+
   testWidgets('Phim lẻ: không có danh sách tập', (tester) async {
     useIphoneSize(tester);
     await tester.pumpWidget(testApp(const YoutubeFilmPage(film: _single)));

@@ -37,8 +37,12 @@ class AuthFormCubit extends Cubit<AuthFormState> {
     emit(AuthFormState(runningAction: action));
     try {
       await task();
+      // Đăng nhập xong thì AuthGate đóng trang (cubit bị close) có khi trước
+      // cả lúc task() trả về: không còn ai nghe nên bỏ qua.
+      if (isClosed) return;
       emit(const AuthFormState(isSuccess: true));
     } on AuthFailure catch (e) {
+      if (isClosed) return;
       // Người dùng tự đóng cửa sổ Google thì không báo lỗi.
       emit(AuthFormState(errorMessage: e.isCancelled ? null : e.message));
     }
