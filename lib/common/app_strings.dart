@@ -290,6 +290,10 @@ class AppStrings {
       'Duyệt xong không hoàn tác được.';
   static const String cancel = 'Hủy';
 
+  // ===== Chính sách bảo mật =====
+  static const String privacyPolicy = 'Chính sách bảo mật';
+  static const String linkOpenFailed = 'Không mở được liên kết.';
+
   // ===== Ghi nguồn dữ liệu (bắt buộc theo điều khoản TMDB) =====
   static const String tmdbCredit = 'Dữ liệu phim và hình ảnh từ TMDB.';
   static const String tmdbNotice =

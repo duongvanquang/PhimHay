@@ -15,6 +15,7 @@ import 'editable_avatar.dart';
 import '../pages/admin_page.dart';
 import 'notification_settings_section.dart';
 import 'premium_section.dart';
+import 'privacy_policy_link.dart';
 
 /// Bảng trượt từ dưới lên khi bấm ảnh đại diện: tên, email, gỡ quảng cáo,
 /// nút Đăng xuất, và dòng ghi nguồn TMDB.
@@ -109,7 +110,8 @@ class AccountSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.l),
+            const SizedBox(height: AppSpacing.md),
+            const PrivacyPolicyLink(),
             const Text(
               AppStrings.tmdbCredit,
               style: AppTextStyles.label,

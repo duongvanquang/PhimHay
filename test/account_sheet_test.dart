@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_2026/common/app_config.dart';
 import 'package:flutter_2026/common/app_strings.dart';
 import 'package:flutter_2026/services/premium_store.dart';
 import 'package:flutter_2026/pages/bank_checkout_page.dart';
 import 'package:flutter_2026/widgets/account_sheet.dart';
 import 'package:flutter_2026/widgets/premium_section.dart';
+import 'package:flutter_2026/widgets/privacy_policy_link.dart';
 
 import 'fakes/fake_premium_store.dart';
 import 'helpers/test_app.dart';
@@ -21,6 +23,20 @@ void main() {
 
     expect(find.text(AppStrings.tmdbCredit), findsOneWidget);
     expect(find.text(AppStrings.tmdbNotice), findsOneWidget);
+  });
+
+  testWidgets('Có link Chính sách bảo mật (Google Play yêu cầu)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(testApp(const AccountSheet()));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PrivacyPolicyLink), findsOneWidget);
+    expect(find.text(AppStrings.privacyPolicy), findsOneWidget);
+    expect(
+      AppConfig.privacyPolicyUrl,
+      startsWith(AppConfig.developerWebsite),
+    );
   });
 
   testWidgets('Chưa mua: có nút Gỡ quảng cáo kèm giá, bấm thì mở thanh toán', (

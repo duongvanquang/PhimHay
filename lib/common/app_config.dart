@@ -41,6 +41,14 @@ class AppConfig {
     defaultValue: 'ca-app-pub-9007054200591229/2068097738',
   );
 
+  /// Website nhà phát triển (Firebase Hosting, thư mục hosting/).
+  /// Ghi đúng địa chỉ này vào ô "Website" trên Google Play để AdMob đọc
+  /// được {developerWebsite}/app-ads.txt.
+  static const String developerWebsite = 'https://flutter-2026-f11f5.web.app';
+
+  /// Trang Chính sách bảo mật (hosting/privacy.html), Google Play bắt buộc.
+  static const String privacyPolicyUrl = '$developerWebsite/privacy';
+
   /// Mã banner TEST của Google: hiện quảng cáo mẫu, không ra tiền.
   static const String admobTestBannerAndroid =
       'ca-app-pub-3940256099942544/6300978111';

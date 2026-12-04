@@ -30,6 +30,11 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "hosting": {
+    "public": "hosting",
+    "cleanUrls": true,
+    "ignore": ["firebase.json", "**/.*"]
+  },
   "functions": [
     {
       "source": "functions",
